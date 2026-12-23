@@ -1,0 +1,48 @@
+{
+  "bundle": {
+    "kind": "coupon",
+    "spec": {
+      "report": "Verify that a 10 percent discount is applied exactly once per cart across 12 distinct positive integer amounts, with totals rounded to the nearest whole rupee.",
+      "rule": "Math.round(amount * 0.9)",
+      "amounts": [
+        1000,
+        2000,
+        750,
+        125,
+        1,
+        5,
+        14,
+        16,
+        99,
+        101,
+        555,
+        999
+      ],
+      "expected": [
+        900,
+        1800,
+        675,
+        113,
+        1,
+        5,
+        13,
+        14,
+        89,
+        91,
+        500,
+        899
+      ]
+    },
+    "original": "// Deliberate bug: the retry ignores the applied flag.\nmodule.exports = (kind, { value, applied }, valid) => {\n  if (!valid) return { value, applied };\n  const next = {\n    coupon: Math.round(value * 0.9),\n    voucher: Math.max(0, value - 50),\n    shipping: value + 60,\n    points: value + 25,\n    stock: value - 2,\n  };\n  return { value: next[kind], applied: true };\n};\n",
+    "repeats": 2,
+    "timeout": 30000,
+    "jest": "30.5.2",
+    "harness": "function probe(step, kind, { amounts, expected }) {\n  amounts.forEach((value, i) => {\n    const apply = (state) => step(kind, state, true);\n    const fresh = () => ({ value, applied: false });\n    test(i + \" control\", () =>\n      expect(step(kind, fresh(), false)).toEqual(fresh()),\n    );\n    test(i + \" weak\", () => {\n      const first = apply(fresh());\n      const initial = first.value;\n      expect(apply(first).value).toBe(initial);\n    });\n    test(i + \" first\", () =>\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true }),\n    );\n    test(i + \" repeat\", () =>\n      expect(apply(apply(fresh()))).toEqual({\n        value: expected[i],\n        applied: true,\n      }),\n    );\n    test(i + \" retries\", () => {\n      let state = fresh();\n      const history = [];\n      for (let n = 1; n <= 10; n++) {\n        state = apply(state);\n        history.push({ ...state });\n      }\n      expect(history).toEqual(Array.from({ length: 10 }, () => ({\n        value: expected[i], applied: true,\n      })));\n    });\n    test(i + \" independent\", () => {\n      apply(fresh());\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true });\n    });\n  });\n}",
+    "runner": "0dba9d3752a3259a469dbb4e3c8e7e736b4be340970447fa0cf437bb6fa961e3",
+    "lock": "1918fa42777745d9c90091a74038dd6743dde15407a817b3bad9fdc4da1171e5"
+  },
+  "draftId": "3ebc194ee341465122828288ffbd2b38dfa8fff1b4fa122b2dfda24145922c93",
+  "reviewer": "Niveditha",
+  "example": false,
+  "frozenAt": "2026-12-23T15:10:45.236Z"
+}

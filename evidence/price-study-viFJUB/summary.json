@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-12-23T17:27:29.601Z",
+  "scope": "Supplementary synthetic evaluation",
+  "originalFrozenId": "3445396c1abecbda41bc0b2c16383d2950fc85980d07fed52acfddf6ce1d5bfc",
+  "expandedFrozenId": "aa39b4aacdbb69e6703be803e6d695eb885a4ca730f485851a4ab5755bc49a1e",
+  "summary": {
+    "baseline": {
+      "badAccepted": 4,
+      "badBlocked": 6,
+      "goodPassed": 2,
+      "inconclusive": 0
+    },
+    "expanded": {
+      "badAccepted": 0,
+      "badBlocked": 10,
+      "goodPassed": 2,
+      "inconclusive": 0
+    }
+  },
+  "rows": [
+    {
+      "candidate": "normal",
+      "expected": "Checks passed",
+      "baseline": "Checks passed",
+      "expanded": "Checks passed"
+    },
+    {
+      "candidate": "integer",
+      "expected": "Checks passed",
+      "baseline": "Checks passed",
+      "expanded": "Checks passed"
+    },
+    {
+      "candidate": "minimum100",
+      "expected": "Blocked",
+      "baseline": "Blocked",
+      "expanded": "Blocked"
+    },
+    {
+      "candidate": "minimum10",
+      "expected": "Blocked",
+      "baseline": "Checks passed",
+      "expanded": "Blocked"
+    },
+    {
+      "candidate": "cap250",
+      "expected": "Blocked",
+      "baseline": "Checks passed",
+      "expanded": "Blocked"
+    },
+    {
+      "candidate": "cap500",
+      "expected": "Blocked",
+      "baseline": "Checks passed",
+      "expanded": "Blocked"
+    },
+    {
+      "candidate": "floor",
+      "expected": "Blocked",
+      "baseline": "Blocked",
+      "expanded": "Blocked"
+    },
+    {
+      "candidate": "ceiling",
+      "expected": "Blocked",
+      "baseline": "Blocked",
+      "expanded": "Blocked"
+    },
+    {
+      "candidate": "roundedSaving",
+      "expected": "Blocked",
+      "baseline": "Blocked",
+      "expanded": "Blocked"
+    },
+    {
+      "candidate": "ignoreAbove5000",
+      "expected": "Blocked",
+      "baseline": "Checks passed",
+      "expanded": "Blocked"
+    },
+    {
+      "candidate": "leftDigit",
+      "expected": "Blocked",
+      "baseline": "Blocked",
+      "expanded": "Blocked"
+    },
+    {
+      "candidate": "percentage",
+      "expected": "Blocked",
+      "baseline": "Blocked",
+      "expanded": "Blocked"
+    }
+  ]
+}

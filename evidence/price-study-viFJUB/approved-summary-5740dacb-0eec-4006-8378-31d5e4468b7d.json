@@ -1,0 +1,12 @@
+{
+  "reviewer": "Niveditha",
+  "frozenId": "54f476a47a57c83dde35dee7246484962171d848425902e310019039d30f5b19",
+  "runId": "5740dacb-0eec-4006-8378-31d5e4468b7d",
+  "inputs": 30,
+  "candidates": 12,
+  "passed": 2,
+  "blocked": 10,
+  "inconclusive": 0,
+  "agreement": 12,
+  "falseAccepts": 0
+}
