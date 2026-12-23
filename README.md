@@ -526,7 +526,7 @@ Open [http://localhost:4317](http://localhost:4317).
 
 ---
 
-## 🧪 Run Your Own Verification
+##  Run Your Own Verification
 
 ### Step 1 — Review and approve a contract
 
