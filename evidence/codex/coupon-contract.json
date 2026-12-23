@@ -1,0 +1,6 @@
+{
+  "report": "Verify that a 10 percent discount is applied exactly once per cart across 12 distinct positive integer amounts, with totals rounded to the nearest whole rupee.",
+  "rule": "Math.round(amount * 0.9)",
+  "amounts": [1000, 2000, 750, 125, 1, 5, 14, 16, 99, 101, 555, 999],
+  "expected": [900, 1800, 675, 113, 1, 5, 13, 14, 89, 91, 500, 899]
+}

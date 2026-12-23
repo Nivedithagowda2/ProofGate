@@ -1,0 +1,173 @@
+{
+  "start": "2026-12-23T13:15:47.628Z",
+  "success": true,
+  "total": 35,
+  "passed": 35,
+  "failed": 0,
+  "suites": [
+    {
+      "file": "dashboard.test.js",
+      "start": "2026-12-23T13:15:47.936Z",
+      "end": "2026-12-23T13:15:48.399Z",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "dashboard navigates filenames, verdicts and the cart replay",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "reliability.test.js",
+      "start": "2026-12-23T13:15:48.411Z",
+      "end": "2026-12-23T13:15:52.592Z",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "coupon has an independent numerical oracle",
+          "status": "passed"
+        },
+        {
+          "title": "voucher has an independent numerical oracle",
+          "status": "passed"
+        },
+        {
+          "title": "shipping has an independent numerical oracle",
+          "status": "passed"
+        },
+        {
+          "title": "points has an independent numerical oracle",
+          "status": "passed"
+        },
+        {
+          "title": "stock has an independent numerical oracle",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"rule\":\"  \"}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"report\":2}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"script\":\"extra\"}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"rule\":{}}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"amounts\":[2,2]}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"amounts\":[-1,2]}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"amounts\":[1,\"2\"]}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"amounts\":[1,2.5]}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"amounts\":[1,9007199254740992]}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"expected\":[1]}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects malformed contract {\"expected\":[900,1800,675,112]}",
+          "status": "passed"
+        },
+        {
+          "title": "equal voucher results are valid, insufficient inventory is outside the rule",
+          "status": "passed"
+        },
+        {
+          "title": "does not accept fabricated rounds or unstable failing outputs",
+          "status": "passed"
+        },
+        {
+          "title": "syntax_error cannot reproduce the bug",
+          "status": "passed"
+        },
+        {
+          "title": "runtime_exception cannot reproduce the bug",
+          "status": "passed"
+        },
+        {
+          "title": "runtime_exception cannot reproduce the bug",
+          "status": "passed"
+        },
+        {
+          "title": "timeout cannot reproduce the bug",
+          "status": "passed"
+        },
+        {
+          "title": "records comparison values for both rounds",
+          "status": "passed"
+        },
+        {
+          "title": "dashboard serves legacy samples and handles bad JSON",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "gate.test.js",
+      "start": "2026-12-23T13:15:52.604Z",
+      "end": "2026-12-23T13:15:54.365Z",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "repair",
+          "status": "passed"
+        },
+        {
+          "title": "disabled",
+          "status": "passed"
+        },
+        {
+          "title": "unrelated failure",
+          "status": "passed"
+        },
+        {
+          "title": "no reproduction",
+          "status": "passed"
+        },
+        {
+          "title": "zero tests",
+          "status": "passed"
+        },
+        {
+          "title": "flaky",
+          "status": "passed"
+        },
+        {
+          "title": "runtime exception",
+          "status": "passed"
+        },
+        {
+          "title": "draft challenge, approval and edited freeze detection",
+          "status": "passed"
+        },
+        {
+          "title": "invalid syntax is never counted as reproduction",
+          "status": "passed"
+        },
+        {
+          "title": "shop endpoint reproduces duplicate coupon",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

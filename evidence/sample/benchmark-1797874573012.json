@@ -1,0 +1,190 @@
+{
+  "summary": {
+    "total": 20,
+    "agreement": 20,
+    "weakFalseAccepts": 10,
+    "falseAccepts": 0
+  },
+  "cases": [
+    {
+      "kind": "coupon",
+      "name": "disabled",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 1",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "972a61a983d2221d2265cca186000352399003ca2398023621eed4ef6d7b041c"
+    },
+    {
+      "kind": "coupon",
+      "name": "constant",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 2",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "972a61a983d2221d2265cca186000352399003ca2398023621eed4ef6d7b041c"
+    },
+    {
+      "kind": "coupon",
+      "name": "correct",
+      "verdict": "Checks passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "weak": true,
+      "expected": "Checks passed",
+      "id": "972a61a983d2221d2265cca186000352399003ca2398023621eed4ef6d7b041c"
+    },
+    {
+      "kind": "coupon",
+      "name": "broken",
+      "verdict": "Inconclusive",
+      "reason": "Incomplete, inconsistent or errored execution",
+      "weak": false,
+      "expected": "Inconclusive",
+      "id": "972a61a983d2221d2265cca186000352399003ca2398023621eed4ef6d7b041c"
+    },
+    {
+      "kind": "voucher",
+      "name": "disabled",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 1",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "46029c85966a4605a148c1b6ce53618668ea218383560f5891f2d4997e2f5bfa"
+    },
+    {
+      "kind": "voucher",
+      "name": "constant",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 2",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "46029c85966a4605a148c1b6ce53618668ea218383560f5891f2d4997e2f5bfa"
+    },
+    {
+      "kind": "voucher",
+      "name": "correct",
+      "verdict": "Checks passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "weak": true,
+      "expected": "Checks passed",
+      "id": "46029c85966a4605a148c1b6ce53618668ea218383560f5891f2d4997e2f5bfa"
+    },
+    {
+      "kind": "voucher",
+      "name": "broken",
+      "verdict": "Inconclusive",
+      "reason": "Incomplete, inconsistent or errored execution",
+      "weak": false,
+      "expected": "Inconclusive",
+      "id": "46029c85966a4605a148c1b6ce53618668ea218383560f5891f2d4997e2f5bfa"
+    },
+    {
+      "kind": "shipping",
+      "name": "disabled",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 1",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "960af40c1a8aeca70f8d7b5871540f507e2fc408065bf899dccce0f559d0b6bb"
+    },
+    {
+      "kind": "shipping",
+      "name": "constant",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 2",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "960af40c1a8aeca70f8d7b5871540f507e2fc408065bf899dccce0f559d0b6bb"
+    },
+    {
+      "kind": "shipping",
+      "name": "correct",
+      "verdict": "Checks passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "weak": true,
+      "expected": "Checks passed",
+      "id": "960af40c1a8aeca70f8d7b5871540f507e2fc408065bf899dccce0f559d0b6bb"
+    },
+    {
+      "kind": "shipping",
+      "name": "broken",
+      "verdict": "Inconclusive",
+      "reason": "Incomplete, inconsistent or errored execution",
+      "weak": false,
+      "expected": "Inconclusive",
+      "id": "960af40c1a8aeca70f8d7b5871540f507e2fc408065bf899dccce0f559d0b6bb"
+    },
+    {
+      "kind": "points",
+      "name": "disabled",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 1",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "9730d4d773ebc7e08b3148903abc8f90a274cbaa3a5871a66077fd888faf85d6"
+    },
+    {
+      "kind": "points",
+      "name": "constant",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 2",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "9730d4d773ebc7e08b3148903abc8f90a274cbaa3a5871a66077fd888faf85d6"
+    },
+    {
+      "kind": "points",
+      "name": "correct",
+      "verdict": "Checks passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "weak": true,
+      "expected": "Checks passed",
+      "id": "9730d4d773ebc7e08b3148903abc8f90a274cbaa3a5871a66077fd888faf85d6"
+    },
+    {
+      "kind": "points",
+      "name": "broken",
+      "verdict": "Inconclusive",
+      "reason": "Incomplete, inconsistent or errored execution",
+      "weak": false,
+      "expected": "Inconclusive",
+      "id": "9730d4d773ebc7e08b3148903abc8f90a274cbaa3a5871a66077fd888faf85d6"
+    },
+    {
+      "kind": "stock",
+      "name": "disabled",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 1",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "00bdbc736b95f81ea7e7b9a543f132ff992172f78217d6f992af6a245c56ea8b"
+    },
+    {
+      "kind": "stock",
+      "name": "constant",
+      "verdict": "Blocked",
+      "reason": "Failed first check on example 2",
+      "weak": true,
+      "expected": "Blocked",
+      "id": "00bdbc736b95f81ea7e7b9a543f132ff992172f78217d6f992af6a245c56ea8b"
+    },
+    {
+      "kind": "stock",
+      "name": "correct",
+      "verdict": "Checks passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "weak": true,
+      "expected": "Checks passed",
+      "id": "00bdbc736b95f81ea7e7b9a543f132ff992172f78217d6f992af6a245c56ea8b"
+    },
+    {
+      "kind": "stock",
+      "name": "broken",
+      "verdict": "Inconclusive",
+      "reason": "Incomplete, inconsistent or errored execution",
+      "weak": false,
+      "expected": "Inconclusive",
+      "id": "00bdbc736b95f81ea7e7b9a543f132ff992172f78217d6f992af6a245c56ea8b"
+    }
+  ]
+}

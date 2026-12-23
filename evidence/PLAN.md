@@ -1,0 +1,3 @@
+# Scope and acceptance
+A reviewer must distinguish a valid repair from a patch that disables a feature while satisfying a weak repeat check. The first release supports pure cart transitions. ReplayGuard derives assertions from a confirmed numerical contract. A human approves those checks after challenge. Verification loads the candidate only after validating the frozen bundle.
+Compare weak and strengthened checks against seeded faults, correct alternatives and incomplete runs. A green result requires two identical baseline failures at the reported repeat, two successful candidate replays, intact controls and executed tests. Always report missing evidence.

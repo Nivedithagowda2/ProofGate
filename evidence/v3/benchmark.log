@@ -1,0 +1,128 @@
+{
+  "report": "My discount applied twice",
+  "rule": "Take 10% off once, rounding to nearest rupee",
+  "amounts": [
+    1000,
+    2000,
+    750,
+    125
+  ],
+  "expected": [
+    900,
+    1800,
+    675,
+    113
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 8            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-0f7662de54175b7ee855fe9ee2f7bbc1194ae45cd7297a60683312697ad9e020.json including the strengthened harness.
+.proofgate/run-5cc7f24e16dd7afdcca86dfcdeb7861a340132c220979750a05c7dfcee336d73.json
+{
+  "report": "My ₹50 voucher was deducted twice",
+  "rule": "Deduct 50 once, floor at zero",
+  "amounts": [
+    100,
+    40,
+    300,
+    51
+  ],
+  "expected": [
+    50,
+    0,
+    250,
+    1
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 6            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-4f0f3cd975598e1cd9af5dd422bd4a15e69074e57af4dd9e35b0d80ae7e09538.json including the strengthened harness.
+.proofgate/run-d0119b34c8a7f9b4ad537f48c5b763d2cc6a6af218f115e1d9cc36656890db57.json
+{
+  "report": "Duplicate shipping fee",
+  "rule": "Add 60 once",
+  "amounts": [
+    100,
+    200,
+    500,
+    900
+  ],
+  "expected": [
+    160,
+    260,
+    560,
+    960
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 8            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-e9305ed667fbbc5daa7f54711d7401998e45ff5b6fb6572758f0955e6c9dea93.json including the strengthened harness.
+.proofgate/run-ae0fa78b96e370317211bb6a050bd8d88375d84b4068a8a748d261c7aa107158.json
+{
+  "report": "Repeated reward",
+  "rule": "Credit 25 points once",
+  "amounts": [
+    0,
+    120,
+    300,
+    700
+  ],
+  "expected": [
+    25,
+    145,
+    325,
+    725
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 8            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-464a837be84ac6869330f621991e579796394636fc9b285938be6f919e95e846.json including the strengthened harness.
+.proofgate/run-ebc0effcd9273af178dbe96e144f326e8a4c057207178022afa38a0490c1a0dc.json
+{
+  "report": "Two items reserved twice",
+  "rule": "Subtract two once for sufficient stock",
+  "amounts": [
+    10,
+    20,
+    5,
+    30
+  ],
+  "expected": [
+    8,
+    18,
+    3,
+    28
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 8            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-30ecafd6dd8edd4ec18cd8021583f4148aaced0eb7ccc772a5a86cccaee49940.json including the strengthened harness.
+.proofgate/run-02f8f39962af0544da51980de0df70ec0ee9efd3cc4129c36fafce453f75ca0b.json
+.proofgate/benchmark-b9a82472-ed26-4546-aea6-c9d09384e52b.json {
+  total: 60,
+  agreement: 60,
+  weakFalseAccepts: 40,
+  falseAccepts: 0,
+  diagnostics: 10,
+  diagnosticsPassed: 10
+}

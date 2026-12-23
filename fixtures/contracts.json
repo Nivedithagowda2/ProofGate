@@ -1,0 +1,32 @@
+{
+  "coupon": {
+    "report": "My discount applied twice",
+    "rule": "Take 10% off once, rounding to nearest rupee",
+    "amounts": [1000, 2000, 750, 125],
+    "expected": [900, 1800, 675, 113]
+  },
+  "voucher": {
+    "report": "My ₹50 voucher was deducted twice",
+    "rule": "Deduct 50 once, floor at zero",
+    "amounts": [100, 40, 300, 51],
+    "expected": [50, 0, 250, 1]
+  },
+  "shipping": {
+    "report": "Duplicate shipping fee",
+    "rule": "Add 60 once",
+    "amounts": [100, 200, 500, 900],
+    "expected": [160, 260, 560, 960]
+  },
+  "points": {
+    "report": "Repeated reward",
+    "rule": "Credit 25 points once",
+    "amounts": [0, 120, 300, 700],
+    "expected": [25, 145, 325, 725]
+  },
+  "stock": {
+    "report": "Two items reserved twice",
+    "rule": "Subtract two once for sufficient stock",
+    "amounts": [10, 20, 5, 30],
+    "expected": [8, 18, 3, 28]
+  }
+}

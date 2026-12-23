@@ -1,0 +1,32 @@
+{
+  "bundle": {
+    "kind": "stock",
+    "spec": {
+      "report": "Two items reserved twice",
+      "rule": "Subtract two once for sufficient stock",
+      "amounts": [
+        10,
+        20,
+        5,
+        30
+      ],
+      "expected": [
+        8,
+        18,
+        3,
+        28
+      ]
+    },
+    "original": "// Deliberate bug: the retry ignores the applied flag.\nmodule.exports = (kind, { value, applied }, valid) => {\n  if (!valid) return { value, applied };\n  const next = {\n    coupon: Math.round(value * 0.9),\n    voucher: Math.max(0, value - 50),\n    shipping: value + 60,\n    points: value + 25,\n    stock: value - 2,\n  };\n  return { value: next[kind], applied: true };\n};\n",
+    "repeats": 2,
+    "timeout": 30000,
+    "jest": "30.5.2",
+    "harness": "function probe(step, kind, { amounts, expected }) {\n  amounts.forEach((value, i) => {\n    const apply = (state) => step(kind, state, true);\n    const fresh = () => ({ value, applied: false });\n    test(i + \" control\", () =>\n      expect(step(kind, fresh(), false)).toEqual(fresh()),\n    );\n    test(i + \" weak\", () => {\n      const first = apply(fresh());\n      const initial = first.value;\n      expect(apply(first).value).toBe(initial);\n    });\n    test(i + \" first\", () =>\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true }),\n    );\n    test(i + \" repeat\", () =>\n      expect(apply(apply(fresh()))).toEqual({\n        value: expected[i],\n        applied: true,\n      }),\n    );\n    test(i + \" independent\", () => {\n      apply(fresh());\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true });\n    });\n  });\n}",
+    "runner": "d487fb4181ebaae7d036cad27c0ab01b7f1e3ed0dfda6022658cda361bc509a9",
+    "lock": "3780097f64dcd9c42b2e9aa477cc8c444f73c7ed0325eeb1b2e98d1e5b7bace3"
+  },
+  "draftId": "2df24df3d13a536d93a21444fce217f33b02a9b33c65a0b595503d5d07a4c29a",
+  "reviewer": "Unapproved example",
+  "example": true,
+  "frozenAt": "2026-12-21T17:36:10.822Z"
+}

@@ -1,0 +1,107 @@
+{
+  "reviewer": "Niveditha",
+  "frozenId": "c9e5ee13f13f45ebca25f4861e93b3446feb1a512d7db24d0ba00f29029d10b6",
+  "runId": "efde6ad0-055f-484e-8fb5-866f168ae810",
+  "total": 12,
+  "passed": 2,
+  "blocked": 9,
+  "inconclusive": 1,
+  "results": [
+    {
+      "name": "correct",
+      "filename": "correct.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "weak": true
+    },
+    {
+      "name": "disabled",
+      "filename": "disabled.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}",
+      "weak": true
+    },
+    {
+      "name": "constant",
+      "filename": "constant.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":1800,\"applied\":true}, received {\"value\":900,\"applied\":true}",
+      "weak": true
+    },
+    {
+      "name": "broken",
+      "filename": "broken.js",
+      "verdict": "Inconclusive",
+      "code": "runtime_exception",
+      "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control",
+      "weak": null
+    },
+    {
+      "name": "alternative",
+      "filename": "alternative.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "weak": true
+    },
+    {
+      "name": "twentyPercent",
+      "filename": "twentyPercent.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":800,\"applied\":true}",
+      "weak": true
+    },
+    {
+      "name": "roundDown",
+      "filename": "roundDown.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 4. Expected {\"value\":113,\"applied\":true}, received {\"value\":112,\"applied\":true}",
+      "weak": true
+    },
+    {
+      "name": "flatDiscount",
+      "filename": "flatDiscount.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":1800,\"applied\":true}, received {\"value\":1900,\"applied\":true}",
+      "weak": true
+    },
+    {
+      "name": "cappedSaving",
+      "filename": "cappedSaving.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":1800,\"applied\":true}, received {\"value\":1880,\"applied\":true}",
+      "weak": true
+    },
+    {
+      "name": "retry",
+      "filename": "retry.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed weak on example 1. Expected 900, received 810",
+      "weak": false
+    },
+    {
+      "name": "sharedState",
+      "filename": "sharedState.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}",
+      "weak": true
+    },
+    {
+      "name": "invalidAccepted",
+      "filename": "invalidAccepted.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed control on example 1. Expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}",
+      "weak": true
+    }
+  ]
+}

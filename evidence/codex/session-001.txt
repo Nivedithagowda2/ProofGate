@@ -1,0 +1,298 @@
+# Jest Regression Test Proposals — Duplicate Coupon Discount
+
+## 1. Requirement
+
+- A 10% discount coupon must apply exactly once per cart.
+- Reapplying the coupon to the same cart must not produce an additional discount.
+
+**Reported defect:** The coupon is applied twice.
+
+For a cart worth 100:
+
+| Scenario | Discount | Final total | Result |
+|---|---:|---:|---|
+| No discount | 0 | 100 | Baseline |
+| Applied once | 10 | 90 | Correct |
+| Applied twice additively | 20 | 80 | Incorrect |
+| Applied twice sequentially | 19 | 81 | Incorrect |
+
+Both duplicate-discount scenarios must be detected.
+
+## 2. Proposed Jest Regression Tests
+
+The following tests use illustrative API names because no implementation or interface was supplied. They are test proposals only.
+
+```javascript
+describe('10% coupon — exactly once per cart', () => {
+  const coupon = 'SAVE10';
+
+  test('applies exactly 10% on first application', () => {
+    const cart = createCart(100);
+
+    cart.applyCoupon(coupon);
+
+    expect(cart.getTotal()).toBeCloseTo(90, 2);
+  });
+
+  test('does not apply the discount twice', () => {
+    const cart = createCart(100);
+
+    cart.applyCoupon(coupon);
+    cart.applyCoupon(coupon);
+
+    expect(cart.getTotal()).toBeCloseTo(90, 2);
+  });
+
+  test('preserves the total after repeated applications', () => {
+    const cart = createCart(100);
+
+    cart.applyCoupon(coupon);
+    const firstTotal = cart.getTotal();
+
+    expect(firstTotal).toBeCloseTo(90, 2);
+
+    for (let i = 0; i < 10; i++) {
+      cart.applyCoupon(coupon);
+
+      expect(cart.getTotal()).toBeCloseTo(firstTotal, 2);
+    }
+  });
+
+  test.each([
+    [10, 9],
+    [50, 45],
+    [100, 90],
+    [200, 180],
+    [250, 225],
+    [1000, 900],
+  ])(
+    'applies exactly one discount to a cart worth %i',
+    (subtotal, expectedTotal) => {
+      const cart = createCart(subtotal);
+
+      cart.applyCoupon(coupon);
+      expect(cart.getTotal()).toBeCloseTo(expectedTotal, 2);
+
+      cart.applyCoupon(coupon);
+      expect(cart.getTotal()).toBeCloseTo(expectedTotal, 2);
+    }
+  );
+
+  test('applies the coupon independently to separate carts', () => {
+    const cartA = createCart(100);
+    const cartB = createCart(200);
+
+    cartA.applyCoupon(coupon);
+    cartA.applyCoupon(coupon);
+    cartB.applyCoupon(coupon);
+
+    expect(cartA.getTotal()).toBeCloseTo(90, 2);
+    expect(cartB.getTotal()).toBeCloseTo(180, 2);
+  });
+
+  test('repeated total calculations do not compound the discount', () => {
+    const cart = createCart(100);
+
+    cart.applyCoupon(coupon);
+
+    expect(cart.getTotal()).toBeCloseTo(90, 2);
+    expect(cart.getTotal()).toBeCloseTo(90, 2);
+    expect(cart.getTotal()).toBeCloseTo(90, 2);
+  });
+});
+```
+
+These examples assume duplicate applications return normally. If the actual interface rejects duplicates, adapt the invocation to handle that documented behavior while retaining the final-total assertions.
+
+## 3. Edge Cases
+
+| ID | Test scenario | Expected result | Priority |
+|---|---|---|---|
+| EC-01 | Apply coupon once to 100 | 90 | Critical |
+| EC-02 | Apply coupon twice to 100 | 90 | Critical |
+| EC-03 | Apply coupon ten times to 100 | 90 | Critical |
+| EC-04 | Apply coupon twice to 200 | 180 | High |
+| EC-05 | Apply coupon twice to 10 | 9 | High |
+| EC-06 | Apply coupon twice to 1,000 | 900 | High |
+| EC-07 | Apply coupon to two separate carts | Each receives one 10% discount | Critical |
+| EC-08 | Alternate applications between two carts | Each retains exactly one discount | High |
+| EC-09 | Recalculate the total repeatedly | Discount remains unchanged | High |
+| EC-10 | Apply coupon twice to 12.50 | 11.25 | High |
+| EC-11 | Apply coupon to a zero-value cart, if supported | Total remains zero | Medium |
+| EC-12 | Submit duplicate applications concurrently, if supported | Exactly one effective discount | Critical |
+
+A zero-value cart alone cannot establish whether a discount was applied twice because both calculations produce zero.
+
+## 4. Incorrect Implementations That Weak Tests Might Accept
+
+The following are deliberately defective examples for evaluating test effectiveness. They are not proposed fixes.
+
+### A. Sequential duplicate discount
+
+```javascript
+function applyCoupon(cart) {
+  cart.total *= 0.9;
+}
+```
+
+Applying twice changes 100 → 90 → 81.
+
+**Weak test that passes:**
+
+```javascript
+cart.applyCoupon('SAVE10');
+
+expect(cart.getTotal()).toBe(90);
+```
+
+**Why it escapes:** The test exercises only the first application.
+
+### B. Additive duplicate discount
+
+```javascript
+function applyCoupon(cart) {
+  cart.total -= cart.subtotal * 0.1;
+}
+```
+
+Applying twice changes 100 → 90 → 80.
+
+**Weak test that passes:**
+
+```javascript
+cart.applyCoupon('SAVE10');
+cart.applyCoupon('SAVE10');
+
+expect(cart.getTotal()).toBeLessThan(100);
+```
+
+**Why it escapes:** The assertion accepts any reduction, including excessive discounts.
+
+### C. Coupon silently ignored
+
+```javascript
+function applyCoupon(cart) {
+  return cart;
+}
+```
+
+**Weak test that passes:**
+
+```javascript
+cart.applyCoupon('SAVE10');
+const firstTotal = cart.getTotal();
+
+cart.applyCoupon('SAVE10');
+
+expect(cart.getTotal()).toBe(firstTotal);
+```
+
+**Why it escapes:** The test verifies stability without establishing that the initial discount occurred.
+
+### D. Hardcoded discount amount
+
+```javascript
+function applyCoupon(cart) {
+  cart.total = cart.subtotal - 10;
+}
+```
+
+**Weak test that passes:**
+
+```javascript
+const cart = createCart(100);
+
+cart.applyCoupon('SAVE10');
+cart.applyCoupon('SAVE10');
+
+expect(cart.getTotal()).toBe(90);
+```
+
+**Why it escapes:** A fixed discount of 10 happens to equal 10% of 100. Testing multiple subtotals exposes the defect.
+
+### E. Global coupon state shared across carts
+
+```javascript
+let couponUsed = false;
+
+function applyCoupon(cart) {
+  if (couponUsed) return;
+
+  cart.total *= 0.9;
+  couponUsed = true;
+}
+```
+
+**Weak test that passes:**
+
+```javascript
+const cart = createCart(100);
+
+cart.applyCoupon('SAVE10');
+cart.applyCoupon('SAVE10');
+
+expect(cart.getTotal()).toBe(90);
+```
+
+**Why it escapes:** A single-cart test cannot detect coupon state incorrectly shared across carts.
+
+### F. Discount applied twice during a single request
+
+```javascript
+function applyCoupon(cart) {
+  cart.total *= 0.9;
+  cart.total *= 0.9;
+}
+```
+
+**Weak test that passes:**
+
+```javascript
+cart.applyCoupon('SAVE10');
+
+expect(cart.getTotal()).toBeLessThan(100);
+```
+
+**Why it escapes:** The test checks only whether a discount exists.
+
+## 5. Test Effectiveness Matrix
+
+| Defective behavior | Exact first total | Repeat application | Multiple amounts | Separate carts |
+|---|:---:|:---:|:---:|:---:|
+| Sequential duplicate discount | — | ✓ | ✓ | ✓ |
+| Additive duplicate discount | — | ✓ | ✓ | ✓ |
+| Coupon ignored | ✓ | ✓ | ✓ | ✓ |
+| Fixed discount of 10 | — | — | ✓ | ✓ |
+| Global coupon state | — | — | — | ✓ |
+| Double discount in one request | ✓ | ✓ | ✓ | ✓ |
+
+✓ indicates detection by the corresponding proposed test, using the example values and assertions above.
+
+## 6. Regression Acceptance Criteria
+
+The regression suite should establish that:
+
+- [ ] The first application produces exactly a 10% discount.
+- [ ] The second application produces no additional discount.
+- [ ] Further applications preserve the discounted total.
+- [ ] Both additive and sequential duplicate discounts are detected.
+- [ ] The percentage is correct across multiple cart values.
+- [ ] Coupon usage is independent across carts.
+- [ ] Repeated total calculations preserve the discounted amount.
+- [ ] A completely ignored coupon fails the tests.
+
+## 7. Requirements Deliberately Left Unspecified
+
+The supplied requirements do not define:
+
+- Monetary rounding rules.
+- Coupon expiration or eligibility.
+- Coupon removal and reapplication.
+- Interactions with other coupons.
+- Tax and shipping calculations.
+- Cart modifications after coupon application.
+- Duplicate application error messages or response codes.
+
+No expected behavior has been invented for these cases.
+
+**Scope:** Test proposals and intentionally defective examples only. No directories were inspected, no production fix was generated, and no tests were executed.

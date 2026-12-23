@@ -1,0 +1,166 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> proofgate@1.0.0 benchmark
+> node src/cli.js benchmark
+
+{
+  "report": "My discount applied twice",
+  "rule": "Take 10% off once, rounding to nearest rupee",
+  "amounts": [
+    1000,
+    2000,
+    750,
+    125
+  ],
+  "expected": [
+    900,
+    1800,
+    675,
+    113
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 8            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-fadc2aa2a8365f53b32f5880506b675e0d94888d0125ba178223e32749c707ab.json including the strengthened harness.
+.proofgate/run-20ca7a666ca557536f1a9f180fbb8e56e57c3ca589762e525bb8e89b0687d1c6.json
+┌─────────┬────────────┬─────────────────┬─────────────────────────────────────────────────────────────────────────────────────┬───────┐
+│ (index) │ name       │ verdict         │ reason                                                                              │ weak  │
+├─────────┼────────────┼─────────────────┼─────────────────────────────────────────────────────────────────────────────────────┼───────┤
+│ 0       │ 'disabled' │ 'Blocked'       │ 'Failed first check on example 1'                                                   │ true  │
+│ 1       │ 'constant' │ 'Blocked'       │ 'Failed first check on example 2'                                                   │ true  │
+│ 2       │ 'correct'  │ 'Checks passed' │ 'Repeat defect reproduced on original. All required candidate checks passed twice.' │ true  │
+│ 3       │ 'broken'   │ 'Inconclusive'  │ 'Incomplete, inconsistent or errored execution'                                     │ false │
+└─────────┴────────────┴─────────────────┴─────────────────────────────────────────────────────────────────────────────────────┴───────┘
+{
+  "report": "My ₹50 voucher was deducted twice",
+  "rule": "Deduct 50 once, floor at zero",
+  "amounts": [
+    100,
+    40,
+    300,
+    51
+  ],
+  "expected": [
+    50,
+    0,
+    250,
+    1
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 6            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-a74689fb737da092784046a708aa8b1ba26731292c182bd8d6b72a6851fe7701.json including the strengthened harness.
+.proofgate/run-924f3ba58014e8a054e9b932869b2d8fdfdfd6f3e80dfdc21d228531734566aa.json
+┌─────────┬────────────┬─────────────────┬─────────────────────────────────────────────────────────────────────────────────────┬───────┐
+│ (index) │ name       │ verdict         │ reason                                                                              │ weak  │
+├─────────┼────────────┼─────────────────┼─────────────────────────────────────────────────────────────────────────────────────┼───────┤
+│ 0       │ 'disabled' │ 'Blocked'       │ 'Failed first check on example 1'                                                   │ true  │
+│ 1       │ 'constant' │ 'Blocked'       │ 'Failed first check on example 2'                                                   │ true  │
+│ 2       │ 'correct'  │ 'Checks passed' │ 'Repeat defect reproduced on original. All required candidate checks passed twice.' │ true  │
+│ 3       │ 'broken'   │ 'Inconclusive'  │ 'Incomplete, inconsistent or errored execution'                                     │ false │
+└─────────┴────────────┴─────────────────┴─────────────────────────────────────────────────────────────────────────────────────┴───────┘
+{
+  "report": "Duplicate shipping fee",
+  "rule": "Add 60 once",
+  "amounts": [
+    100,
+    200,
+    500,
+    900
+  ],
+  "expected": [
+    160,
+    260,
+    560,
+    960
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 8            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-f181c2644659dc2190e98002d6a9dd8ab347c7cf747d479f702d63af114fa897.json including the strengthened harness.
+.proofgate/run-d3dda94c0bcf5553b758291b30023684e961a8d0a06732bc782bfe7fd8139121.json
+┌─────────┬────────────┬─────────────────┬─────────────────────────────────────────────────────────────────────────────────────┬───────┐
+│ (index) │ name       │ verdict         │ reason                                                                              │ weak  │
+├─────────┼────────────┼─────────────────┼─────────────────────────────────────────────────────────────────────────────────────┼───────┤
+│ 0       │ 'disabled' │ 'Blocked'       │ 'Failed first check on example 1'                                                   │ true  │
+│ 1       │ 'constant' │ 'Blocked'       │ 'Failed first check on example 2'                                                   │ true  │
+│ 2       │ 'correct'  │ 'Checks passed' │ 'Repeat defect reproduced on original. All required candidate checks passed twice.' │ true  │
+│ 3       │ 'broken'   │ 'Inconclusive'  │ 'Incomplete, inconsistent or errored execution'                                     │ false │
+└─────────┴────────────┴─────────────────┴─────────────────────────────────────────────────────────────────────────────────────┴───────┘
+{
+  "report": "Repeated reward",
+  "rule": "Credit 25 points once",
+  "amounts": [
+    0,
+    120,
+    300,
+    700
+  ],
+  "expected": [
+    25,
+    145,
+    325,
+    725
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 8            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-f0ac7e4302a9437a43b37b8e05f7fe23aa1621a7799b846270d1b5a898796fdb.json including the strengthened harness.
+.proofgate/run-fc75dec92e66471ef244dcdcc94e60d5fd535965bba48502dc3f00ce4adb245e.json
+┌─────────┬────────────┬─────────────────┬─────────────────────────────────────────────────────────────────────────────────────┬───────┐
+│ (index) │ name       │ verdict         │ reason                                                                              │ weak  │
+├─────────┼────────────┼─────────────────┼─────────────────────────────────────────────────────────────────────────────────────┼───────┤
+│ 0       │ 'disabled' │ 'Blocked'       │ 'Failed first check on example 1'                                                   │ true  │
+│ 1       │ 'constant' │ 'Blocked'       │ 'Failed first check on example 2'                                                   │ true  │
+│ 2       │ 'correct'  │ 'Checks passed' │ 'Repeat defect reproduced on original. All required candidate checks passed twice.' │ true  │
+│ 3       │ 'broken'   │ 'Inconclusive'  │ 'Incomplete, inconsistent or errored execution'                                     │ false │
+└─────────┴────────────┴─────────────────┴─────────────────────────────────────────────────────────────────────────────────────┴───────┘
+{
+  "report": "Two items reserved twice",
+  "rule": "Subtract two once for sufficient stock",
+  "amounts": [
+    10,
+    20,
+    5,
+    30
+  ],
+  "expected": [
+    8,
+    18,
+    3,
+    28
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 8            │ 0             │
+│ 1       │ 'disabled' │ 0            │ 8             │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-2df24df3d13a536d93a21444fce217f33b02a9b33c65a0b595503d5d07a4c29a.json including the strengthened harness.
+.proofgate/run-072af505884c12b8fbb02d4989a355143b701240fed53425e63fb8007fbbb7ee.json
+┌─────────┬────────────┬─────────────────┬─────────────────────────────────────────────────────────────────────────────────────┬───────┐
+│ (index) │ name       │ verdict         │ reason                                                                              │ weak  │
+├─────────┼────────────┼─────────────────┼─────────────────────────────────────────────────────────────────────────────────────┼───────┤
+│ 0       │ 'disabled' │ 'Blocked'       │ 'Failed first check on example 1'                                                   │ true  │
+│ 1       │ 'constant' │ 'Blocked'       │ 'Failed first check on example 2'                                                   │ true  │
+│ 2       │ 'correct'  │ 'Checks passed' │ 'Repeat defect reproduced on original. All required candidate checks passed twice.' │ true  │
+│ 3       │ 'broken'   │ 'Inconclusive'  │ 'Incomplete, inconsistent or errored execution'                                     │ false │
+└─────────┴────────────┴─────────────────┴─────────────────────────────────────────────────────────────────────────────────────┴───────┘
+{ total: 20, agreement: 20, weakFalseAccepts: 10, falseAccepts: 0 }

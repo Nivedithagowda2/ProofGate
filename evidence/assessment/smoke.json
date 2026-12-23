@@ -1,0 +1,53 @@
+{
+  "time": "2026-12-23T13:15:22.115Z",
+  "cli": [
+    {
+      "name": "correct",
+      "exit": 0,
+      "runId": "8065d3f8-4498-4b37-a704-13479592c366"
+    },
+    {
+      "name": "disabled",
+      "exit": 1,
+      "runId": "ae44ded7-4460-4e86-b68f-f34c9b0828ae"
+    },
+    {
+      "name": "broken",
+      "exit": 2,
+      "runId": "bb819b7d-9f68-4e34-b13c-a6297938d375"
+    }
+  ],
+  "verificationJobMs": 46400,
+  "runs": [
+    {
+      "kind": "stock",
+      "runId": "55f49c01-f3cf-48e8-aa07-82b52d5c5d23",
+      "ms": 9606
+    },
+    {
+      "kind": "points",
+      "runId": "88b90adc-f428-4a44-b001-0be3e5a41c6e",
+      "ms": 9286
+    },
+    {
+      "kind": "shipping",
+      "runId": "07b68f7c-9a7e-4f0e-bdb1-1e8db57a269a",
+      "ms": 9227
+    },
+    {
+      "kind": "voucher",
+      "runId": "68083538-b654-463b-96e8-85b85cc5a643",
+      "ms": 9204
+    },
+    {
+      "kind": "coupon",
+      "runId": "b45f8437-63c5-4634-84ce-bd66de5ce2ea",
+      "ms": 9077
+    }
+  ],
+  "cart": {
+    "first": 900,
+    "second": 810,
+    "expected": 900
+  }
+}

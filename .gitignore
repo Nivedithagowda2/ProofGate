@@ -1,0 +1,5 @@
+node_modules/
+.proofgate/
+.env*
+coverage/
+jest-results.json

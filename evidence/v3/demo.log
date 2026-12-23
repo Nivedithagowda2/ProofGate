@@ -1,0 +1,49 @@
+{
+  "report": "Verify that a 10 percent discount is applied exactly once per cart across 12 distinct positive integer amounts, with totals rounded to the nearest whole rupee.",
+  "rule": "Math.round(amount * 0.9)",
+  "amounts": [
+    1000,
+    2000,
+    750,
+    125,
+    1,
+    5,
+    14,
+    16,
+    99,
+    101,
+    555,
+    999
+  ],
+  "expected": [
+    900,
+    1800,
+    675,
+    113,
+    1,
+    5,
+    13,
+    14,
+    89,
+    91,
+    500,
+    899
+  ]
+}
+┌─────────┬────────────┬──────────────┬───────────────┐
+│ (index) │ variant    │ weakFailures │ firstFailures │
+├─────────┼────────────┼──────────────┼───────────────┤
+│ 0       │ 'original' │ 20           │ 0             │
+│ 1       │ 'disabled' │ 0            │ 24            │
+└─────────┴────────────┴──────────────┴───────────────┘
+Review .proofgate/draft-8e65f10f4300d8d4be0d77d8c19dbc0bf4732b5f4ffff2d0a079f2ab1f545e91.json including the strengthened harness.
+.proofgate/run-1395c2c616da8bcb94d413c3cd43732383204f546ccbef977f98c0a90a8999ab.json
+┌─────────┬───────────────┬──────┬─────────────────┬─────────────────────┐
+│ (index) │ filename      │ weak │ verdict         │ code                │
+├─────────┼───────────────┼──────┼─────────────────┼─────────────────────┤
+│ 0       │ 'disabled.js' │ true │ 'Blocked'       │ 'assertion_failure' │
+│ 1       │ 'late.js'     │ true │ 'Blocked'       │ 'assertion_failure' │
+│ 2       │ 'correct.js'  │ true │ 'Checks passed' │ 'passed'            │
+│ 3       │ 'constant.js' │ true │ 'Blocked'       │ 'assertion_failure' │
+│ 4       │ 'broken.js'   │ null │ 'Inconclusive'  │ 'runtime_exception' │
+└─────────┴───────────────┴──────┴─────────────────┴─────────────────────┘

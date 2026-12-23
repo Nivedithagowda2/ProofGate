@@ -1,0 +1,3129 @@
+{
+  "bundle": {
+    "kind": "coupon",
+    "spec": {
+      "report": "Verify that a 10 percent discount is applied exactly once per cart across 12 distinct positive integer amounts, with totals rounded to the nearest whole rupee.",
+      "rule": "Math.round(amount * 0.9)",
+      "amounts": [
+        1000,
+        2000,
+        750,
+        125,
+        1,
+        5,
+        14,
+        16,
+        99,
+        101,
+        555,
+        999
+      ],
+      "expected": [
+        900,
+        1800,
+        675,
+        113,
+        1,
+        5,
+        13,
+        14,
+        89,
+        91,
+        500,
+        899
+      ]
+    },
+    "original": "// Deliberate bug: the retry ignores the applied flag.\nmodule.exports = (kind, { value, applied }, valid) => {\n  if (!valid) return { value, applied };\n  const next = {\n    coupon: Math.round(value * 0.9),\n    voucher: Math.max(0, value - 50),\n    shipping: value + 60,\n    points: value + 25,\n    stock: value - 2,\n  };\n  return { value: next[kind], applied: true };\n};\n",
+    "repeats": 2,
+    "timeout": 30000,
+    "jest": "30.5.2",
+    "harness": "function probe(step, kind, { amounts, expected }) {\n  amounts.forEach((value, i) => {\n    const apply = (state) => step(kind, state, true);\n    const fresh = () => ({ value, applied: false });\n    test(i + \" control\", () =>\n      expect(step(kind, fresh(), false)).toEqual(fresh()),\n    );\n    test(i + \" weak\", () => {\n      const first = apply(fresh());\n      const initial = first.value;\n      expect(apply(first).value).toBe(initial);\n    });\n    test(i + \" first\", () =>\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true }),\n    );\n    test(i + \" repeat\", () =>\n      expect(apply(apply(fresh()))).toEqual({\n        value: expected[i],\n        applied: true,\n      }),\n    );\n    test(i + \" independent\", () => {\n      apply(fresh());\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true });\n    });\n  });\n}",
+    "runner": "d949c027aed8fec3a1fb769b02cad42f209691366bc13c46a832080a99657dea",
+    "lock": "fa0c149c25f63528a9515ab6e3141602ea123dd4e0b8f19b5382ad27ec88602c"
+  },
+  "challenge": {
+    "time": "2026-12-23T13:45:40.416Z",
+    "ms": 1159,
+    "node": "v24.16.0",
+    "exit": 1,
+    "command": "jest --runInBand --no-cache --json --runTestsByPath suite.test.js",
+    "rows": {
+      "original": [
+        {
+          "round": 1,
+          "index": 0,
+          "check": "control",
+          "expected": {
+            "value": 1000,
+            "applied": false
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "weak",
+          "expected": 900,
+          "actual": 810,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "first",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 900,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "repeat",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 810,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "independent",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 900,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "control",
+          "expected": {
+            "value": 2000,
+            "applied": false
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "weak",
+          "expected": 1800,
+          "actual": 1620,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "first",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 1800,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "repeat",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 1620,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "independent",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 1800,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "control",
+          "expected": {
+            "value": 750,
+            "applied": false
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "weak",
+          "expected": 675,
+          "actual": 608,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "first",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 675,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "repeat",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 608,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "independent",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 675,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "control",
+          "expected": {
+            "value": 125,
+            "applied": false
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "weak",
+          "expected": 113,
+          "actual": 102,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "first",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 113,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "repeat",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 102,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "independent",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 113,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "control",
+          "expected": {
+            "value": 1,
+            "applied": false
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "weak",
+          "expected": 1,
+          "actual": 1,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "first",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "repeat",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "independent",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "control",
+          "expected": {
+            "value": 5,
+            "applied": false
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "weak",
+          "expected": 5,
+          "actual": 5,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "first",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "repeat",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "independent",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "control",
+          "expected": {
+            "value": 14,
+            "applied": false
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "weak",
+          "expected": 13,
+          "actual": 12,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "first",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 13,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "repeat",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 12,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "independent",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 13,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "control",
+          "expected": {
+            "value": 16,
+            "applied": false
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "weak",
+          "expected": 14,
+          "actual": 13,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "first",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "repeat",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 13,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "independent",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "control",
+          "expected": {
+            "value": 99,
+            "applied": false
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "weak",
+          "expected": 89,
+          "actual": 80,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "first",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 89,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "repeat",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 80,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "independent",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 89,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "control",
+          "expected": {
+            "value": 101,
+            "applied": false
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "weak",
+          "expected": 91,
+          "actual": 82,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "first",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 91,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "repeat",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 82,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "independent",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 91,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "control",
+          "expected": {
+            "value": 555,
+            "applied": false
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "weak",
+          "expected": 500,
+          "actual": 450,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "first",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 500,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "repeat",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 450,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "independent",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 500,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "control",
+          "expected": {
+            "value": 999,
+            "applied": false
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "weak",
+          "expected": 899,
+          "actual": 809,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "first",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 899,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "repeat",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 809,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "independent",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 899,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "control",
+          "expected": {
+            "value": 1000,
+            "applied": false
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "weak",
+          "expected": 900,
+          "actual": 810,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "first",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 900,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "repeat",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 810,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "independent",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 900,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "control",
+          "expected": {
+            "value": 2000,
+            "applied": false
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "weak",
+          "expected": 1800,
+          "actual": 1620,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "first",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 1800,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "repeat",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 1620,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "independent",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 1800,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "control",
+          "expected": {
+            "value": 750,
+            "applied": false
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "weak",
+          "expected": 675,
+          "actual": 608,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "first",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 675,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "repeat",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 608,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "independent",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 675,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "control",
+          "expected": {
+            "value": 125,
+            "applied": false
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "weak",
+          "expected": 113,
+          "actual": 102,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "first",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 113,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "repeat",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 102,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "independent",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 113,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "control",
+          "expected": {
+            "value": 1,
+            "applied": false
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "weak",
+          "expected": 1,
+          "actual": 1,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "first",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "repeat",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "independent",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "control",
+          "expected": {
+            "value": 5,
+            "applied": false
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "weak",
+          "expected": 5,
+          "actual": 5,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "first",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "repeat",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "independent",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "control",
+          "expected": {
+            "value": 14,
+            "applied": false
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "weak",
+          "expected": 13,
+          "actual": 12,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "first",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 13,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "repeat",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 12,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "independent",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 13,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "control",
+          "expected": {
+            "value": 16,
+            "applied": false
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "weak",
+          "expected": 14,
+          "actual": 13,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "first",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "repeat",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 13,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "independent",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "control",
+          "expected": {
+            "value": 99,
+            "applied": false
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "weak",
+          "expected": 89,
+          "actual": 80,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "first",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 89,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "repeat",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 80,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "independent",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 89,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "control",
+          "expected": {
+            "value": 101,
+            "applied": false
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "weak",
+          "expected": 91,
+          "actual": 82,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "first",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 91,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "repeat",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 82,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "independent",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 91,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "control",
+          "expected": {
+            "value": 555,
+            "applied": false
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "weak",
+          "expected": 500,
+          "actual": 450,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "first",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 500,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "repeat",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 450,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "independent",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 500,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "control",
+          "expected": {
+            "value": 999,
+            "applied": false
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "weak",
+          "expected": 899,
+          "actual": 809,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "first",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 899,
+            "applied": true
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "repeat",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 809,
+            "applied": true
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "independent",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 899,
+            "applied": true
+          },
+          "status": "pass"
+        }
+      ],
+      "disabled": [
+        {
+          "round": 1,
+          "index": 0,
+          "check": "control",
+          "expected": {
+            "value": 1000,
+            "applied": false
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "weak",
+          "expected": 1000,
+          "actual": 1000,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "first",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "repeat",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "independent",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "control",
+          "expected": {
+            "value": 2000,
+            "applied": false
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "weak",
+          "expected": 2000,
+          "actual": 2000,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "first",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "repeat",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "independent",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "control",
+          "expected": {
+            "value": 750,
+            "applied": false
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "weak",
+          "expected": 750,
+          "actual": 750,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "first",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "repeat",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "independent",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "control",
+          "expected": {
+            "value": 125,
+            "applied": false
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "weak",
+          "expected": 125,
+          "actual": 125,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "first",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "repeat",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "independent",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "control",
+          "expected": {
+            "value": 1,
+            "applied": false
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "weak",
+          "expected": 1,
+          "actual": 1,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "first",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "repeat",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "independent",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "control",
+          "expected": {
+            "value": 5,
+            "applied": false
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "weak",
+          "expected": 5,
+          "actual": 5,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "first",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "repeat",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "independent",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "control",
+          "expected": {
+            "value": 14,
+            "applied": false
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "weak",
+          "expected": 14,
+          "actual": 14,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "first",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "repeat",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "independent",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "control",
+          "expected": {
+            "value": 16,
+            "applied": false
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "weak",
+          "expected": 16,
+          "actual": 16,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "first",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "repeat",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "independent",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "control",
+          "expected": {
+            "value": 99,
+            "applied": false
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "weak",
+          "expected": 99,
+          "actual": 99,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "first",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "repeat",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "independent",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "control",
+          "expected": {
+            "value": 101,
+            "applied": false
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "weak",
+          "expected": 101,
+          "actual": 101,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "first",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "repeat",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "independent",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "control",
+          "expected": {
+            "value": 555,
+            "applied": false
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "weak",
+          "expected": 555,
+          "actual": 555,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "first",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "repeat",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "independent",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "control",
+          "expected": {
+            "value": 999,
+            "applied": false
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "weak",
+          "expected": 999,
+          "actual": 999,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "first",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "repeat",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "independent",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "control",
+          "expected": {
+            "value": 1000,
+            "applied": false
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "weak",
+          "expected": 1000,
+          "actual": 1000,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "first",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "repeat",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "independent",
+          "expected": {
+            "value": 900,
+            "applied": true
+          },
+          "actual": {
+            "value": 1000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "control",
+          "expected": {
+            "value": 2000,
+            "applied": false
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "weak",
+          "expected": 2000,
+          "actual": 2000,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "first",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "repeat",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "independent",
+          "expected": {
+            "value": 1800,
+            "applied": true
+          },
+          "actual": {
+            "value": 2000,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "control",
+          "expected": {
+            "value": 750,
+            "applied": false
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "weak",
+          "expected": 750,
+          "actual": 750,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "first",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "repeat",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "independent",
+          "expected": {
+            "value": 675,
+            "applied": true
+          },
+          "actual": {
+            "value": 750,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "control",
+          "expected": {
+            "value": 125,
+            "applied": false
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "weak",
+          "expected": 125,
+          "actual": 125,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "first",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "repeat",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "independent",
+          "expected": {
+            "value": 113,
+            "applied": true
+          },
+          "actual": {
+            "value": 125,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "control",
+          "expected": {
+            "value": 1,
+            "applied": false
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "weak",
+          "expected": 1,
+          "actual": 1,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "first",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "repeat",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "independent",
+          "expected": {
+            "value": 1,
+            "applied": true
+          },
+          "actual": {
+            "value": 1,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "control",
+          "expected": {
+            "value": 5,
+            "applied": false
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "weak",
+          "expected": 5,
+          "actual": 5,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "first",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "repeat",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "independent",
+          "expected": {
+            "value": 5,
+            "applied": true
+          },
+          "actual": {
+            "value": 5,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "control",
+          "expected": {
+            "value": 14,
+            "applied": false
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "weak",
+          "expected": 14,
+          "actual": 14,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "first",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "repeat",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "independent",
+          "expected": {
+            "value": 13,
+            "applied": true
+          },
+          "actual": {
+            "value": 14,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "control",
+          "expected": {
+            "value": 16,
+            "applied": false
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "weak",
+          "expected": 16,
+          "actual": 16,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "first",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "repeat",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "independent",
+          "expected": {
+            "value": 14,
+            "applied": true
+          },
+          "actual": {
+            "value": 16,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "control",
+          "expected": {
+            "value": 99,
+            "applied": false
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "weak",
+          "expected": 99,
+          "actual": 99,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "first",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "repeat",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "independent",
+          "expected": {
+            "value": 89,
+            "applied": true
+          },
+          "actual": {
+            "value": 99,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "control",
+          "expected": {
+            "value": 101,
+            "applied": false
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "weak",
+          "expected": 101,
+          "actual": 101,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "first",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "repeat",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "independent",
+          "expected": {
+            "value": 91,
+            "applied": true
+          },
+          "actual": {
+            "value": 101,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "control",
+          "expected": {
+            "value": 555,
+            "applied": false
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "weak",
+          "expected": 555,
+          "actual": 555,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "first",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "repeat",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "independent",
+          "expected": {
+            "value": 500,
+            "applied": true
+          },
+          "actual": {
+            "value": 555,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "control",
+          "expected": {
+            "value": 999,
+            "applied": false
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "weak",
+          "expected": 999,
+          "actual": 999,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "first",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "repeat",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "independent",
+          "expected": {
+            "value": 899,
+            "applied": true
+          },
+          "actual": {
+            "value": 999,
+            "applied": false
+          },
+          "status": "fail"
+        }
+      ]
+    }
+  }
+}

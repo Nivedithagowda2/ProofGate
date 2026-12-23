@@ -1,0 +1,561 @@
+{
+  "bundle": {
+    "kind": "coupon",
+    "spec": {
+      "report": "My discount applied twice",
+      "rule": "Take 10% off once, rounding to nearest rupee",
+      "amounts": [
+        1000,
+        2000,
+        750,
+        125
+      ],
+      "expected": [
+        900,
+        1800,
+        675,
+        113
+      ]
+    },
+    "original": "// Deliberate bug: the retry ignores the applied flag.\nmodule.exports = (kind, { value, applied }, valid) => {\n  if (!valid) return { value, applied };\n  const next = {\n    coupon: Math.round(value * 0.9),\n    voucher: Math.max(0, value - 50),\n    shipping: value + 60,\n    points: value + 25,\n    stock: value - 2,\n  };\n  return { value: next[kind], applied: true };\n};\n",
+    "repeats": 2,
+    "timeout": 30000,
+    "jest": "30.5.2",
+    "harness": "function probe(step, kind, { amounts, expected }) {\n  amounts.forEach((value, i) => {\n    const apply = (state) => step(kind, state, true);\n    const fresh = () => ({ value, applied: false });\n    test(i + \" control\", () =>\n      expect(step(kind, fresh(), false)).toEqual(fresh()),\n    );\n    test(i + \" weak\", () => {\n      const first = apply(fresh());\n      const initial = first.value;\n      expect(apply(first).value).toBe(initial);\n    });\n    test(i + \" first\", () =>\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true }),\n    );\n    test(i + \" repeat\", () =>\n      expect(apply(apply(fresh()))).toEqual({\n        value: expected[i],\n        applied: true,\n      }),\n    );\n    test(i + \" independent\", () => {\n      apply(fresh());\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true });\n    });\n  });\n}",
+    "runner": "d487fb4181ebaae7d036cad27c0ab01b7f1e3ed0dfda6022658cda361bc509a9",
+    "lock": "3780097f64dcd9c42b2e9aa477cc8c444f73c7ed0325eeb1b2e98d1e5b7bace3"
+  },
+  "challenge": {
+    "time": "2026-12-21T17:36:00.143Z",
+    "ms": 487,
+    "node": "v24.24.0",
+    "exit": 1,
+    "command": "jest --runInBand --no-cache --json --runTestsByPath suite.test.js",
+    "rows": {
+      "original": [
+        {
+          "round": 1,
+          "index": 0,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "weak",
+          "status": "fail",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 900\nReceived: 810\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:11:34)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)\n    at _callCircusTest (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)\n    at _runTestInContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)\n    at runTestWithContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "first",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"applied\": true,\n-   \"value\": 900,\n+   \"value\": 810,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "independent",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "weak",
+          "status": "fail",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 1800\nReceived: 1620\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:11:34)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)\n    at _callCircusTest (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)\n    at _runTestInContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)\n    at runTestWithContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "first",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"applied\": true,\n-   \"value\": 1800,\n+   \"value\": 1620,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "independent",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "weak",
+          "status": "fail",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 675\nReceived: 608\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:11:34)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)\n    at _callCircusTest (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)\n    at _runTestInContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)\n    at runTestWithContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "first",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"applied\": true,\n-   \"value\": 675,\n+   \"value\": 608,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "independent",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "weak",
+          "status": "fail",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 113\nReceived: 102\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:11:34)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)\n    at _callCircusTest (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)\n    at _runTestInContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)\n    at runTestWithContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "first",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"applied\": true,\n-   \"value\": 113,\n+   \"value\": 102,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "independent",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "weak",
+          "status": "fail",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 900\nReceived: 810\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:11:34)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)\n    at _callCircusTest (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)\n    at _runTestInContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)\n    at runTestWithContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "first",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"applied\": true,\n-   \"value\": 900,\n+   \"value\": 810,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "independent",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "weak",
+          "status": "fail",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 1800\nReceived: 1620\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:11:34)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)\n    at _callCircusTest (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)\n    at _runTestInContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)\n    at runTestWithContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "first",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"applied\": true,\n-   \"value\": 1800,\n+   \"value\": 1620,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "independent",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "weak",
+          "status": "fail",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 675\nReceived: 608\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:11:34)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)\n    at _callCircusTest (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)\n    at _runTestInContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)\n    at runTestWithContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "first",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"applied\": true,\n-   \"value\": 675,\n+   \"value\": 608,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "independent",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "weak",
+          "status": "fail",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 113\nReceived: 102\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:11:34)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)\n    at _callCircusTest (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)\n    at _runTestInContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)\n    at runTestWithContext (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "first",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n    \"applied\": true,\n-   \"value\": 113,\n+   \"value\": 102,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "independent",
+          "status": "pass"
+        }
+      ],
+      "disabled": [
+        {
+          "round": 1,
+          "index": 0,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "weak",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "first",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 900,\n+   \"applied\": false,\n+   \"value\": 1000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:14:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 900,\n+   \"applied\": false,\n+   \"value\": 1000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "check": "independent",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 900,\n+   \"applied\": false,\n+   \"value\": 1000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:24:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "weak",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "first",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 1800,\n+   \"applied\": false,\n+   \"value\": 2000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:14:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 1800,\n+   \"applied\": false,\n+   \"value\": 2000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "independent",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 1800,\n+   \"applied\": false,\n+   \"value\": 2000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:24:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "weak",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "first",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 675,\n+   \"applied\": false,\n+   \"value\": 750,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:14:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 675,\n+   \"applied\": false,\n+   \"value\": 750,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "independent",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 675,\n+   \"applied\": false,\n+   \"value\": 750,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:24:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "weak",
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "first",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 113,\n+   \"applied\": false,\n+   \"value\": 125,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:14:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 113,\n+   \"applied\": false,\n+   \"value\": 125,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "independent",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 113,\n+   \"applied\": false,\n+   \"value\": 125,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:24:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "weak",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "first",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 900,\n+   \"applied\": false,\n+   \"value\": 1000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:14:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 900,\n+   \"applied\": false,\n+   \"value\": 1000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "independent",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 900,\n+   \"applied\": false,\n+   \"value\": 1000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:24:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "weak",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "first",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 1800,\n+   \"applied\": false,\n+   \"value\": 2000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:14:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 1800,\n+   \"applied\": false,\n+   \"value\": 2000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "independent",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 1800,\n+   \"applied\": false,\n+   \"value\": 2000,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:24:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "weak",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "first",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 675,\n+   \"applied\": false,\n+   \"value\": 750,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:14:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 675,\n+   \"applied\": false,\n+   \"value\": 750,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "independent",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 675,\n+   \"applied\": false,\n+   \"value\": 750,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:24:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "control",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "weak",
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "first",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 113,\n+   \"applied\": false,\n+   \"value\": 125,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:14:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "repeat",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 113,\n+   \"applied\": false,\n+   \"value\": 125,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:17:37)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "independent",
+          "status": "fail",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"applied\": true,\n-   \"value\": 113,\n+   \"applied\": false,\n+   \"value\": 125,\n  }\n    at Object.<anonymous> (/workspace/scratch/d46d4c3465bf/ProofGate/.proofgate/job-urR3ve/suite.test.js:24:30)\n    at Promise.finally.completed (/workspace/scratch/d46d4c3465bf/ProofGate/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)"
+        }
+      ]
+    }
+  }
+}

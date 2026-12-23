@@ -1,0 +1,10 @@
+﻿{
+    "tokens_used":  5012,
+    "stage":  "Test",
+    "model":  "Unavailable from supplied output",
+    "task":  "Independent coupon regression test generation",
+    "reasoning_effort":  "Unavailable from supplied output",
+    "outcome":  "Generated test proposals and six defective examples",
+    "recorded_at":  "2026-12-23T18:39:15.0735129+05:30",
+    "session":  "001"
+}

@@ -1,0 +1,5 @@
+685e9dc 2026-12-21T17:33:15Z Define the independent verification contract and evidence policy
+fb166ff 2026-12-21T17:33:59Z Add replay contracts, Jest challenge runner and versioned review boundary
+4553484 2026-12-21T17:35:28Z Compare isolated Jest runs and expose replayable shop evidence via CLI and dashboard
+87d82e7 2026-12-21T17:36:11Z Test verdict failures, format sources and add Docker and CI automation
+6b2f062 2026-12-21T17:37:39Z Document human approval and package measured sample runs and review findings

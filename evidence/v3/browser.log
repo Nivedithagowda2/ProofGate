@@ -1,0 +1,6 @@
+Application 3 on example 1 expected {"value":900,"applied":true}, received {"value":810,"applied":true}
+proofgate-72d06c23-8f6a-408c-842d-b2d6a6134ee2.json
+Repeat defect reproduced on original. All required candidate checks passed twice.
+proofgate-efde6ad0-055f-484e-8fb5-866f168ae810.json
+First ₹900 → Repeat ₹810 · Expected ₹900
+mobile width 390

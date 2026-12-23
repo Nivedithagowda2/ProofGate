@@ -1,0 +1,23 @@
+{
+  "name": "proofgate",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "jest --runInBand",
+    "start": "node src/server.js",
+    "gate": "node src/cli.js",
+    "benchmark": "node src/cli.js benchmark",
+    "demo": "node src/cli.js demo",
+    "showcase": "node src/showcase.js",
+    "review": "node src/review.js",
+    "propose": "node src/propose.js"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "express": "^5.3.0",
+    "jest": "^30.5.2"
+  }
+}

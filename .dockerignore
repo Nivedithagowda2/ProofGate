@@ -1,0 +1,4 @@
+.git
+.proofgate
+node_modules
+.env*

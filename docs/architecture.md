@@ -1,0 +1,10 @@
+# How a verification runs
+
+1. The CLI selects a rule and reads its default or custom JSON object. Ajv compiles the closed draft-07 schema in src/contract.schema.json. The independent BigInt oracle in src/contract.js compares every expected value against the chosen kind. Text does not set the calculation.
+2. src/replay.js packages the original, contract, unchanged five-check probe, two rounds, timeout, Jest version, lock digest and a digest of the replay, instrumentation, evidence and validation files. The draft challenge runs only the original and disabled training module. src/author.js validates the challenge before saving and again before freezing. A changed plan requires a new draft.
+3. A reviewer reads the draft and explicitly approves its ID. Demo and benchmark mark their own examples as unapproved. The frozen digest identifies the version. Loading rehashes the parsed JSON. Writes use exclusive creation.
+4. src/verify.js rebuilds and compares the plan before reading candidate files. It starts a separate Jest process for each revision. The generated suite resets modules between rounds. src/instrument.js records the matcher operands and outcome. Both the Jest JSON and those observations must agree. The validator checks each input, check and round and compares both rounds.
+5. Missing evidence, exceptions, syntax failures, timeouts and unstable results are inconclusive. The original must fail weak and repeat together on at least one input and have no unrelated failures. A stable candidate assertion failure then blocks. A complete clean candidate passes. Reports store the frozen ID, run UUID, revision hashes, filenames, job metadata and comparisons. Content digests still name the files.
+6. Express serves the dashboard, local and sample runs, and the original coupon replay. Historical records fall back to the variant name and frozen ID. The dashboard never launches verification.
+
+The benchmark is a separate CLI branch. Only after a sample freeze does it load the evaluation catalog and materialize standalone modules in a temporary directory. The catalog is never part of the probe.

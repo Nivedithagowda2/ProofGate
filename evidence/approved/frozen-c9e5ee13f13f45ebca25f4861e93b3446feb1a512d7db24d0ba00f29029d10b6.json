@@ -1,0 +1,48 @@
+{
+  "bundle": {
+    "kind": "coupon",
+    "spec": {
+      "report": "Verify that a 10 percent discount is applied exactly once per cart across 12 distinct positive integer amounts, with totals rounded to the nearest whole rupee.",
+      "rule": "Math.round(amount * 0.9)",
+      "amounts": [
+        1000,
+        2000,
+        750,
+        125,
+        1,
+        5,
+        14,
+        16,
+        99,
+        101,
+        555,
+        999
+      ],
+      "expected": [
+        900,
+        1800,
+        675,
+        113,
+        1,
+        5,
+        13,
+        14,
+        89,
+        91,
+        500,
+        899
+      ]
+    },
+    "original": "// Deliberate bug: the retry ignores the applied flag.\nmodule.exports = (kind, { value, applied }, valid) => {\n  if (!valid) return { value, applied };\n  const next = {\n    coupon: Math.round(value * 0.9),\n    voucher: Math.max(0, value - 50),\n    shipping: value + 60,\n    points: value + 25,\n    stock: value - 2,\n  };\n  return { value: next[kind], applied: true };\n};\n",
+    "repeats": 2,
+    "timeout": 30000,
+    "jest": "30.5.2",
+    "harness": "function probe(step, kind, { amounts, expected }) {\n  amounts.forEach((value, i) => {\n    const apply = (state) => step(kind, state, true);\n    const fresh = () => ({ value, applied: false });\n    test(i + \" control\", () =>\n      expect(step(kind, fresh(), false)).toEqual(fresh()),\n    );\n    test(i + \" weak\", () => {\n      const first = apply(fresh());\n      const initial = first.value;\n      expect(apply(first).value).toBe(initial);\n    });\n    test(i + \" first\", () =>\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true }),\n    );\n    test(i + \" repeat\", () =>\n      expect(apply(apply(fresh()))).toEqual({\n        value: expected[i],\n        applied: true,\n      }),\n    );\n    test(i + \" independent\", () => {\n      apply(fresh());\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true });\n    });\n  });\n}",
+    "runner": "d949c027aed8fec3a1fb769b02cad42f209691366bc13c46a832080a99657dea",
+    "lock": "fa0c149c25f63528a9515ab6e3141602ea123dd4e0b8f19b5382ad27ec88602c"
+  },
+  "draftId": "d97dfccdf4e847c36800e768131537ae811c16ba7f3ebb14da68d0ca28221fa8",
+  "reviewer": "Niveditha",
+  "example": false,
+  "frozenAt": "2026-12-23T13:47:43.890Z"
+}

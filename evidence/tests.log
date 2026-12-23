@@ -1,0 +1,45 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> proofgate@1.0.0 test
+> jest --runInBand
+
+  console.log
+    {
+      "report": "My discount applied twice",
+      "rule": "Take 10% off once, rounding to nearest rupee",
+      "amounts": [
+        1000,
+        2000,
+        750,
+        125
+      ],
+      "expected": [
+        900,
+        1800,
+        675,
+        113
+      ]
+    }
+
+      at log (src/author.js:19:11)
+
+  console.log
+    ┌─────────┬────────────┬──────────────┬───────────────┐
+    │ (index) │ variant    │ weakFailures │ firstFailures │
+    ├─────────┼────────────┼──────────────┼───────────────┤
+    │ 0       │ 'original' │ 8            │ 0             │
+    │ 1       │ 'disabled' │ 0            │ 8             │
+    └─────────┴────────────┴──────────────┴───────────────┘
+
+      at table (src/author.js:20:11)
+
+  console.log
+    Review .proofgate/draft-9e99324b3590fce5e226a1915fbaad359360d1999420b16e5878c209be573920.json including the strengthened harness.
+
+      at log (src/author.js:29:11)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        1.589 s
+Ran all test suites.

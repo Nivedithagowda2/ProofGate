@@ -1,0 +1,7 @@
+draft coupon 0 ['Draft 9a570eaa7708cbd7e219da62eb9e1e334b9a361a42a24d60c23120ed0fcc9f30']
+approve simulated-review 2 Inconclusive: Use demo | benchmark | draft KIND [contract.json] | approve DRAFT_ID "Reviewer" --approve | verify FROZEN_ID candidate.js
+
+approve --approve 0 ['Frozen d0c338efa94521a665724fbec385fb29db9a44cd67189786f5ef3b8d02b1f3ce']
+verify fixtures/correct.js 0 ['}']
+verify fixtures/disabled.js 1 ['}']
+verify fixtures/broken.js 2 ['}']
