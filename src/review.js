@@ -2,7 +2,7 @@ const {draft,load,freeze}=require('./author');
 const fs=require('node:fs');
 const readline=require('node:readline/promises');
 async function main(){
-  const file=process.argv[2]||'evidence/codex/coupon-contract.json';
+  const file=process.argv[2]||'fixtures/coupon-hardening.json';
   const id=draft('coupon',JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')));
   const {bundle}=load('draft',id);
   console.log(bundle.original,bundle.harness);

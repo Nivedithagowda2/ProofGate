@@ -13,9 +13,9 @@ ProofGate helps developers detect incorrect patches before they reach production
 [![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Built with Codex](https://img.shields.io/badge/Built_with-OpenAI_Codex-412991?style=for-the-badge)](https://openai.com/codex/)
 
-![Tests](https://img.shields.io/badge/Tests-37%2F37_Passed-success)
-![Benchmark](https://img.shields.io/badge/Benchmark-60%2F60-success)
-![Diagnostics](https://img.shields.io/badge/Diagnostics-10%2F10-success)
+![Tests](https://img.shields.io/badge/Tests-60%2F60_Passed-success)
+![Benchmark](https://img.shields.io/badge/Benchmark-64%2F64-success)
+![Diagnostics](https://img.shields.io/badge/Diagnostics-15%2F15-success)
 ![Version](https://img.shields.io/badge/Version-V3-blue)
 
 [Live Demo](https://proofgate-yi13.onrender.com/) •
@@ -254,6 +254,10 @@ ProofGate avoids making an unsupported correctness decision.
 
 ##  Benchmark Results
 
+The [current coupon draft](docs/verification-hardening.md) adds four known regressions. The unapproved sample matched 64/64 candidate verdicts and reason codes. Separately, 15/15 verifier diagnostics passed. [Engineering report and review steps](evidence/hardening/engineering-report.md)
+
+### Historical V3 benchmark
+
 ProofGate V3 was evaluated against a controlled public benchmark covering five business scenarios.
 
 | Metric | Recorded result |
@@ -309,7 +313,7 @@ Each scenario contains multiple candidate implementations and expected outcomes.
 
 ##  Verification Checks
 
-ProofGate V3 performs six behavioral checks for each input.
+The current coupon draft schedules nine checks per input. Other scenarios retain six.
 
 | Check | Purpose |
 |---|---|
@@ -317,16 +321,19 @@ ProofGate V3 performs six behavioral checks for each input.
 | Weak | Compare the first and second resulting totals |
 | First | Confirm that the intended business operation works |
 | Repeat | Verify that the second application preserves the expected result |
-| Retries | Verify the expected behavior across ten applications |
+| Retries | Verify every application through 20 for coupons and 10 for other scenarios |
 | Independent | Confirm that separate carts operate independently |
+| Reconstructed | Retry a coupon after a JSON round trip |
+| Invalid after use | Preserve the redeemed state through an invalid request and a retry |
+| Interleaved | Recheck both carts while alternating operations at distinct prices |
 
-The approved coupon contract contains 12 distinct input amounts.
+The proposed coupon contract contains 17 distinct input amounts. The historical approved 12-input coupon run scheduled 144 checks per revision.
 
 ```text
-12 input amounts
-× 6 behavioral checks
+17 input amounts
+× 9 behavioral checks
 × 2 execution rounds
-= 144 scheduled checks per revision
+= 306 scheduled checks per revision
 ```
 
 Incomplete or errored executions are handled separately.

@@ -10,32 +10,43 @@ const explanations = {
   inconsistent_execution: "The two rounds produced different results.",
   execution_error: "The runner did not complete reliably.",
 };
-function decide(base, candidate, count, jobs = {}) {
-  const outcome = (i, code, reason) => ({ verdict: labels[i], code, reason });
-  for (const [side, rows] of [["original", base], ["candidate", candidate]]) {
-    const job = jobs[side];
-    const code = job?.error ? job.code || "execution_error" : issue(rows, count);
-    if (code) return outcome(2, code, side + " - " + explanations[code] +
-      (job?.error ? " " + job.error : ""));
-    if (side === "original" && !reproduces(rows))
-      return outcome(2, "baseline_mismatch", "The original did not isolate the repeat defect.");
-  }
+function candidateComparison(candidate) {
+  const failureResult = reason => ({ code: "assertion_failure", reason });
   const failure = candidate.find(x => x.status === "fail");
   if (failure?.check === "retries" && Array.isArray(failure.actual)) {
     const pos = failure.actual.findIndex((state, i) =>
       !require("node:util").isDeepStrictEqual(state, failure.expected[i]));
-    if (pos >= 0) return outcome(1, "assertion_failure",
+    if (pos >= 0) return failureResult(
       "Application " + (pos + 1) + " on example " + (failure.index + 1) +
       " expected " + JSON.stringify(failure.expected[pos]) +
       ", received " + JSON.stringify(failure.actual[pos]));
   }
   if (failure)
-    return outcome(1, "assertion_failure",
+    return failureResult(
       "Failed " + failure.check + " on example " + (failure.index + 1) +
       ("actual" in failure ? ". Expected " + JSON.stringify(failure.expected) +
         ", received " + JSON.stringify(failure.actual) : ""));
-  return outcome(0, "passed",
-    "Repeat defect reproduced on original. All required candidate checks passed twice.");
+  return { code: "passed", reason: "All required candidate checks passed twice." };
+}
+
+function decide(base, candidate, count, jobs = {}, bundle) {
+  function problem(side, rows) {
+    const job = jobs[side];
+    const code = job?.error ? job.code || "execution_error" : issue(rows, count, bundle);
+    if (code) return { code, reason: side + " - " + explanations[code] +
+      (job?.error ? " " + job.error : "") };
+  }
+  const baseline = problem("original", base) || (reproduces(base, bundle?.kind)
+    ? { code: "reproduced", reason: "Repeat defect reproduced on original." }
+    : { code: "baseline_mismatch", reason: "The original did not isolate the repeat defect." });
+  const diagnostic = problem("candidate", candidate) || candidateComparison(candidate);
+  const diagnostics = { baseline, candidate: diagnostic };
+  if (baseline.code !== "reproduced")
+    return { verdict: labels[2], ...baseline, diagnostics };
+  const verdict = diagnostic.code === "passed" ? labels[0] :
+    diagnostic.code === "assertion_failure" ? labels[1] : labels[2];
+  return { verdict, ...diagnostic, diagnostics,
+    reason: diagnostic.code === "passed" ? baseline.reason + " " + diagnostic.reason : diagnostic.reason };
 }
 function evaluate(id, files) {
   const frozen = load("frozen", id);
@@ -69,8 +80,8 @@ function evaluate(id, files) {
       filename: require("node:path").basename(files[name]),
       ...decide(run.rows.original, rows, b.spec.amounts.length, {
         original: run.jobs.original, candidate: run.jobs[name],
-      }),
-      weak: issue(rows, b.spec.amounts.length) ? null : rows
+      }, b),
+      weak: issue(rows, b.spec.amounts.length, b) ? null : rows
           ?.filter((x) => x.check === "weak")
           .every((x) => x.status === "pass") ?? null,
     };

@@ -11,6 +11,11 @@ function instrument() {
   return (actual) => {
     function compare(method, expected) {
       const key = global.expect.getState().currentTestName;
+      // One complete comparison per test. Never replace a prior observation.
+      if (observations.has(key)) {
+        observations.set(key, { status: "error" });
+        throw Error("Duplicate comparison for " + key);
+      }
       const entry = JSON.parse(JSON.stringify({ expected, actual }, (_, value) =>
         typeof value === "undefined" || typeof value === "bigint" ||
         (typeof value === "number" && !Number.isFinite(value))

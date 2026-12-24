@@ -1,0 +1,206 @@
+{
+  "revision": "aa532423cccc0362e6d5bc9de5eef12cd556c613",
+  "node": "v24.16.0",
+  "tests": {
+    "exit": 0,
+    "suites": "Test Suites: 4 passed, 4 total",
+    "tests": "Tests:       37 passed, 37 total"
+  },
+  "benchmark": {
+    "exit": 0,
+    "file": ".proofgate/benchmark-f46e7f59-bf2c-41a9-97e5-36f5e686ee81.json",
+    "time": "2026-12-24T15:43:56.024Z",
+    "summary": {
+      "total": 60,
+      "agreement": 60,
+      "weakFalseAccepts": 40,
+      "falseAccepts": 0,
+      "diagnostics": 10,
+      "diagnosticsPassed": 10
+    }
+  },
+  "coupon": {
+    "time": "2026-12-24T15:44:25.499Z",
+    "frozenId": "3445396c1abecbda41bc0b2c16383d2950fc85980d07fed52acfddf6ce1d5bfc",
+    "example": false,
+    "amounts": [
+      1000,
+      2000,
+      750,
+      125,
+      1,
+      5,
+      14,
+      16,
+      99,
+      101,
+      555,
+      999
+    ],
+    "runId": "43ef16d4-a414-4aef-83e1-303dff4f44db",
+    "file": ".proofgate/run-8cb7c3f4bfd497f735869e9a5f6c41ffb74f504e360c71a8f37e4a9275aa65af.json",
+    "revisions": {
+      "original": "a3ffcc46519d5ffb609c7da2fa118188bd258fd023fd14bc02e3b8a9f7f8cee9",
+      "identity": "b82201b29bfd1a3fe3b7465d54146def38610b80dcae4e47582b48b32af02ba0",
+      "shared": "ec4ce54acb6c1f84809687254ccffcd26d439300c838ccc1d23f1e25be1e6343",
+      "reset": "f28ad35a41dd5ba39b9a34901e93384464b0fabc335ec9d8e87a553e4d7648c7",
+      "eleven": "671ded817cd730997854477ca8cb1b54943e0680c651d292dbe0df350242e64e",
+      "correct": "6414eef2f7593e83db26dce0441ad4217d477b8ea0b29da02805e238fc9d97e2"
+    },
+    "regressions": [
+      {
+        "name": "identity",
+        "filename": "identity.js",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+        "weak": true,
+        "rows": 144,
+        "first": {
+          "value": 900,
+          "applied": true
+        },
+        "actual": {
+          "value": 810,
+          "applied": true
+        },
+        "expected": {
+          "value": 900,
+          "applied": true
+        }
+      },
+      {
+        "name": "shared",
+        "filename": "shared.js",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+        "weak": true,
+        "rows": 144,
+        "first": {
+          "applied": true,
+          "value": 900
+        },
+        "actual": {
+          "applied": true,
+          "value": 1800
+        },
+        "expected": {
+          "value": 900,
+          "applied": true
+        }
+      },
+      {
+        "name": "reset",
+        "filename": "reset.js",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+        "weak": true,
+        "rows": 144,
+        "first": {
+          "value": 900,
+          "applied": true
+        },
+        "actual": {
+          "value": 900,
+          "applied": false
+        },
+        "expected": {
+          "value": 900,
+          "applied": true
+        }
+      },
+      {
+        "name": "eleven",
+        "filename": "eleven.js",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+        "weak": true,
+        "rows": 144,
+        "first": {
+          "value": 900,
+          "applied": true
+        },
+        "actual": {
+          "value": 810,
+          "applied": true
+        },
+        "expected": {
+          "value": 900,
+          "applied": true
+        }
+      },
+      {
+        "name": "correct",
+        "filename": "correct.js",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+        "weak": true,
+        "rows": 144,
+        "first": {
+          "value": 900,
+          "applied": true
+        }
+      }
+    ]
+  },
+  "arithmetic": [
+    {
+      "value": 1,
+      "expected": 1,
+      "original": 1,
+      "correct": 1
+    },
+    {
+      "value": 5,
+      "expected": 5,
+      "original": 5,
+      "correct": 5
+    },
+    {
+      "value": 6,
+      "expected": 5,
+      "original": 5,
+      "correct": 5
+    },
+    {
+      "value": 15,
+      "expected": 14,
+      "original": 14,
+      "correct": 14
+    },
+    {
+      "value": 125,
+      "expected": 113,
+      "original": 113,
+      "correct": 113
+    },
+    {
+      "value": 1000,
+      "expected": 900,
+      "original": 900,
+      "correct": 900
+    },
+    {
+      "value": 9007199254740985,
+      "expected": 8106479329266887,
+      "original": 8106479329266887,
+      "correct": 8106479329266886
+    },
+    {
+      "value": 9007199254740986,
+      "expected": 8106479329266887,
+      "original": 8106479329266888,
+      "correct": 8106479329266888
+    },
+    {
+      "value": 9007199254740991,
+      "expected": 8106479329266892,
+      "original": 8106479329266892,
+      "correct": 8106479329266891
+    }
+  ]
+}

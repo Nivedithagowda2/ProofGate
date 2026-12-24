@@ -6,6 +6,7 @@ const { spawnSync } = require("node:child_process");
 const hash = (data) => crypto.createHash("sha256").update(data).digest("hex");
 const read = (name) => fs.readFileSync(name, "utf8");
 const contracts = require("../fixtures/contracts.json");
+const { schedule } = require("./evidence");
 
 function plan(kind, spec = contracts[kind]) {
   if (!Object.hasOwn(contracts, kind)) throw Error("Unsupported contract kind");
@@ -13,6 +14,7 @@ function plan(kind, spec = contracts[kind]) {
   return {
     kind,
     spec,
+    ...schedule(kind),
     original: read("fixtures/original.js"),
     repeats: 2,
     timeout: 30000,
@@ -25,7 +27,7 @@ function plan(kind, spec = contracts[kind]) {
 }
 
 // Stringified into the frozen suite. Each test starts from fresh state.
-function probe(step, kind, { amounts, expected }) {
+function probe(step, kind, { amounts, expected }, applications) {
   amounts.forEach((value, i) => {
     const apply = (state) => step(kind, state, true);
     const fresh = () => ({ value, applied: false });
@@ -49,17 +51,44 @@ function probe(step, kind, { amounts, expected }) {
     test(i + " retries", () => {
       let state = fresh();
       const history = [];
-      for (let n = 1; n <= 10; n++) {
+      for (let n = 1; n <= applications; n++) {
         state = apply(state);
         history.push({ ...state });
       }
-      expect(history).toEqual(Array.from({ length: 10 }, () => ({
+      expect(history).toEqual(Array.from({ length: applications }, () => ({
         value: expected[i], applied: true,
       })));
     });
     test(i + " independent", () => {
       apply(fresh());
       expect(apply(fresh())).toEqual({ value: expected[i], applied: true });
+    });
+    if (kind !== "coupon") return;
+    const redeemed = { value: expected[i], applied: true };
+    test(i + " reconstructed", () => {
+      const restored = JSON.parse(JSON.stringify(apply(fresh())));
+      expect(apply(restored)).toEqual(redeemed);
+    });
+    test(i + " invalidAfter", () => {
+      const first = apply(fresh());
+      const before = { ...first };
+      const invalid = step(kind, first, false);
+      // Snapshot both references before a retry can repair a mutated flag.
+      const history = [before, { ...first }, { ...invalid }, apply(invalid)];
+      expect(history).toEqual([redeemed, redeemed, redeemed, redeemed]);
+    });
+    test(i + " interleaved", () => {
+      const j = (i + 1) % amounts.length;
+      const other = { value: expected[j], applied: true };
+      const a = apply(fresh());
+      const history = [{ ...a }];
+      const b = apply({ value: amounts[j], applied: false });
+      history.push({ ...a }, { ...b });
+      const retryA = apply(a);
+      history.push({ ...retryA }, { ...b });
+      const retryB = apply(b);
+      history.push({ ...retryA }, { ...retryB });
+      expect(history).toEqual([redeemed, redeemed, other, redeemed, other, redeemed, other]);
     });
   });
 }
@@ -91,6 +120,7 @@ function execute(bundle, sources) {
             JSON.stringify(bundle.kind) +
             "," +
             JSON.stringify(bundle.spec) +
+            "," + bundle.applications +
             ")});",
         );
     });
@@ -136,13 +166,15 @@ function execute(bundle, sources) {
     }
     const assertions = data?.testResults?.[0]?.assertionResults;
     if (data?.testResults?.length !== 1 || !Array.isArray(assertions) ||
-        assertions.length !== keys.length * bundle.repeats * bundle.spec.amounts.length * 6)
+        assertions.length !== keys.length * bundle.repeats * bundle.spec.amounts.length * bundle.checks.length ||
+        !observations || Object.keys(observations).length > assertions.length)
       return fault("missing_tests", "Unexpected test count");
     const rows = Object.fromEntries(keys.map(k => [k, []]));
     for (const a of assertions) {
       const group = /^(\d+)-([01])$/.exec(a?.ancestorTitles?.[0]);
-      const title = /^(\d+) (control|weak|first|repeat|retries|independent)$/.exec(a?.title);
-      if (!group || !title || !keys[group[1]] || !["passed", "failed"].includes(a.status))
+      const title = /^(\d+) (\w+)$/.exec(a?.title);
+      if (!group || !title || !bundle.checks.includes(title[2]) ||
+          !keys[group[1]] || !["passed", "failed"].includes(a.status))
         return fault("missing_tests", "Unrecognized or skipped test");
       const obs = observations?.[group[0] + " " + a.title];
       const status = a.status === "passed" ? "pass" : "fail";

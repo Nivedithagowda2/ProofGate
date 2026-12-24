@@ -1,0 +1,527 @@
+{
+  "reviewDraft": "006e37c5ce4e269182d19a065b76b8c652d8aaac1807b098dd58f2898d3c6c97",
+  "runner": "dbab668faea3289e915a4d2dd31e51901c87b087131a40fafeb1739e1b3f3523",
+  "lock": "1918fa42777745d9c90091a74038dd6743dde15407a817b3bad9fdc4da1171e5",
+  "tests": {
+    "exit": 0,
+    "suites": "Test Suites: 5 passed, 5 total",
+    "tests": "Tests:       60 passed, 60 total"
+  },
+  "benchmark": {
+    "file": ".proofgate/benchmark-62e97bd1-e4a8-4091-b200-ea47ece03171.json",
+    "time": "2026-12-24T15:51:12.127Z",
+    "exit": 0,
+    "summary": {
+      "total": 64,
+      "agreement": 64,
+      "weakFalseAccepts": 44,
+      "falseAccepts": 0,
+      "diagnostics": 15,
+      "diagnosticsPassed": 15
+    },
+    "matchingPriorVerdictsAndCodes": 60,
+    "byVerdict": {
+      "Blocked": 49,
+      "Checks passed": 10,
+      "Inconclusive": 5
+    },
+    "diagnostics": [
+      {
+        "name": "extra field",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "duplicate input",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "fraction",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "blank rule",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "wrong arithmetic",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "unequal lengths",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "absent evidence",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "partial evidence",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "duplicate round",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "changed output",
+        "expected": "inconsistent_execution",
+        "actual": "inconsistent_execution"
+      },
+      {
+        "name": "missing reconstructed",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "missing invalidAfter",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "missing interleaved",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "truncated retry trace",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "baseline gate and candidate evidence",
+        "expected": "baseline_mismatch/assertion_failure",
+        "actual": "baseline_mismatch/assertion_failure"
+      }
+    ]
+  },
+  "samples": [
+    {
+      "file": ".proofgate/run-df89bdf554b6e807275a3428f6b2bd2f170783d71d5b838f944674abcb7798c1.json",
+      "id": "c5b744add45d3c47830685ecb7adefaf5f5c8f4d1f1fa6fe8ed7a5f29e0dea6e",
+      "runId": "dadb4ae8-9b03-4e0b-89db-76b491196d85",
+      "draftId": "02da26bd2489e52a7d7b9136fb5232864f7f65c0a870384450f7bb4a19e3deaa",
+      "example": true,
+      "inputs": 12,
+      "samePlanAsReview": false,
+      "revisions": {
+        "original": "954829d9a2c3b0a4edaa9ce26d8a53a612f8df050aeb7deb039330ad97298c5d",
+        "identity": "b82201b29bfd1a3fe3b7465d54146def38610b80dcae4e47582b48b32af02ba0",
+        "shared": "ec4ce54acb6c1f84809687254ccffcd26d439300c838ccc1d23f1e25be1e6343",
+        "reset": "f28ad35a41dd5ba39b9a34901e93384464b0fabc335ec9d8e87a553e4d7648c7",
+        "eleven": "671ded817cd730997854477ca8cb1b54943e0680c651d292dbe0df350242e64e",
+        "correct": "599e9ab8cf30d2658fa24baa15268e7644060e4f9c8ebafe861d59407aa2eb4f"
+      },
+      "results": [
+        {
+          "name": "identity",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 216,
+          "failedChecks": [
+            "reconstructed"
+          ],
+          "reason": "Failed reconstructed on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}"
+        },
+        {
+          "name": "shared",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 216,
+          "failedChecks": [
+            "interleaved"
+          ],
+          "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"applied\":true,\"value\":900},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800}]"
+        },
+        {
+          "name": "reset",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 216,
+          "failedChecks": [
+            "invalidAfter"
+          ],
+          "reason": "Failed invalidAfter on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":false},{\"value\":810,\"applied\":true}]"
+        },
+        {
+          "name": "eleven",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 216,
+          "failedChecks": [
+            "retries"
+          ],
+          "reason": "Application 11 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}"
+        },
+        {
+          "name": "correct",
+          "weak": true,
+          "code": "passed",
+          "verdict": "Checks passed",
+          "baseline": "reproduced",
+          "rows": 216,
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "file": ".proofgate/run-d55d4d63f440b4c2ff75a878783df1b1f27fe3e16db1a050c3ea100345f16d7b.json",
+      "id": "16dc2b9879bee89a390088d16ea527a3fdaa00503a9588a477c4782d321dab70",
+      "runId": "5287f8f7-3e3b-47f5-9826-4a74287d43e7",
+      "draftId": "44594cb9dec2f943aa988adad92173f6aeb8e1773bb657ce2fb98e8ac7ec8f96",
+      "example": true,
+      "inputs": 17,
+      "samePlanAsReview": true,
+      "revisions": {
+        "original": "954829d9a2c3b0a4edaa9ce26d8a53a612f8df050aeb7deb039330ad97298c5d",
+        "disabled": "ef4b69f27ce62ac453e8cf2e84bf7f2e2c295aca667f8c90f4ab60c71e695a6a",
+        "constant": "9323c545795d0b98a255bb0cc8a35e911b6ab8dc9035b58763eddee87a8d936d",
+        "correct": "599e9ab8cf30d2658fa24baa15268e7644060e4f9c8ebafe861d59407aa2eb4f",
+        "broken": "fd542a668b9b030a18d4a205c87f9ba4ed66b0faf5abb67de35835e7b5cacdc7",
+        "identity": "b82201b29bfd1a3fe3b7465d54146def38610b80dcae4e47582b48b32af02ba0",
+        "shared": "ec4ce54acb6c1f84809687254ccffcd26d439300c838ccc1d23f1e25be1e6343",
+        "reset": "f28ad35a41dd5ba39b9a34901e93384464b0fabc335ec9d8e87a553e4d7648c7",
+        "eleven": "671ded817cd730997854477ca8cb1b54943e0680c651d292dbe0df350242e64e",
+        "alternative": "ae74e96ad312067cb2f9caa4b30f0e06ef1174c0ac3bd3c6be60fa93f5677a0f",
+        "twentyPercent": "8c2580d952e0a88608c2e759fadc9c9f709c82b4b123c2955861a8c823d70167",
+        "roundDown": "229f3a0908c6e5a5abbe31b6dc21e0dafb2bfaa78d68ae850782d748bb28d716",
+        "flatDiscount": "d356e81f23432ce071c48ec848db857596954738061f9b99fdf8abc8de7bacbb",
+        "cappedSaving": "dca85f78c91ea0210a77737944bfe0045a131ec3a86b3538df84e2cc538ea70b",
+        "retry": "1cf22e08351dc993f22a1c7e3de93a48b5d113d22c7e4c4c24f7acb05e5bd1f2",
+        "sharedState": "531f6749978cd5a751abc50c195eb51bbc4691a29a281a11cabe9e474e2e4803",
+        "invalidAccepted": "39279fa5101f377cad9a3eafad9a16cae19af1d9f3f5030467c5b5c6a6a21ed1"
+      },
+      "results": [
+        {
+          "name": "disabled",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "first",
+            "repeat",
+            "retries",
+            "independent",
+            "reconstructed",
+            "invalidAfter",
+            "interleaved"
+          ]
+        },
+        {
+          "name": "constant",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "interleaved",
+            "first",
+            "repeat",
+            "retries",
+            "independent",
+            "reconstructed",
+            "invalidAfter"
+          ]
+        },
+        {
+          "name": "correct",
+          "weak": true,
+          "code": "passed",
+          "verdict": "Checks passed",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": []
+        },
+        {
+          "name": "broken",
+          "weak": null,
+          "code": "runtime_exception",
+          "verdict": "Inconclusive",
+          "baseline": "reproduced"
+        },
+        {
+          "name": "identity",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "reconstructed"
+          ],
+          "reason": "Failed reconstructed on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}"
+        },
+        {
+          "name": "shared",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "interleaved"
+          ],
+          "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"applied\":true,\"value\":900},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800}]"
+        },
+        {
+          "name": "reset",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "invalidAfter"
+          ],
+          "reason": "Failed invalidAfter on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":false},{\"value\":810,\"applied\":true}]"
+        },
+        {
+          "name": "eleven",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "retries"
+          ],
+          "reason": "Application 11 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}"
+        },
+        {
+          "name": "alternative",
+          "weak": true,
+          "code": "passed",
+          "verdict": "Checks passed",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": []
+        },
+        {
+          "name": "twentyPercent",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "first",
+            "repeat",
+            "retries",
+            "independent",
+            "reconstructed",
+            "invalidAfter",
+            "interleaved"
+          ]
+        },
+        {
+          "name": "roundDown",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "interleaved",
+            "first",
+            "repeat",
+            "retries",
+            "independent",
+            "reconstructed",
+            "invalidAfter"
+          ]
+        },
+        {
+          "name": "flatDiscount",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "interleaved",
+            "first",
+            "repeat",
+            "retries",
+            "independent",
+            "reconstructed",
+            "invalidAfter"
+          ]
+        },
+        {
+          "name": "cappedSaving",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "interleaved",
+            "first",
+            "repeat",
+            "retries",
+            "independent",
+            "reconstructed",
+            "invalidAfter"
+          ]
+        },
+        {
+          "name": "retry",
+          "weak": false,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "weak",
+            "repeat",
+            "retries",
+            "reconstructed",
+            "invalidAfter",
+            "interleaved"
+          ]
+        },
+        {
+          "name": "sharedState",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "first",
+            "repeat",
+            "retries",
+            "independent",
+            "reconstructed",
+            "invalidAfter",
+            "interleaved"
+          ]
+        },
+        {
+          "name": "invalidAccepted",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "control"
+          ]
+        }
+      ]
+    },
+    {
+      "file": ".proofgate/run-ce35abc0cf30b6acc86a2029ff57c01b724b8ec70873a2e5172c4be9f654cb95.json",
+      "id": "c5b744add45d3c47830685ecb7adefaf5f5c8f4d1f1fa6fe8ed7a5f29e0dea6e",
+      "runId": "eb07a759-c97d-45d7-9988-1eb38e875e05",
+      "draftId": "02da26bd2489e52a7d7b9136fb5232864f7f65c0a870384450f7bb4a19e3deaa",
+      "example": true,
+      "inputs": 12,
+      "samePlanAsReview": false,
+      "revisions": {
+        "original": "954829d9a2c3b0a4edaa9ce26d8a53a612f8df050aeb7deb039330ad97298c5d",
+        "oldCorrect": "6414eef2f7593e83db26dce0441ad4217d477b8ea0b29da02805e238fc9d97e2",
+        "oldAlternative": "539b53ee3f1429fa70cebdcec678db0dcb8b998f65ba9ed16c170ffdb64f646a"
+      },
+      "results": [
+        {
+          "name": "oldCorrect",
+          "weak": true,
+          "code": "passed",
+          "verdict": "Checks passed",
+          "baseline": "reproduced",
+          "rows": 216,
+          "failedChecks": [],
+          "firstUseErrors": []
+        },
+        {
+          "name": "oldAlternative",
+          "weak": true,
+          "code": "passed",
+          "verdict": "Checks passed",
+          "baseline": "reproduced",
+          "rows": 216,
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "file": ".proofgate/run-d6827e30b551b34d3be42d923c78d64a6949ba8c1b5608b37a4457940777f006.json",
+      "id": "16dc2b9879bee89a390088d16ea527a3fdaa00503a9588a477c4782d321dab70",
+      "runId": "6749ffbb-439e-43fe-beed-28bc204dc903",
+      "draftId": "44594cb9dec2f943aa988adad92173f6aeb8e1773bb657ce2fb98e8ac7ec8f96",
+      "example": true,
+      "inputs": 17,
+      "samePlanAsReview": true,
+      "revisions": {
+        "original": "954829d9a2c3b0a4edaa9ce26d8a53a612f8df050aeb7deb039330ad97298c5d",
+        "oldCorrect": "6414eef2f7593e83db26dce0441ad4217d477b8ea0b29da02805e238fc9d97e2",
+        "oldAlternative": "539b53ee3f1429fa70cebdcec678db0dcb8b998f65ba9ed16c170ffdb64f646a"
+      },
+      "results": [
+        {
+          "name": "oldCorrect",
+          "weak": true,
+          "code": "assertion_failure",
+          "verdict": "Blocked",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": [
+            "interleaved",
+            "first",
+            "repeat",
+            "retries",
+            "independent",
+            "reconstructed",
+            "invalidAfter"
+          ],
+          "firstUseErrors": [
+            {
+              "amount": 9007199254740985,
+              "actual": 8106479329266886,
+              "expected": 8106479329266887
+            },
+            {
+              "amount": 9007199254740986,
+              "actual": 8106479329266888,
+              "expected": 8106479329266887
+            },
+            {
+              "amount": 9007199254740991,
+              "actual": 8106479329266891,
+              "expected": 8106479329266892
+            }
+          ]
+        },
+        {
+          "name": "oldAlternative",
+          "weak": true,
+          "code": "passed",
+          "verdict": "Checks passed",
+          "baseline": "reproduced",
+          "rows": 306,
+          "failedChecks": []
+        }
+      ]
+    }
+  ]
+}

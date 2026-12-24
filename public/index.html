@@ -21,7 +21,7 @@ function add(p,tag,text,cls=''){
 const show=x=>x===true?'Pass':x===false?'Fail':'Unknown';
 function draw(r){
  const view=$('view');view.replaceChildren();
- const spec=r.bundle.spec, extended=r.bundle.harness.includes(' retries');
+ const spec=r.bundle.spec, extended=r.bundle.checks?.includes('retries') ?? r.bundle.harness.includes(' retries');
  const banner=add(view,'section','','banner');
  add(banner,'small',(extended?'V3':'V2 / ARCHIVE')+'   ·   '+(r.example?'SAMPLE / NO APPROVAL':'Reviewed by '+r.reviewer));
  add(banner,'h2',r.bundle.kind==='coupon'?'Does the discount apply exactly once?':spec.report);
@@ -41,7 +41,11 @@ function draw(r){
  add(panel,'h2',t.filename||t.name);
  if(t.verdict==='Blocked'&&t.weak===true)add(panel,'p','The total stayed the same on retry, but another requirement failed.','note');
  add(panel,'p',t.reason,'reason').id='reason';
- const checks=['control','weak','first','repeat',...(extended?['retries']:[]),'independent'];
+ if(t.diagnostics){
+ add(panel,'p','Original · '+t.diagnostics.baseline.reason);
+ add(panel,'p','Candidate · '+t.diagnostics.candidate.reason);
+ }
+ const checks=r.bundle.checks||['control','weak','first','repeat',...(extended?['retries']:[]),'independent'];
  const examples=add(panel,'select','');examples.setAttribute('aria-label','Select input');
  spec.amounts.forEach((x,i)=>add(examples,'option','Input '+x+'  →  Expected '+spec.expected[i]).value=i);
  const rounds=add(panel,'select','');rounds.setAttribute('aria-label','Select round');
@@ -53,14 +57,15 @@ function draw(r){
  wrap.replaceChildren();const table=add(wrap,'table','');
  const tr=add(table,'tr','');for(const col of ['Check','Original','Candidate'])add(tr,'th',col);
  for(const [j,key] of checks.entries()){
- const row=add(table,'tr','');add(row,'td',({control:'Invalid request',weak:'Repeat only',first:'First use',repeat:'Second use',retries:'Uses 1–10',independent:'New cart'})[key]);
+ const row=add(table,'tr','');add(row,'td',({control:'Invalid request',weak:'Repeat only',first:'First use',repeat:'Second use',retries:'Uses 1–'+(r.bundle.applications||10),independent:'New cart',reconstructed:'JSON retry',invalidAfter:'Invalid after use',interleaved:'Interleaved carts'})[key]||key);
  for(const name of ['original',t.name]){
  const entry=r.run.rows[name]?.find(x=>x.check===key&&x.index===Number(examples.value)&&x.round===Number(rounds.value));
  const ok=entry?.status==='pass',fail=entry?.status==='fail';
  const cell=add(row,'td',ok?'Pass':fail?'Fail':'Unavailable',ok?'good':fail?'bad':'');
  if(entry&&'actual' in entry){
  const actual=entry.actual;
- const value=Array.isArray(actual)?actual.map(x=>x?.value).join(' → '):actual?.value??actual;
+ const state=x=>typeof x?.applied==='boolean'?x.value+(x.applied?' (applied)':' (unused)'):x?.value??x;
+ const value=Array.isArray(actual)?actual.map(state).join(' → '):state(actual);
  if(key!=='retries'||fail)add(cell,'small',String(value));
  }
  }

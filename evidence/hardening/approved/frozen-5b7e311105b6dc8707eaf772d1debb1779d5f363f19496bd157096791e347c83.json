@@ -1,0 +1,70 @@
+{
+  "bundle": {
+    "kind": "coupon",
+    "spec": {
+      "report": "A 10% coupon must remain redeemed across retries, JSON reconstruction, invalid requests and interleaved carts.",
+      "rule": "Round the final total to whole rupees, half up. Apply once per cart. Preserve value and applied on invalid requests and all retries, including after JSON reconstruction. Other carts must remain unchanged. Exercise 20 consecutive valid applications including use 11.",
+      "amounts": [
+        1000,
+        2000,
+        750,
+        125,
+        1,
+        5,
+        14,
+        16,
+        99,
+        101,
+        555,
+        999,
+        6,
+        15,
+        9007199254740985,
+        9007199254740986,
+        9007199254740991
+      ],
+      "expected": [
+        900,
+        1800,
+        675,
+        113,
+        1,
+        5,
+        13,
+        14,
+        89,
+        91,
+        500,
+        899,
+        5,
+        14,
+        8106479329266887,
+        8106479329266887,
+        8106479329266892
+      ]
+    },
+    "checks": [
+      "control",
+      "weak",
+      "first",
+      "repeat",
+      "retries",
+      "independent",
+      "reconstructed",
+      "invalidAfter",
+      "interleaved"
+    ],
+    "applications": 20,
+    "original": "// Deliberate bug: the retry ignores the applied flag.\nmodule.exports = (kind, { value, applied }, valid) => {\n  if (!valid) return { value, applied };\n  const next = {\n    // Round the saving down at a half tie so the final price rounds up.\n    coupon: value - Number((BigInt(value) + 4n) / 10n),\n    voucher: Math.max(0, value - 50),\n    shipping: value + 60,\n    points: value + 25,\n    stock: value - 2,\n  };\n  return { value: next[kind], applied: true };\n};\n",
+    "repeats": 2,
+    "timeout": 30000,
+    "jest": "30.5.2",
+    "harness": "function probe(step, kind, { amounts, expected }, applications) {\n  amounts.forEach((value, i) => {\n    const apply = (state) => step(kind, state, true);\n    const fresh = () => ({ value, applied: false });\n    test(i + \" control\", () =>\n      expect(step(kind, fresh(), false)).toEqual(fresh()),\n    );\n    test(i + \" weak\", () => {\n      const first = apply(fresh());\n      const initial = first.value;\n      expect(apply(first).value).toBe(initial);\n    });\n    test(i + \" first\", () =>\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true }),\n    );\n    test(i + \" repeat\", () =>\n      expect(apply(apply(fresh()))).toEqual({\n        value: expected[i],\n        applied: true,\n      }),\n    );\n    test(i + \" retries\", () => {\n      let state = fresh();\n      const history = [];\n      for (let n = 1; n <= applications; n++) {\n        state = apply(state);\n        history.push({ ...state });\n      }\n      expect(history).toEqual(Array.from({ length: applications }, () => ({\n        value: expected[i], applied: true,\n      })));\n    });\n    test(i + \" independent\", () => {\n      apply(fresh());\n      expect(apply(fresh())).toEqual({ value: expected[i], applied: true });\n    });\n    if (kind !== \"coupon\") return;\n    const redeemed = { value: expected[i], applied: true };\n    test(i + \" reconstructed\", () => {\n      const restored = JSON.parse(JSON.stringify(apply(fresh())));\n      expect(apply(restored)).toEqual(redeemed);\n    });\n    test(i + \" invalidAfter\", () => {\n      const first = apply(fresh());\n      const before = { ...first };\n      const invalid = step(kind, first, false);\n      // Snapshot both references before a retry can repair a mutated flag.\n      const history = [before, { ...first }, { ...invalid }, apply(invalid)];\n      expect(history).toEqual([redeemed, redeemed, redeemed, redeemed]);\n    });\n    test(i + \" interleaved\", () => {\n      const j = (i + 1) % amounts.length;\n      const other = { value: expected[j], applied: true };\n      const a = apply(fresh());\n      const history = [{ ...a }];\n      const b = apply({ value: amounts[j], applied: false });\n      history.push({ ...a }, { ...b });\n      const retryA = apply(a);\n      history.push({ ...retryA }, { ...b });\n      const retryB = apply(b);\n      history.push({ ...retryA }, { ...retryB });\n      expect(history).toEqual([redeemed, redeemed, other, redeemed, other, redeemed, other]);\n    });\n  });\n}",
+    "runner": "dbab668faea3289e915a4d2dd31e51901c87b087131a40fafeb1739e1b3f3523",
+    "lock": "1918fa42777745d9c90091a74038dd6743dde15407a817b3bad9fdc4da1171e5"
+  },
+  "draftId": "006e37c5ce4e269182d19a065b76b8c652d8aaac1807b098dd58f2898d3c6c97",
+  "reviewer": "Niveditha",
+  "example": false,
+  "frozenAt": "2026-12-24T15:58:11.184Z"
+}
