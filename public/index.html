@@ -5,6 +5,20 @@
 <main>
 <section class="row"><div><small>VERIFICATION WORKSPACE</small><h1>Patch review</h1></div>
 <div><label for="pick">Saved runs </label><select id="pick"></select> <button id="export">Download JSON ↓</button></div></section>
+<section class="study" aria-labelledby="studyTitle">
+  <div><small>COUPON STUDY · 30 SYNTHETIC PATCHES</small>
+    <h2 id="studyTitle">Which defects did the tests catch?</h2>
+    <p>On first evaluation, ProofGate caught 15 more defects than the repeat-only check. Both accepted all 5 controls.</p>
+    <a href="study.json" download>Download all 30 verdicts ↓</a>
+  </div>
+  <div class="bars">
+    <div>Repeat only <b>5 / 25</b></div><div class="track"><span style="width:20%"></span></div>
+    <div>ProofGate · first evaluation <b>20 / 25</b></div><div class="track"><span style="width:80%"></span></div>
+    <div>After fixes · same cases <b>25 / 25</b></div><div class="track"><span style="width:100%"></span></div>
+    <p>Regression run · 20 amounts × 15 checks × 2 rounds. The five missed cases informed the fixes.</p>
+  </div>
+</section>
+<p class="hint">The study above is fixed. The saved run below has its own date, inputs and verdicts.</p>
 <div id="view" aria-live="polite">Loading saved runs…</div>
 <section id="shop"><small>REPLAYGUARD / ORIGINAL SHOP</small><h2>Try the duplicate coupon</h2>
 <p>Apply a 10% coupon twice. Compare the second total with the price you should pay.</p>

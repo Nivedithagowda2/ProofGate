@@ -13,7 +13,7 @@ ProofGate helps developers detect incorrect patches before they reach production
 [![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Built with Codex](https://img.shields.io/badge/Built_with-OpenAI_Codex-412991?style=for-the-badge)](https://openai.com/codex/)
 
-![Tests](https://img.shields.io/badge/Tests-60%2F60_Passed-success)
+![Tests](https://img.shields.io/badge/Tests-125%2F125_Passed-success)
 ![Benchmark](https://img.shields.io/badge/Benchmark-64%2F64-success)
 ![Diagnostics](https://img.shields.io/badge/Diagnostics-15%2F15-success)
 ![Version](https://img.shields.io/badge/Version-V3-blue)
@@ -23,11 +23,17 @@ ProofGate helps developers detect incorrect patches before they reach production
 [Solution](#-the-solution) •
 [Results](#-benchmark-results) •
 [Installation](#-installation) •
-[Evidence](#-development-evidence)
+[Evidence guide](evidence/START-HERE.md)
 
 </div>
 
 ---
+
+## What the tests caught
+
+In a first evaluation of 30 unseen synthetic coupon implementations, ProofGate caught **20 of 25 defects**. The repeat-only test caught **5 of 25**. Both accepted all five intended controls. After we investigated the misses and changed the verifier, it caught all 25 on the same set. This last result measures regression coverage.
+
+[Read the evidence guide](evidence/START-HERE.md) · [Compare all 30 verdicts](public/study.json)
 
 ##  Overview
 
@@ -254,7 +260,7 @@ ProofGate avoids making an unsupported correctness decision.
 
 ##  Benchmark Results
 
-The [current coupon draft](docs/verification-hardening.md) adds four known regressions. The unapproved sample matched 64/64 candidate verdicts and reason codes. Separately, 15/15 verifier diagnostics passed. [Engineering report and review steps](evidence/hardening/engineering-report.md)
+The [current verifier](docs/verdict-reliability.md) matched all 64 expected public verdicts and reason codes, with 15/15 separate diagnostics. This public benchmark is separate from the 30-candidate study. The suite includes 123 engineering tests and two study consistency tests.
 
 ### Historical V3 benchmark
 
@@ -313,7 +319,7 @@ Each scenario contains multiple candidate implementations and expected outcomes.
 
 ##  Verification Checks
 
-The current coupon draft schedules nine checks per input. Other scenarios retain six.
+The current coupon draft schedules 15 checks per input. Other scenarios retain six.
 
 | Check | Purpose |
 |---|---|
@@ -326,15 +332,12 @@ The current coupon draft schedules nine checks per input. Other scenarios retain
 | Reconstructed | Retry a coupon after a JSON round trip |
 | Invalid after use | Preserve the redeemed state through an invalid request and a retry |
 | Interleaved | Recheck both carts while alternating operations at distinct prices |
+| Immutable | Check that the caller’s input is preserved |
+| Valid and invalid replay (2) | Compare repeated requests and equivalent copies |
+| Unsupported operations (2) | Preserve the state for two unknown operation names |
+| Retained results | Detect changes to previously returned states |
 
-The proposed coupon contract contains 17 distinct input amounts. The historical approved 12-input coupon run scheduled 144 checks per revision.
-
-```text
-17 input amounts
-× 9 behavioral checks
-× 2 execution rounds
-= 306 scheduled checks per revision
-```
+The [current contract](fixtures/coupon-generalization.json) schedules 20 amounts × 15 checks × 2 rounds = **600 comparisons per implementation**. Earlier 12- and 17-input reports retain their original settings. The study panel summarizes fixed results. The saved run viewer displays the selected run’s own settings.
 
 Incomplete or errored executions are handled separately.
 

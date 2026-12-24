@@ -1,6 +1,6 @@
 const { draft, freeze } = require('./author');
 const { evaluate } = require('./verify');
-const id = process.argv[2] || freeze(draft('coupon',require('../fixtures/coupon-hardening.json')), 'Automated sample',true);
+const id = process.argv[2] || freeze(draft('coupon',require('../fixtures/coupon-generalization.json')), 'Automated sample',true);
 const report=evaluate(id,{
   disabled:'fixtures/disabled.js', late:'fixtures/evaluation/late.js',
   correct:'fixtures/correct.js', constant:'fixtures/constant.js', broken:'fixtures/broken.js'

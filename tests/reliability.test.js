@@ -66,7 +66,11 @@ test("records comparison values for both rounds", () => {
 }, 40000);
 
 test("dashboard serves legacy samples and handles bad JSON", async () => {
-  const server = require("../src/server").listen(0, "127.0.0.1");
+  const app = require("../src/server");
+  const previous = app.locals.runDirectories;
+  // Keep this HTTP test independent of the developer's large, private replay history.
+  app.locals.runDirectories = ["evidence/sample"];
+  const server = app.listen(0, "127.0.0.1");
   try {
     await new Promise(resolve => server.once("listening", resolve));
     const url = "http://127.0.0.1:" + server.address().port;
@@ -80,6 +84,7 @@ test("dashboard serves legacy samples and handles bad JSON", async () => {
     expect(bad.status).toBe(400);
     expect(await bad.json()).toEqual({ error: "Request could not be processed" });
   } finally {
-    server.close();
+    app.locals.runDirectories = previous;
+    await new Promise(resolve => server.close(resolve));
   }
 });

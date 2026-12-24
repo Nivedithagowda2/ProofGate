@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const readline=require('node:readline/promises');
 async function main(){
   const inspect=process.argv[2]==='--inspect';
-  const file=process.argv[2]||'fixtures/coupon-hardening.json';
+  const file=process.argv[2]||'fixtures/coupon-generalization.json';
   const id=inspect?process.argv[3]:draft('coupon',JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')));
   const {bundle,challenge}=load('draft',id);
   if(inspect)console.log(JSON.stringify(bundle.spec,null,2));

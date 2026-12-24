@@ -4,10 +4,11 @@ const app = express();
 const shop = require("../fixtures/original");
 const { expectedValue } = require("./contract");
 app.use(express.json({ limit: "2kb" }));
+app.locals.runDirectories = [".proofgate", "evidence/approved", "evidence/v3", "evidence/sample"];
 app.get("/api/runs", (_req, res) => {
   const runs = [];
   const seen = new Set();
-  for (const dir of [".proofgate", "evidence/approved", "evidence/v3", "evidence/sample"]) {
+  for (const dir of app.locals.runDirectories) {
     if (!fs.existsSync(dir)) continue;
     for (const name of fs
       .readdirSync(dir)
