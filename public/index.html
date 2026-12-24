@@ -44,6 +44,9 @@ function draw(r){
  if(t.diagnostics){
  add(panel,'p','Original · '+t.diagnostics.baseline.reason);
  add(panel,'p','Candidate · '+t.diagnostics.candidate.reason);
+ const category=t.diagnostics.candidate.category;
+ if(category==='execution')add(panel,'p','Execution or evidence failure. The candidate comparison is unreliable.','note');
+ if(category==='behavior')add(panel,'p','Behavioral contract failure observed in both rounds.','note');
  }
  const checks=r.bundle.checks||['control','weak','first','repeat',...(extended?['retries']:[]),'independent'];
  const labels={
@@ -71,6 +74,15 @@ function draw(r){
  const ok=entry?.status==='pass',fail=entry?.status==='fail';
  const cell=add(row,'td',ok?'Pass':fail?'Fail':'Unavailable',ok?'good':fail?'bad':'');
  if(entry&&'actual' in entry){
+ if(entry.termination){
+ const stop=entry.termination;
+ const note=r.run.differences?.[name]?.[[entry.round,entry.index,key].join('/')];
+ add(cell,'small',note||('Invalid return at application '+stop.application+' ('+stop.op+')'));
+ const details=add(cell,'details','');
+ add(details,'summary','Stopped after '+stop.application+' of '+(r.bundle.scenarios?.[key]||r.bundle.classic?.[key])?.length+' calls');
+ add(details,'pre',JSON.stringify({termination:stop,observed:entry.actual},null,2));
+ continue;
+ }
  const calls=r.bundle.scenarios?.[key];
  if(calls){
  const note=r.run.differences?.[name]?.[[entry.round,entry.index,key].join('/')];
@@ -99,7 +111,7 @@ function draw(r){
  for(const t of r.results){const b=add(tabs,'button',t.filename||t.name);b.onclick=()=>choose(t);b.setAttribute('data-verdict',t.verdict)}
  choose(r.results.find(t=>t.name==='late')||r.results[0]);
  const detail=add(view,'details','');add(detail,'summary','Frozen tests and run details');
- add(detail,'pre',JSON.stringify({run:r.runId,time:r.run.time,frozen:r.id,draft:r.draftId,reviewer:r.reviewer,contract:spec,scenarios:r.bundle.scenarios},null,2)+'\n'+r.bundle.harness);
+ add(detail,'pre',JSON.stringify({run:r.runId,time:r.run.time,frozen:r.id,draft:r.draftId,reviewer:r.reviewer,contract:spec,classic:r.bundle.classic,scenarios:r.bundle.scenarios},null,2)+'\n'+r.bundle.harness);
  if($('export'))$('export').onclick=()=>{
  const link=document.createElement('a');link.download='proofgate-'+(r.runId||r.id)+'.json';
  link.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);

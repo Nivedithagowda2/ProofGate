@@ -26,89 +26,48 @@ function plan(kind, spec = contracts[kind]) {
 }
 
 // Stringified into the frozen suite. Each test starts from fresh state.
-function probe(step, kind, { amounts, expected }, applications, scenarios) {
+function probe(step, kind, { amounts, expected }, applications, scenarios, classic) {
+  // Inspect data properties without running getters or candidate serialization.
+  const state = x => x && typeof x === "object" && !Array.isArray(x) &&
+    Object.keys(x).length === 2 && Object.hasOwn(x, "value") && Object.hasOwn(x, "applied") &&
+    Number.isSafeInteger(x.value) && x.value >= 0 && typeof x.applied === "boolean";
+  const copy = x => {
+    const snapshot = expect.snapshot(x);
+    if (!state(snapshot)) expect.unverifiable();
+    return snapshot;
+  };
   amounts.forEach((value, i) => {
-    const apply = (state) => step(kind, state, true);
-    const fresh = () => ({ value, applied: false });
-    test(i + " control", () =>
-      expect(step(kind, fresh(), false)).toEqual(fresh()),
-    );
-    test(i + " weak", () => {
-      const first = apply(fresh());
-      const initial = first.value;
-      expect(apply(first).value).toBe(initial);
-    });
-    test(i + " first", () =>
-      expect(apply(fresh())).toEqual({ value: expected[i], applied: true }),
-    );
-    test(i + " repeat", () =>
-      expect(apply(apply(fresh()))).toEqual({
-        value: expected[i],
-        applied: true,
-      }),
-    );
-    test(i + " retries", () => {
-      let state = fresh();
-      const history = [];
-      for (let n = 1; n <= applications; n++) {
-        state = apply(state);
-        history.push({ ...state });
-      }
-      expect(history).toEqual(Array.from({ length: applications }, () => ({
-        value: expected[i], applied: true,
-      })));
-    });
-    test(i + " independent", () => {
-      apply(fresh());
-      expect(apply(fresh())).toEqual({ value: expected[i], applied: true });
-    });
-    if (kind !== "coupon") return;
-    const redeemed = { value: expected[i], applied: true };
-    test(i + " reconstructed", () => {
-      const restored = JSON.parse(JSON.stringify(apply(fresh())));
-      expect(apply(restored)).toEqual(redeemed);
-    });
-    test(i + " invalidAfter", () => {
-      const first = apply(fresh());
-      const before = { ...first };
-      const invalid = step(kind, first, false);
-      // Snapshot both references before a retry can repair a mutated flag.
-      const history = [before, { ...first }, { ...invalid }, apply(invalid)];
-      expect(history).toEqual([redeemed, redeemed, redeemed, redeemed]);
-    });
-    test(i + " interleaved", () => {
-      // Keep the original 17th-to-first cart pair in the expanded schedule.
-      const j = (i + 1) % (scenarios && i < 17 ? Math.min(17, amounts.length) : amounts.length);
-      const other = { value: expected[j], applied: true };
-      const a = apply(fresh());
-      const history = [{ ...a }];
-      const b = apply({ value: amounts[j], applied: false });
-      history.push({ ...a }, { ...b });
-      const retryA = apply(a);
-      history.push({ ...retryA }, { ...b });
-      const retryB = apply(b);
-      history.push({ ...retryA }, { ...retryB });
-      expect(history).toEqual([redeemed, redeemed, other, redeemed, other, redeemed, other]);
-    });
-    if (!scenarios) return;
-    for (const [name, calls] of Object.entries(scenarios)) {
-      test(i + " " + name, () => {
-        const j = (i + 1) % amounts.length;
+    for (const [check, calls] of Object.entries({ ...classic, ...scenarios })) {
+      test(i + " " + check, () => {
+        const ring = check === "interleaved" && scenarios && i < 17 ? Math.min(17, amounts.length) : amounts.length;
+        const j = (i + 1) % ring;
+        const fresh = () => ({ value, applied: false });
         const seed = fresh();
         const carts = {
-          a: fresh(), b: { value: amounts[j], applied: false },
+          a: fresh(), b: { value: amounts[j], applied: false }, fresh: fresh(),
           spread: { ...seed }, json: JSON.parse(JSON.stringify(seed)),
         };
-        const copy = state => ({ ...state });
         const inputs = [], results = [], actual = [], wanted = [];
-        for (const { op, valid, source } of calls) {
-          const cart = carts[source];
+        const redeemed = { value: expected[i], applied: true };
+        const other = { value: expected[j], applied: true };
+        for (const [k, call] of calls.entries()) {
+          const { op, valid, source } = call;
+          const cart = source === "restored" ? JSON.parse(JSON.stringify(copy(results[0]))) : carts[source];
           const before = copy(cart);
-          const result = step(op, cart, valid);
+          const result = expect.invoke(step, op, cart, valid);
+          const output = expect.snapshot(result);
           actual.push({
-            before, after: copy(cart), result: copy(result),
+            before, after: copy(cart), result: output,
             earlier: results.map(copy), inputs: inputs.map(copy),
           });
+          const validReturn = Boolean(state(output));
+          if (!validReturn)
+            return expect.terminal(validReturn, actual, { application: k + 1, ...call });
+
+          carts["result" + k] = result;
+          inputs.push(cart);
+          results.push(result);
+          if (!scenarios?.[check]) continue;
           const index = source === "b" || source === "usedB" ? j : i;
           const used = source === "usedA" || source === "usedB";
           const initial = { value: used ? expected[index] : amounts[index], applied: used };
@@ -121,10 +80,25 @@ function probe(step, kind, { amounts, expected }, applications, scenarios) {
           });
           if (redeem && source === "a") carts.usedA = result;
           if (redeem && source === "b") carts.usedB = result;
-          inputs.push(cart);
-          results.push(result);
         }
-        expect(actual).toEqual(wanted);
+        if (scenarios?.[check]) return expect(actual).toEqual(wanted);
+        // Retain the original projections and observation times on complete traces.
+        const [one, two, three, four] = actual;
+        switch (check) {
+          case "control": return expect(one.result).toEqual(fresh());
+          case "weak": return expect(two.result.value).toBe(one.result.value);
+          case "retries":
+            return expect(actual.map(f => f.result)).toEqual(Array(applications).fill(redeemed));
+          case "invalidAfter":
+            return expect([one.result, two.after, two.result, three.result]).toEqual(Array(4).fill(redeemed));
+          case "interleaved":
+            return expect([one.result, two.earlier[0], two.result, three.result,
+              three.earlier[1], four.earlier[2], four.result])
+              .toEqual([redeemed, redeemed, other, redeemed, other, redeemed, other]);
+          case "first": case "repeat": case "reconstructed": case "independent":
+            return expect(actual.at(-1).result).toEqual(redeemed);
+          default: throw Error("Unknown comparison");
+        }
       });
     }
   });
@@ -158,7 +132,7 @@ function execute(bundle, sources) {
             "," +
             JSON.stringify(bundle.spec) +
             "," + bundle.applications +
-            "," + JSON.stringify(bundle.scenarios) +
+            "," + JSON.stringify(bundle.scenarios) + "," + JSON.stringify(bundle.classic) +
             ")});",
         );
     });
@@ -223,10 +197,12 @@ function execute(bundle, sources) {
       seen.add(key);
       const obs = observations[key];
       const status = a.status === "passed" ? "pass" : "fail";
-      if (obs?.status !== status || Object.keys(obs).length !== 3 ||
+      if (status === "fail" && obs?.status === "error" &&
+          ["runtime_exception", "unverifiable"].includes(obs.code))
+        return fault(obs.code, "No completed comparison for " + key);
+      if (obs?.status !== status || Object.keys(obs).length !== (Object.hasOwn(obs, "termination") ? 4 : 3) ||
           !Object.hasOwn(obs, "actual") || !Object.hasOwn(obs, "expected"))
-        return fault(a.status === "failed" ? "runtime_exception" : "missing_tests",
-          "No completed matching comparison for " + a.title);
+        return fault("missing_tests", "No completed matching comparison for " + key);
       rows[keys[group[1]]].push({
         round: Number(group[2]) + 1, index: Number(title[1]), check: title[2], ...obs,
       });

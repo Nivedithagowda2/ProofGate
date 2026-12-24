@@ -6,11 +6,28 @@ const { isDeepStrictEqual: equal } = require("node:util");
 const explanations = {
   missing_tests: "Required tests or comparison records are missing or duplicated.",
   runtime_exception: "Execution threw before a comparison completed.",
+  unverifiable: "A value could not be recorded losslessly.",
   timeout: "The replay exceeded its time limit.",
   syntax_error: "The module could not be parsed.",
   inconsistent_execution: "Rounds, recorded comparisons or contract targets disagree.",
   execution_error: "The runner did not complete reliably.",
 };
+function invalidReturn(row) {
+  const { application, op, valid, source } = row.termination;
+  const { before, result } = row.actual.at(-1);
+  const problem = !result || typeof result !== "object" || Array.isArray(result) ||
+      Object.hasOwn(result, "$undefined") || Object.hasOwn(result, "$number")
+    ? "Expected a state object"
+    : !Object.hasOwn(result, "value") || !Object.hasOwn(result, "applied") ||
+      Object.keys(result).length !== 2 ? "Expected exactly value and applied"
+    : typeof result.applied !== "boolean" ? "The applied flag must be Boolean"
+    : "The value must be a nonnegative safe integer";
+  return (op !== "coupon" && row.check.startsWith("unsupported_") ? "Unsupported operation. " : "") +
+    "Invalid return in " + row.check + " on example " + (row.index + 1) +
+    ", round " + row.round + ", application " + application +
+    " (" + op + ", valid=" + valid + ", " + source + "). Input " + JSON.stringify(before) +
+    ", received " + JSON.stringify(result) + ". " + problem + ". Trace stopped.";
+}
 function difference(row, calls) {
   const k = row.actual.findIndex((frame, i) => !equal(frame, row.expected[i]));
   const got = row.actual[k], want = row.expected[k], call = calls[k];
@@ -33,8 +50,13 @@ function difference(row, calls) {
 }
 
 function candidateComparison(candidate, bundle) {
-  const failureResult = reason => ({ code: "assertion_failure", reason });
+  const failureResult = reason => ({ code: "assertion_failure", category: "behavior", reason });
   const failure = candidate.find(x => x.status === "fail");
+  if (failure?.termination) return failureResult(invalidReturn(failure));
+  if (failure?.check === "weak" && failure.actual > failure.expected)
+    return failureResult("Retry increased the total on example " + (failure.index + 1) +
+      ", round " + failure.round + ", application 2 (" + (bundle?.kind || "coupon") +
+      "). Expected " + failure.expected + ", received " + failure.actual + ".");
   const calls = bundle?.scenarios?.[failure?.check];
   if (calls) return failureResult(failure.check + " on example " + (failure.index + 1) +
     ". " + difference(failure, calls));
@@ -57,8 +79,12 @@ function candidateComparison(candidate, bundle) {
 function decide(base, candidate, count, jobs = {}, bundle) {
   function problem(side, rows) {
     const job = jobs[side];
-    const code = job?.error ? job.code || "execution_error" : issue(rows, count, bundle);
-    if (code) return { code, reason: side + " - " + explanations[code] +
+    let code = job?.error || job?.code
+      ? (Object.hasOwn(explanations, job.code) ? job.code : "execution_error")
+      : issue(rows, count, { ...bundle, strict: true });
+    if (!code && job && Object.hasOwn(job, "exit") &&
+        job.exit !== Number(rows.some(row => row.status === "fail"))) code = "execution_error";
+    if (code) return { code, category: "execution", reason: side + " - " + explanations[code] +
       (job?.error ? " " + job.error : "") };
   }
   const baseline = problem("original", base) || (reproduces(base, bundle?.kind, bundle?.spec)
@@ -98,27 +124,26 @@ function evaluate(id, files) {
   const revisions = Object.fromEntries(
     Object.entries(sources).map(([k, v]) => [k, hash(v)]),
   );
-  if (b.scenarios) {
-    run.differences = {};
-    for (const [name, rows] of Object.entries(run.rows)) {
-      if (issue(rows, b.spec.amounts.length, b)) continue;
-      const details = run.differences[name] = {};
-      for (const row of rows)
-        if (row.status === "fail" && b.scenarios[row.check])
-          details[[row.round, row.index, row.check].join("/")] = difference(row, b.scenarios[row.check]);
-    }
+  run.differences = {};
+  for (const [name, rows] of Object.entries(run.rows)) {
+    if (issue(rows, b.spec.amounts.length, b)) continue;
+    const details = run.differences[name] = {};
+    for (const row of rows)
+      if (row.status === "fail" && (row.termination || b.scenarios?.[row.check]))
+        details[[row.round, row.index, row.check].join("/")] = row.termination
+          ? invalidReturn(row) : difference(row, b.scenarios[row.check]);
   }
   const results = Object.keys(files).map((name) => {
     const rows = run.rows?.[name];
+    const weak = issue(rows, b.spec.amounts.length, b) ? null : rows.filter(x => x.check === "weak");
     return {
       name,
       filename: require("node:path").basename(files[name]),
       ...decide(run.rows.original, rows, b.spec.amounts.length, {
         original: run.jobs.original, candidate: run.jobs[name],
       }, b),
-      weak: issue(rows, b.spec.amounts.length, b) ? null : rows
-          ?.filter((x) => x.check === "weak")
-          .every((x) => x.status === "pass") ?? null,
+      // A stopped trace did not complete the scalar equality comparison.
+      weak: !weak || weak.some(x => x.termination) ? null : weak.every(x => x.status === "pass"),
     };
   });
   const report = { runId: require('node:crypto').randomUUID(), id, ...frozen, revisions, results, run };

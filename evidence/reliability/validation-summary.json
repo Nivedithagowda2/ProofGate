@@ -1,0 +1,1052 @@
+{
+  "baselineRevision": "4c7942a7c6498b01ff2a0c0ba0e658c80c21fcff",
+  "environment": {
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "jest": "30.5.2",
+    "model": null,
+    "effort": null,
+    "tokens": null,
+    "taskDuration": null
+  },
+  "tests": {
+    "baseline": {
+      "suites": 6,
+      "passed": 75,
+      "failed": 0,
+      "jestSeconds": 21.115
+    },
+    "updated": {
+      "suites": 7,
+      "passed": 123,
+      "failed": 0,
+      "jestSeconds": 37.692
+    }
+  },
+  "contract": {
+    "file": "fixtures/coupon-generalization.json",
+    "inputs": 20,
+    "checks": [
+      "control",
+      "weak",
+      "first",
+      "repeat",
+      "retries",
+      "independent",
+      "reconstructed",
+      "invalidAfter",
+      "interleaved",
+      "immutable",
+      "replayValid",
+      "replayInvalid",
+      "unsupported_unlisted",
+      "unsupported_unknown_action",
+      "retained"
+    ],
+    "rounds": 2,
+    "applications": 20,
+    "comparisonsPerCompleteImplementation": 600
+  },
+  "publicBenchmark": {
+    "baseline": {
+      "file": ".proofgate/benchmark-a964c33a-c3a5-4390-90e4-97d2ccae9b5b.json",
+      "time": "2026-12-24T16:58:42.033Z",
+      "verdicts": {
+        "Checks passed": 10,
+        "Blocked": 49,
+        "Inconclusive": 5
+      },
+      "total": 64,
+      "agreement": 64,
+      "weakFalseAccepts": 44,
+      "falseAccepts": 0
+    },
+    "updated": {
+      "file": ".proofgate/benchmark-31192653-7254-481e-a3cd-d38973e8647a.json",
+      "time": "2026-12-24T17:25:26.355Z",
+      "verdicts": {
+        "Checks passed": 10,
+        "Blocked": 49,
+        "Inconclusive": 5
+      },
+      "total": 64,
+      "agreement": 64,
+      "weakFalseAccepts": 42,
+      "falseAccepts": 0
+    },
+    "sameNamesFilesSourcesAndExpectations": true,
+    "verdictOrCodeChanges": [],
+    "runs": {
+      "coupon": {
+        "runId": "6668f599-0801-40a2-b6bc-f2a01ef0806f",
+        "file": ".proofgate/run-302eaa177edd14d03569c50ff141daaf390b2e5977fb1c60b70c039decaeff22.json",
+        "sampleId": "85c89c6e3217575dd31b69b67305e81f61f67bab3ee69cd567f5dda7b19e6843"
+      },
+      "voucher": {
+        "runId": "c0fe992e-eef3-46d9-8914-1f3daeb140bf",
+        "file": ".proofgate/run-bab11ebd6b4dae95ef70e0a39261bf111130d8362c727b5faf54b333c572eb7a.json",
+        "sampleId": "2d7e62aa290a15e44eda9420948a194516ca925f788ae5d6b8afffe77c24f9e1"
+      },
+      "shipping": {
+        "runId": "0f9b80a8-1378-4f84-a5ee-f002f9ea435c",
+        "file": ".proofgate/run-b7266542398e7cf9d245b9c151fa58fedb58d91231972e231ded2715d371e2dc.json",
+        "sampleId": "117ab0d1eeab7ded1fd53bd8bb614cc66f731805e0c4741f898db960812633bc"
+      },
+      "points": {
+        "runId": "021829c2-cd29-476e-9ad0-e299eb19a39c",
+        "file": ".proofgate/run-8a9397c1ad97533f42fc7d1488ad644c85b7e924aa5b75c1e738d4cdb2358bdb.json",
+        "sampleId": "7c3c6c3472e15748e1f5ad0c15aca12c6f2c36e2c857699b23223eee9831ffb3"
+      },
+      "stock": {
+        "runId": "994ab2c0-5811-4095-9a88-bac930b8099f",
+        "file": ".proofgate/run-7ebb6180492d7f8c01fe0f41cb706d62887f82ff5e32b9df8fdf3937c8444ba4.json",
+        "sampleId": "69b802eac1aee510d5ea27892a8d8bb4ac9f599658f442c525ebd4f8ccb6b69c"
+      }
+    },
+    "cases": [
+      {
+        "kind": "coupon",
+        "name": "disabled",
+        "sourceDigest": "ef4b69f27ce62ac453e8cf2e84bf7f2e2c295aca667f8c90f4ab60c71e695a6a",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "constant",
+        "sourceDigest": "9323c545795d0b98a255bb0cc8a35e911b6ab8dc9035b58763eddee87a8d936d",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 120
+      },
+      {
+        "kind": "coupon",
+        "name": "correct",
+        "sourceDigest": "7fc13d90447ec889eb268d9576b05c92b349f5cf6bcc16cef09ce91e6b740762",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "broken",
+        "sourceDigest": "fd542a668b9b030a18d4a205c87f9ba4ed66b0faf5abb67de35835e7b5cacdc7",
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "weak": null,
+        "comparisons": null,
+        "terminalComparisons": null
+      },
+      {
+        "kind": "coupon",
+        "name": "identity",
+        "sourceDigest": "b82201b29bfd1a3fe3b7465d54146def38610b80dcae4e47582b48b32af02ba0",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "shared",
+        "sourceDigest": "ec4ce54acb6c1f84809687254ccffcd26d439300c838ccc1d23f1e25be1e6343",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "reset",
+        "sourceDigest": "f28ad35a41dd5ba39b9a34901e93384464b0fabc335ec9d8e87a553e4d7648c7",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "eleven",
+        "sourceDigest": "671ded817cd730997854477ca8cb1b54943e0680c651d292dbe0df350242e64e",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "alternative",
+        "sourceDigest": "6300bba3c00eb28c8724d756a563ec8820de813c48660c39bf97e38ac4d399f4",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "twentyPercent",
+        "sourceDigest": "8c2580d952e0a88608c2e759fadc9c9f709c82b4b123c2955861a8c823d70167",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "roundDown",
+        "sourceDigest": "229f3a0908c6e5a5abbe31b6dc21e0dafb2bfaa78d68ae850782d748bb28d716",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "flatDiscount",
+        "sourceDigest": "d356e81f23432ce071c48ec848db857596954738061f9b99fdf8abc8de7bacbb",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": null,
+        "comparisons": 600,
+        "terminalComparisons": 244,
+        "weakChange": {
+          "from": true,
+          "to": null,
+          "stops": 18,
+          "input": {
+            "value": 1,
+            "applied": false
+          },
+          "output": {
+            "value": -99,
+            "applied": true
+          }
+        }
+      },
+      {
+        "kind": "coupon",
+        "name": "cappedSaving",
+        "sourceDigest": "dca85f78c91ea0210a77737944bfe0045a131ec3a86b3538df84e2cc538ea70b",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "retry",
+        "sourceDigest": "1cf22e08351dc993f22a1c7e3de93a48b5d113d22c7e4c4c24f7acb05e5bd1f2",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": false,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "sharedState",
+        "sourceDigest": "531f6749978cd5a751abc50c195eb51bbc4691a29a281a11cabe9e474e2e4803",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "coupon",
+        "name": "invalidAccepted",
+        "sourceDigest": "39279fa5101f377cad9a3eafad9a16cae19af1d9f3f5030467c5b5c6a6a21ed1",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 600,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "disabled",
+        "sourceDigest": "ef4b69f27ce62ac453e8cf2e84bf7f2e2c295aca667f8c90f4ab60c71e695a6a",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "constant",
+        "sourceDigest": "9323c545795d0b98a255bb0cc8a35e911b6ab8dc9035b58763eddee87a8d936d",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "correct",
+        "sourceDigest": "7fc13d90447ec889eb268d9576b05c92b349f5cf6bcc16cef09ce91e6b740762",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "broken",
+        "sourceDigest": "fd542a668b9b030a18d4a205c87f9ba4ed66b0faf5abb67de35835e7b5cacdc7",
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "weak": null,
+        "comparisons": null,
+        "terminalComparisons": null
+      },
+      {
+        "kind": "voucher",
+        "name": "alternative",
+        "sourceDigest": "1d98941d635711e191ac9bd59fb1250fa22a0499110e14cfbf92b90c73530beb",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "negativeBalance",
+        "sourceDigest": "69ec7333ccf1ab8f8e1e874016b75ddbeece5caef4c7fe30f4a8480090488e1e",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": null,
+        "comparisons": 48,
+        "terminalComparisons": 10,
+        "weakChange": {
+          "from": true,
+          "to": null,
+          "stops": 2,
+          "input": {
+            "value": 40,
+            "applied": false
+          },
+          "output": {
+            "value": -10,
+            "applied": true
+          }
+        }
+      },
+      {
+        "kind": "voucher",
+        "name": "rejectSmall",
+        "sourceDigest": "e2709b4f10b2adeac1e24ecec30fa0ad867c47daaf3c5aeb0359b47cbce31cd1",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "wrongFaceValue",
+        "sourceDigest": "ea5df9ab6b1fbe38172ee2024d8383a301f38cdb838531aa5aa22be59fb53362",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "doubleDebit",
+        "sourceDigest": "a7a4104b2144199541ce7aaea860b70a89726e87e2a6c7d23dacc26548dfc848",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "retry",
+        "sourceDigest": "4e7e7068edec7354221becbb77bd6f2820f5e0e5688603bc8c9aed3195961c1f",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": false,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "sharedState",
+        "sourceDigest": "1d17f02f8781c022f9b00c9ebb417bc6b8008225526f3f19dfba59fa7747e575",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "voucher",
+        "name": "invalidAccepted",
+        "sourceDigest": "23c9509e13e8f742200ebbcd585e28c83e17efaf8ba2698bce325910332185f2",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "disabled",
+        "sourceDigest": "ef4b69f27ce62ac453e8cf2e84bf7f2e2c295aca667f8c90f4ab60c71e695a6a",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "constant",
+        "sourceDigest": "9323c545795d0b98a255bb0cc8a35e911b6ab8dc9035b58763eddee87a8d936d",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "correct",
+        "sourceDigest": "7fc13d90447ec889eb268d9576b05c92b349f5cf6bcc16cef09ce91e6b740762",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "broken",
+        "sourceDigest": "fd542a668b9b030a18d4a205c87f9ba4ed66b0faf5abb67de35835e7b5cacdc7",
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "weak": null,
+        "comparisons": null,
+        "terminalComparisons": null
+      },
+      {
+        "kind": "shipping",
+        "name": "alternative",
+        "sourceDigest": "4a17ac71cc800df198a5359c75b1e0cf5d52670a836e8ffe0a2083bbe21513eb",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "duplicateFee",
+        "sourceDigest": "d2b17927126717e8a50a4e0f86420aadd15e9a6caa7b498baa5b60db4cd2c076",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "freeThreshold",
+        "sourceDigest": "a6290a61c839f825c2788cc3d4821fec48b8ff7add33a54ea1f908e4796752e6",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "percentageFee",
+        "sourceDigest": "bb37dbbd938d1de6b77c9f7e86590844f262879bd26219c7bb33efcf2d5d29a8",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "reversedFee",
+        "sourceDigest": "41575b997775c62ab4009d1d6de6fdb42fe975e6e089a16395fade1d16116ce9",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "retry",
+        "sourceDigest": "b222a0d16f76f93b45c6b26bd9c1aa9f67ea1097180c84b20c2fb2f6baee36f1",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": false,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "sharedState",
+        "sourceDigest": "c35692e675146233e83692428214122c3bce80b2b08ac142b662ff13ae523ce7",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "shipping",
+        "name": "invalidAccepted",
+        "sourceDigest": "fc83d7d787d33714ba4781261670d31c1083a8d53091554a8dc991c2bbc1c87d",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "disabled",
+        "sourceDigest": "ef4b69f27ce62ac453e8cf2e84bf7f2e2c295aca667f8c90f4ab60c71e695a6a",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "constant",
+        "sourceDigest": "9323c545795d0b98a255bb0cc8a35e911b6ab8dc9035b58763eddee87a8d936d",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "correct",
+        "sourceDigest": "7fc13d90447ec889eb268d9576b05c92b349f5cf6bcc16cef09ce91e6b740762",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "broken",
+        "sourceDigest": "fd542a668b9b030a18d4a205c87f9ba4ed66b0faf5abb67de35835e7b5cacdc7",
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "weak": null,
+        "comparisons": null,
+        "terminalComparisons": null
+      },
+      {
+        "kind": "points",
+        "name": "alternative",
+        "sourceDigest": "02c757323750b192a77616401aaa6ed8e2584cd209685b748215eda38d6dda90",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "overwriteBalance",
+        "sourceDigest": "94318fada70d154d26ad8f2f6a5fc1cd31127e4eb66a0412d7e1fdd316848d46",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "zeroIneligible",
+        "sourceDigest": "69ab14c9043129904a3e755a2eb84a1acd490556f1c14b219a30a88be834b897",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "rewardCap",
+        "sourceDigest": "480131f6ecc4eef3be5dc505a5011924724141275eabf6208491a3d9d80bcff4",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "tierMultiplier",
+        "sourceDigest": "cef0a36ca0dc43aefa2af3025bc82f07cdb1eb77405c7966c90d65eb9271860c",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "retry",
+        "sourceDigest": "0a5da384c656942098ff6bb0a60a843625e0542808383eabef0ea2bd0afc5872",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": false,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "sharedState",
+        "sourceDigest": "0f9366b9c9bdbc4ed1e0b23c4855073eaead971a7e363a8531ce4ef8d49a35ed",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "points",
+        "name": "invalidAccepted",
+        "sourceDigest": "de2df5649a114c5b58db5853d9ed38b5051ddea76d1d5b720e41163a42ca4116",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "disabled",
+        "sourceDigest": "ef4b69f27ce62ac453e8cf2e84bf7f2e2c295aca667f8c90f4ab60c71e695a6a",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "constant",
+        "sourceDigest": "9323c545795d0b98a255bb0cc8a35e911b6ab8dc9035b58763eddee87a8d936d",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "correct",
+        "sourceDigest": "7fc13d90447ec889eb268d9576b05c92b349f5cf6bcc16cef09ce91e6b740762",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "broken",
+        "sourceDigest": "fd542a668b9b030a18d4a205c87f9ba4ed66b0faf5abb67de35835e7b5cacdc7",
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "weak": null,
+        "comparisons": null,
+        "terminalComparisons": null
+      },
+      {
+        "kind": "stock",
+        "name": "alternative",
+        "sourceDigest": "bc738a1d0a437649a5bce0ef6f9233c8e1652f66f2461ba487b0ad37159194c4",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "wrongQuantity",
+        "sourceDigest": "8e93ec0706e8b2f7bb005458f1cf36aed8725fc600230e0b10f253e99c5406f3",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "restock",
+        "sourceDigest": "5894e340d2b433852a596e89d3d9535da3f7afd32aecda09b41d0bff436ddfab",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "halveStock",
+        "sourceDigest": "25746f2811355690116f7251d5729ae453ee56b9d2e544a3c5c15bd5da8355b3",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "minimumBatch",
+        "sourceDigest": "76e2cb4e2bc5e08233edfe974375edad9918c704bf39a59161cf6f71faaf1381",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "retry",
+        "sourceDigest": "75399d6456a7fd64fc870c74a5f4d704a548ce54a558b811240103e151b1c725",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": false,
+        "comparisons": 48,
+        "terminalComparisons": 4
+      },
+      {
+        "kind": "stock",
+        "name": "sharedState",
+        "sourceDigest": "54fdfc00448e59daf65b63a83e7fef2c138db1920f0c6e210b3a0d0a7e9aadee",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      },
+      {
+        "kind": "stock",
+        "name": "invalidAccepted",
+        "sourceDigest": "985a9e966b2479133b1268ad664f0b3e5184431cf0c2c4f7945b911f33c2353f",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "weak": true,
+        "comparisons": 48,
+        "terminalComparisons": 0
+      }
+    ]
+  },
+  "verifierDiagnostics": {
+    "baseline": {
+      "total": 15,
+      "passed": 15
+    },
+    "updated": {
+      "total": 15,
+      "passed": 15
+    },
+    "cases": [
+      {
+        "name": "extra field",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "duplicate input",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "fraction",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "blank rule",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "wrong arithmetic",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "unequal lengths",
+        "expected": "rejected",
+        "actual": "rejected"
+      },
+      {
+        "name": "absent evidence",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "partial evidence",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "duplicate round",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "changed output",
+        "expected": "inconsistent_execution",
+        "actual": "inconsistent_execution"
+      },
+      {
+        "name": "missing reconstructed",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "missing invalidAfter",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "missing interleaved",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "truncated retry trace",
+        "expected": "missing_tests",
+        "actual": "missing_tests"
+      },
+      {
+        "name": "baseline gate and candidate evidence",
+        "expected": "baseline_mismatch/assertion_failure",
+        "actual": "baseline_mismatch/assertion_failure"
+      }
+    ]
+  },
+  "synthetic": {
+    "source": "tests/synthetic-returns.js",
+    "sourceDigest": "3ac1b45a551d90f42eac3fa4226c84912784594033caa8c9d12b9a9adb34c804",
+    "before": {
+      "primitive": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 retries"
+      },
+      "missing": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 retries"
+      },
+      "nullState": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 weak"
+      },
+      "nan": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 weak"
+      },
+      "infinity": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 weak"
+      },
+      "unsafe": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 retries"
+      },
+      "negative": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 retries"
+      },
+      "flag": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 retries"
+      },
+      "increase": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Failed weak on example 1. Expected 900, received 901"
+      },
+      "overflow": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 14 retries"
+      },
+      "alternative": {
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice."
+      },
+      "exception": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 weak"
+      }
+    },
+    "after": {
+      "primitive": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Invalid return in weak on example 1, round 1, application 2 (coupon, valid=true, result0). Input {\"value\":900,\"applied\":true}, received 900. Expected a state object. Trace stopped."
+      },
+      "missing": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Invalid return in weak on example 1, round 1, application 2 (coupon, valid=true, result0). Input {\"value\":900,\"applied\":true}, received {\"value\":900}. Expected exactly value and applied. Trace stopped."
+      },
+      "nullState": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Invalid return in weak on example 1, round 1, application 2 (coupon, valid=true, result0). Input {\"value\":900,\"applied\":true}, received null. Expected a state object. Trace stopped."
+      },
+      "nan": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Invalid return in weak on example 1, round 1, application 2 (coupon, valid=true, result0). Input {\"value\":900,\"applied\":true}, received {\"value\":{\"$number\":\"NaN\"},\"applied\":true}. The value must be a nonnegative safe integer. Trace stopped."
+      },
+      "infinity": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Invalid return in weak on example 1, round 1, application 2 (coupon, valid=true, result0). Input {\"value\":900,\"applied\":true}, received {\"value\":{\"$number\":\"Infinity\"},\"applied\":true}. The value must be a nonnegative safe integer. Trace stopped."
+      },
+      "unsafe": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Invalid return in weak on example 1, round 1, application 2 (coupon, valid=true, result0). Input {\"value\":900,\"applied\":true}, received {\"value\":{\"$number\":\"9007199254740992\"},\"applied\":true}. The value must be a nonnegative safe integer. Trace stopped."
+      },
+      "negative": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Invalid return in weak on example 1, round 1, application 2 (coupon, valid=true, result0). Input {\"value\":900,\"applied\":true}, received {\"value\":-1,\"applied\":true}. The value must be a nonnegative safe integer. Trace stopped."
+      },
+      "flag": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Invalid return in weak on example 1, round 1, application 2 (coupon, valid=true, result0). Input {\"value\":900,\"applied\":true}, received {\"value\":900,\"applied\":1}. The applied flag must be Boolean. Trace stopped."
+      },
+      "increase": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Retry increased the total on example 1, round 1, application 2 (coupon). Expected 900, received 901."
+      },
+      "overflow": {
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Retry increased the total on example 1, round 1, application 2 (coupon). Expected 900, received 100000000000900."
+      },
+      "alternative": {
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice."
+      },
+      "exception": {
+        "verdict": "Inconclusive",
+        "code": "runtime_exception",
+        "reason": "candidate - Execution threw before a comparison completed. No completed comparison for 0-0 0 weak"
+      }
+    }
+  },
+  "externalEvaluation": {
+    "executed": false,
+    "inspected": false
+  },
+  "pendingDraft": {
+    "draftId": "b1cea19b7bd70e5ee5fdc09a8bf6adcaec3a767fdb7f3acccf8c9e30746a2c39",
+    "reviewer": null,
+    "approval": null,
+    "frozenId": null,
+    "runner": "fdc6b60d026fb8ffc9b4010313508e7c23beea8655cbf1bf62a3b26ac49dd7e9",
+    "lock": "1918fa42777745d9c90091a74038dd6743dde15407a817b3bad9fdc4da1171e5",
+    "challengeTime": "2026-12-24T17:24:50.300Z",
+    "challengeMs": 3520,
+    "training": {
+      "original": {
+        "byRound": [
+          300,
+          300
+        ],
+        "failuresByCheck": {
+          "control": 0,
+          "weak": 30,
+          "first": 0,
+          "repeat": 30,
+          "retries": 30,
+          "independent": 0,
+          "reconstructed": 30,
+          "invalidAfter": 30,
+          "interleaved": 36,
+          "immutable": 30,
+          "replayValid": 0,
+          "replayInvalid": 0,
+          "unsupported_unlisted": 30,
+          "unsupported_unknown_action": 30,
+          "retained": 36
+        }
+      },
+      "disabled": {
+        "byRound": [
+          300,
+          300
+        ],
+        "failuresByCheck": {
+          "control": 0,
+          "weak": 0,
+          "first": 40,
+          "repeat": 40,
+          "retries": 40,
+          "independent": 40,
+          "reconstructed": 40,
+          "invalidAfter": 40,
+          "interleaved": 40,
+          "immutable": 40,
+          "replayValid": 40,
+          "replayInvalid": 0,
+          "unsupported_unlisted": 40,
+          "unsupported_unknown_action": 40,
+          "retained": 40
+        }
+      }
+    }
+  }
+}

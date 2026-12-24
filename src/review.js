@@ -8,6 +8,7 @@ async function main(){
   const {bundle,challenge}=load('draft',id);
   if(inspect)console.log(JSON.stringify(bundle.spec,null,2));
   console.log(bundle.original,bundle.harness);
+  if(bundle.classic)console.log(JSON.stringify(bundle.classic,null,2));
   if(bundle.scenarios)console.log(JSON.stringify(bundle.scenarios,null,2));
   console.log('Rounds',bundle.repeats,'Timeout (ms)',bundle.timeout,'Jest',bundle.jest);
   if(inspect){

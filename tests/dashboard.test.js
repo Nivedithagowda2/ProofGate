@@ -19,6 +19,11 @@ test.each(["legacy", "ten", "hardened", "behavior"])("dashboard navigates %s fil
     Object.assign(report.bundle, { spec }, require("../src/evidence").schedule("coupon", spec));
     const name = report.results[0].name;
     report.run.rows[name] = [{
+      check: "retries", index: 0, round: 1, status: "fail", expected: true,
+      termination: {application: 1, op: "coupon", source: "a", valid: true},
+      actual: [{before: {value: 1000, applied: false}, after: {value: 1000, applied: false},
+        result: {value: {$number: "NaN"}, applied: true}, earlier: [], inputs: []}],
+    }, {
       check: "immutable", index: 0, round: 1, status: "fail",
       actual: [{ after: { value: 900, applied: true } }],
       expected: [{ after: { value: 1000, applied: false } }],
@@ -66,6 +71,10 @@ test.each(["legacy", "ten", "hardened", "behavior"])("dashboard navigates %s fil
         "Unsupported · unknown_action", "Unsupported · unlisted", "Preserve earlier carts", "4 calls",
       ]));
       expect(texts(elements.view)).not.toContain("[object Object]");
+      expect(texts(elements.view)).toEqual(expect.arrayContaining([
+        "Invalid return at application 1 (coupon)", "Stopped after 1 of 20 calls",
+        expect.stringContaining('"$number": "NaN"'),
+      ]));
     }
     if (i === 0 && mode === "hardened")
       expect(texts(elements.view)).toEqual(expect.arrayContaining(["Original · Synthetic baseline", "Candidate · Synthetic result"]));

@@ -1,0 +1,457 @@
+{
+  "bundle": {
+    "kind": "coupon",
+    "spec": {
+      "behavior": "coupon-preservation",
+      "report": "A 10% coupon must remain redeemed across retries, JSON reconstruction, invalid requests and interleaved carts. Preserve caller inputs and past results, replay unchanged requests consistently and handle zero and unknown operations.",
+      "rule": "Round the final total to whole rupees, half up. Apply once per cart, including zero (return value 0 and applied true). Preserve value and applied on invalid coupon requests and all coupon retries, including after JSON reconstruction. Other carts must remain unchanged. Exercise 20 consecutive valid applications including use 11. Never mutate supplied states or earlier results. Replaying the unchanged original coupon request by reference or equivalent copy must yield equivalent results. Operations outside coupon, voucher, shipping, points and stock preserve state for either validity flag before and after redemption.",
+      "amounts": [
+        1000,
+        2000,
+        750,
+        125,
+        1,
+        5,
+        14,
+        16,
+        99,
+        101,
+        555,
+        999,
+        6,
+        15,
+        9007199254740985,
+        9007199254740986,
+        9007199254740991,
+        0,
+        4,
+        9007199254740984
+      ],
+      "expected": [
+        900,
+        1800,
+        675,
+        113,
+        1,
+        5,
+        13,
+        14,
+        89,
+        91,
+        500,
+        899,
+        5,
+        14,
+        8106479329266887,
+        8106479329266887,
+        8106479329266892,
+        0,
+        4,
+        8106479329266886
+      ]
+    },
+    "checks": [
+      "control",
+      "weak",
+      "first",
+      "repeat",
+      "retries",
+      "independent",
+      "reconstructed",
+      "invalidAfter",
+      "interleaved",
+      "immutable",
+      "replayValid",
+      "replayInvalid",
+      "unsupported_unlisted",
+      "unsupported_unknown_action",
+      "retained"
+    ],
+    "applications": 20,
+    "repeats": 2,
+    "classic": {
+      "control": [
+        {
+          "source": "a",
+          "valid": false,
+          "op": "coupon"
+        }
+      ],
+      "weak": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result0",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "first": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "repeat": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result0",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "retries": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result0",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result1",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result2",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result3",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result4",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result5",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result6",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result7",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result8",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result9",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result10",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result11",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result12",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result13",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result14",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result15",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result16",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result17",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result18",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "independent": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "fresh",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "reconstructed": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "restored",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "invalidAfter": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result0",
+          "valid": false,
+          "op": "coupon"
+        },
+        {
+          "source": "result1",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "interleaved": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "b",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result0",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "result1",
+          "valid": true,
+          "op": "coupon"
+        }
+      ]
+    },
+    "scenarios": {
+      "immutable": [
+        {
+          "source": "a",
+          "valid": false,
+          "op": "coupon"
+        },
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "usedA",
+          "valid": false,
+          "op": "coupon"
+        },
+        {
+          "source": "usedA",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "replayValid": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "spread",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "json",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "replayInvalid": [
+        {
+          "source": "a",
+          "valid": false,
+          "op": "coupon"
+        },
+        {
+          "source": "a",
+          "valid": false,
+          "op": "coupon"
+        },
+        {
+          "source": "spread",
+          "valid": false,
+          "op": "coupon"
+        },
+        {
+          "source": "json",
+          "valid": false,
+          "op": "coupon"
+        }
+      ],
+      "unsupported_unlisted": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "unlisted"
+        },
+        {
+          "source": "a",
+          "valid": false,
+          "op": "unlisted"
+        },
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "usedA",
+          "valid": true,
+          "op": "unlisted"
+        },
+        {
+          "source": "usedA",
+          "valid": false,
+          "op": "unlisted"
+        },
+        {
+          "source": "usedA",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "unsupported_unknown_action": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "unknown_action"
+        },
+        {
+          "source": "a",
+          "valid": false,
+          "op": "unknown_action"
+        },
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "usedA",
+          "valid": true,
+          "op": "unknown_action"
+        },
+        {
+          "source": "usedA",
+          "valid": false,
+          "op": "unknown_action"
+        },
+        {
+          "source": "usedA",
+          "valid": true,
+          "op": "coupon"
+        }
+      ],
+      "retained": [
+        {
+          "source": "a",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "b",
+          "valid": true,
+          "op": "unlisted"
+        },
+        {
+          "source": "usedA",
+          "valid": false,
+          "op": "coupon"
+        },
+        {
+          "source": "b",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "usedA",
+          "valid": true,
+          "op": "unknown_action"
+        },
+        {
+          "source": "usedB",
+          "valid": true,
+          "op": "coupon"
+        },
+        {
+          "source": "usedA",
+          "valid": true,
+          "op": "coupon"
+        }
+      ]
+    },
+    "original": "// Deliberate bug: the retry ignores the applied flag.\nmodule.exports = (kind, { value, applied }, valid) => {\n  if (!valid) return { value, applied };\n  const next = {\n    // Round the saving down at a half tie so the final price rounds up.\n    coupon: value - Number((BigInt(value) + 4n) / 10n),\n    voucher: Math.max(0, value - 50),\n    shipping: value + 60,\n    points: value + 25,\n    stock: value - 2,\n  };\n  if (!Object.hasOwn(next, kind)) return { value, applied };\n  return { value: next[kind], applied: true };\n};\n",
+    "timeout": 30000,
+    "jest": "30.5.2",
+    "harness": "function probe(step, kind, { amounts, expected }, applications, scenarios, classic) {\n  // Inspect data properties without running getters or candidate serialization.\n  const state = x => x && typeof x === \"object\" && !Array.isArray(x) &&\n    Object.keys(x).length === 2 && Object.hasOwn(x, \"value\") && Object.hasOwn(x, \"applied\") &&\n    Number.isSafeInteger(x.value) && x.value >= 0 && typeof x.applied === \"boolean\";\n  const copy = x => {\n    const snapshot = expect.snapshot(x);\n    if (!state(snapshot)) expect.unverifiable();\n    return snapshot;\n  };\n  amounts.forEach((value, i) => {\n    for (const [check, calls] of Object.entries({ ...classic, ...scenarios })) {\n      test(i + \" \" + check, () => {\n        const ring = check === \"interleaved\" && scenarios && i < 17 ? Math.min(17, amounts.length) : amounts.length;\n        const j = (i + 1) % ring;\n        const fresh = () => ({ value, applied: false });\n        const seed = fresh();\n        const carts = {\n          a: fresh(), b: { value: amounts[j], applied: false }, fresh: fresh(),\n          spread: { ...seed }, json: JSON.parse(JSON.stringify(seed)),\n        };\n        const inputs = [], results = [], actual = [], wanted = [];\n        const redeemed = { value: expected[i], applied: true };\n        const other = { value: expected[j], applied: true };\n        for (const [k, call] of calls.entries()) {\n          const { op, valid, source } = call;\n          const cart = source === \"restored\" ? JSON.parse(JSON.stringify(copy(results[0]))) : carts[source];\n          const before = copy(cart);\n          const result = expect.invoke(step, op, cart, valid);\n          const output = expect.snapshot(result);\n          actual.push({\n            before, after: copy(cart), result: output,\n            earlier: results.map(copy), inputs: inputs.map(copy),\n          });\n          const validReturn = Boolean(state(output));\n          if (!validReturn)\n            return expect.terminal(validReturn, actual, { application: k + 1, ...call });\n\n          carts[\"result\" + k] = result;\n          inputs.push(cart);\n          results.push(result);\n          if (!scenarios?.[check]) continue;\n          const index = source === \"b\" || source === \"usedB\" ? j : i;\n          const used = source === \"usedA\" || source === \"usedB\";\n          const initial = { value: used ? expected[index] : amounts[index], applied: used };\n          const redeem = op === kind && valid;\n          wanted.push({\n            before: initial, after: before,\n            result: redeem ? { value: expected[index], applied: true } : initial,\n            earlier: wanted.map(frame => frame.result),\n            inputs: wanted.map(frame => frame.after),\n          });\n          if (redeem && source === \"a\") carts.usedA = result;\n          if (redeem && source === \"b\") carts.usedB = result;\n        }\n        if (scenarios?.[check]) return expect(actual).toEqual(wanted);\n        // Retain the original projections and observation times on complete traces.\n        const [one, two, three, four] = actual;\n        switch (check) {\n          case \"control\": return expect(one.result).toEqual(fresh());\n          case \"weak\": return expect(two.result.value).toBe(one.result.value);\n          case \"retries\":\n            return expect(actual.map(f => f.result)).toEqual(Array(applications).fill(redeemed));\n          case \"invalidAfter\":\n            return expect([one.result, two.after, two.result, three.result]).toEqual(Array(4).fill(redeemed));\n          case \"interleaved\":\n            return expect([one.result, two.earlier[0], two.result, three.result,\n              three.earlier[1], four.earlier[2], four.result])\n              .toEqual([redeemed, redeemed, other, redeemed, other, redeemed, other]);\n          case \"first\": case \"repeat\": case \"reconstructed\": case \"independent\":\n            return expect(actual.at(-1).result).toEqual(redeemed);\n          default: throw Error(\"Unknown comparison\");\n        }\n      });\n    }\n  });\n}",
+    "runner": "fdc6b60d026fb8ffc9b4010313508e7c23beea8655cbf1bf62a3b26ac49dd7e9",
+    "lock": "1918fa42777745d9c90091a74038dd6743dde15407a817b3bad9fdc4da1171e5"
+  },
+  "draftId": "b1cea19b7bd70e5ee5fdc09a8bf6adcaec3a767fdb7f3acccf8c9e30746a2c39",
+  "reviewer": "Niveditha",
+  "example": false,
+  "frozenAt": "2026-12-24T17:30:14.772Z"
+}
