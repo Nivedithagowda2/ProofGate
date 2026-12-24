@@ -4,7 +4,7 @@ const { randomUUID } = require("node:crypto");
 const { contracts, plan } = require("./replay");
 const { draft, freeze, save } = require("./author");
 const { evaluate, decide, labels } = require("./verify");
-const coupon = require("../fixtures/coupon-hardening.json");
+const coupon = require("../fixtures/coupon-generalization.json");
 
 function diagnostics(report) {
   const cases = [];

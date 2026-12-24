@@ -92,6 +92,7 @@ test("shop endpoint reproduces duplicate coupon", async () => {
     );
     expect(await response.json()).toEqual({
       first: 900,
+      applied: true,
       second: 810,
       expected: 900,
     });

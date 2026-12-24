@@ -8,7 +8,7 @@
 <div id="view" aria-live="polite">Loading saved runs…</div>
 <section id="shop"><small>REPLAYGUARD / ORIGINAL SHOP</small><h2>Try the duplicate coupon</h2>
 <p>Apply a 10% coupon twice. Compare the second total with the price you should pay.</p>
-<form id="form"><label>Cart ₹ <input id="amount" value="1000" type="number" min="1" max="1000000" required></label> <button>Replay bug</button></form>
+<form id="form"><label>Cart ₹ <input id="amount" value="1000" type="number" min="0" max="1000000" required></label> <button>Replay bug</button></form>
 <p id="live" role="status"></p></section>
 <footer>ProofGate V3 · Local records · A passing verdict covers only the examples tested.</footer>
 </main>
@@ -46,6 +46,14 @@ function draw(r){
  add(panel,'p','Candidate · '+t.diagnostics.candidate.reason);
  }
  const checks=r.bundle.checks||['control','weak','first','repeat',...(extended?['retries']:[]),'independent'];
+ const labels={
+   control:'Invalid request',weak:'Repeat only',first:'First use',repeat:'Second use',
+   retries:'Uses 1–'+(r.bundle.applications||10),independent:'New cart',reconstructed:'JSON retry',
+   invalidAfter:'Invalid after use',interleaved:'Interleaved carts',immutable:'Input mutation',
+   replayValid:'Replay valid coupon',replayInvalid:'Replay invalid coupon',
+   unsupported_unlisted:'Unsupported · unlisted',unsupported_unknown_action:'Unsupported · unknown_action',
+   retained:'Preserve earlier carts'
+ };
  const examples=add(panel,'select','');examples.setAttribute('aria-label','Select input');
  spec.amounts.forEach((x,i)=>add(examples,'option','Input '+x+'  →  Expected '+spec.expected[i]).value=i);
  const rounds=add(panel,'select','');rounds.setAttribute('aria-label','Select round');
@@ -56,15 +64,28 @@ function draw(r){
  function table(){
  wrap.replaceChildren();const table=add(wrap,'table','');
  const tr=add(table,'tr','');for(const col of ['Check','Original','Candidate'])add(tr,'th',col);
- for(const [j,key] of checks.entries()){
- const row=add(table,'tr','');add(row,'td',({control:'Invalid request',weak:'Repeat only',first:'First use',repeat:'Second use',retries:'Uses 1–'+(r.bundle.applications||10),independent:'New cart',reconstructed:'JSON retry',invalidAfter:'Invalid after use',interleaved:'Interleaved carts'})[key]||key);
+ for(const key of checks){
+ const row=add(table,'tr','');add(row,'td',labels[key]||key);
  for(const name of ['original',t.name]){
  const entry=r.run.rows[name]?.find(x=>x.check===key&&x.index===Number(examples.value)&&x.round===Number(rounds.value));
  const ok=entry?.status==='pass',fail=entry?.status==='fail';
  const cell=add(row,'td',ok?'Pass':fail?'Fail':'Unavailable',ok?'good':fail?'bad':'');
  if(entry&&'actual' in entry){
+ const calls=r.bundle.scenarios?.[key];
+ if(calls){
+ const note=r.run.differences?.[name]?.[[entry.round,entry.index,key].join('/')];
+ if(note)add(cell,'small',note);
+ const details=add(cell,'details','');
+ add(details,'summary',calls.length+' calls');
+ details.ontoggle=()=>{
+   if(details.open&&details.children.length===1)
+     add(details,'pre',JSON.stringify(calls.map((call,i)=>({call,actual:entry.actual?.[i],expected:entry.expected?.[i]})),null,2));
+ };
+ continue;
+ }
  const actual=entry.actual;
- const state=x=>typeof x?.applied==='boolean'?x.value+(x.applied?' (applied)':' (unused)'):x?.value??x;
+ const scalar=x=>x?.$undefined?'undefined':x;
+ const state=x=>typeof x?.applied==='boolean'?scalar(x.value)+(x.applied?' (applied)':' (unused)'):scalar(x?.value??x);
  const value=Array.isArray(actual)?actual.map(state).join(' → '):state(actual);
  if(key!=='retries'||fail)add(cell,'small',String(value));
  }
@@ -73,11 +94,12 @@ function draw(r){
  }
  examples.onchange=rounds.onchange=table;table();
  add(panel,'p','The weak check compares totals only. Full checks also verify the applied flag.','hint');
+ if(r.bundle.scenarios)add(panel,'p','A call must leave its input and earlier results unchanged. Replays of the same cart or an equivalent copy must agree. Unsupported operations preserve both fields. Open a history to compare each call with its expected state.','hint');
  }
  for(const t of r.results){const b=add(tabs,'button',t.filename||t.name);b.onclick=()=>choose(t);b.setAttribute('data-verdict',t.verdict)}
  choose(r.results.find(t=>t.name==='late')||r.results[0]);
  const detail=add(view,'details','');add(detail,'summary','Frozen tests and run details');
- add(detail,'pre',JSON.stringify({run:r.runId,time:r.run.time,frozen:r.id,draft:r.draftId,reviewer:r.reviewer,contract:spec},null,2)+'\n'+r.bundle.harness);
+ add(detail,'pre',JSON.stringify({run:r.runId,time:r.run.time,frozen:r.id,draft:r.draftId,reviewer:r.reviewer,contract:spec,scenarios:r.bundle.scenarios},null,2)+'\n'+r.bundle.harness);
  if($('export'))$('export').onclick=()=>{
  const link=document.createElement('a');link.download='proofgate-'+(r.runId||r.id)+'.json';
  link.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
@@ -87,7 +109,7 @@ $('form').onsubmit=async e=>{
  e.preventDefault();
  try{const res=await fetch('/api/cart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:Number($('amount').value)})});
  if(!res.ok)throw Error();const v=await res.json();
- $('live').textContent='First ₹'+v.first+' → Repeat ₹'+v.second+' · Expected ₹'+v.expected;
+ $('live').textContent='First ₹'+v.first+(v.applied?' (applied)':'')+' → Repeat ₹'+v.second+' · Expected ₹'+v.expected;
  }catch{$('live').textContent='Check your amount and connection.'}
 };
 try{

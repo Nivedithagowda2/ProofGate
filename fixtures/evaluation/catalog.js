@@ -51,7 +51,9 @@ module.exports = function variants(kind) {
     ].join("\n");
   }
   for (const [name, expression] of Object.entries(rules[kind]))
-    variants[name] = transition(expression);
+    variants[name] = name === "alternative"
+      ? transition(expression, `_ !== "${kind}" || !valid || state.applied`)
+      : transition(expression);
   variants.retry = transition(alternative, "!valid");
   variants.sharedState = transition(alternative, "!valid || used", true);
   variants.invalidAccepted = transition(alternative, "state.applied");

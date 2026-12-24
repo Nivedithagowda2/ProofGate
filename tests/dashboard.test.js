@@ -2,7 +2,7 @@ const { runInNewContext } = require("node:vm");
 const fs = require("node:fs");
 
 // Exercise the shipped inline script with a minimal DOM, without a browser.
-test.each(["legacy", "ten", "hardened"])("dashboard navigates %s filenames, verdicts and the cart replay", async mode => {
+test.each(["legacy", "ten", "hardened", "behavior"])("dashboard navigates %s filenames, verdicts and the cart replay", async mode => {
   const dir = mode === "legacy" ? "evidence/sample/" : "evidence/v3/";
   const file = fs.readdirSync(dir).find(name => name.startsWith("run-"));
   const report = JSON.parse(fs.readFileSync(dir + file, "utf8"));
@@ -13,6 +13,17 @@ test.each(["legacy", "ten", "hardened"])("dashboard navigates %s filenames, verd
     report.results[0].diagnostics = {
       baseline: { reason: "Synthetic baseline" }, candidate: { reason: "Synthetic result" },
     };
+  }
+  if (mode === "behavior") {
+    const spec = require("../fixtures/coupon-generalization.json");
+    Object.assign(report.bundle, { spec }, require("../src/evidence").schedule("coupon", spec));
+    const name = report.results[0].name;
+    report.run.rows[name] = [{
+      check: "immutable", index: 0, round: 1, status: "fail",
+      actual: [{ after: { value: 900, applied: true } }],
+      expected: [{ after: { value: 1000, applied: false } }],
+    }];
+    report.run.differences = { [name]: { "1/0/immutable": "Input mutation at call 1" } };
   }
   const elements = {};
   function element() {
@@ -42,13 +53,20 @@ test.each(["legacy", "ten", "hardened"])("dashboard navigates %s filenames, verd
   const texts = e => [e.textContent, ...e.children.flatMap(texts)];
   const labels = texts(elements.view);
   expect(labels.includes("Uses 1–10")).toBe(mode === "ten");
-  expect(labels.includes("Uses 1–20")).toBe(mode === "hardened");
+  expect(labels.includes("Uses 1–20")).toBe(["hardened", "behavior"].includes(mode));
   for (const check of ["JSON retry", "Invalid after use", "Interleaved carts"])
-    expect(labels.includes(check)).toBe(mode === "hardened");
+    expect(labels.includes(check)).toBe(["hardened", "behavior"].includes(mode));
   for (const [i, result] of report.results.entries()) {
     const button = elements.tabs.children[i];
     expect(button.textContent).toBe(result.filename);
     button.onclick();
+    if (i === 0 && mode === "behavior") {
+      expect(texts(elements.view)).toEqual(expect.arrayContaining([
+        "Input mutation at call 1", "Replay valid coupon", "Replay invalid coupon",
+        "Unsupported · unknown_action", "Unsupported · unlisted", "Preserve earlier carts", "4 calls",
+      ]));
+      expect(texts(elements.view)).not.toContain("[object Object]");
+    }
     if (i === 0 && mode === "hardened")
       expect(texts(elements.view)).toEqual(expect.arrayContaining(["Original · Synthetic baseline", "Candidate · Synthetic result"]));
     expect(elements.reason.textContent).toBe(result.reason);

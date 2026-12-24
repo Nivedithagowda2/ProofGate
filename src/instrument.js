@@ -16,23 +16,32 @@ function instrument() {
         observations.set(key, { status: "error" });
         throw Error("Duplicate comparison for " + key);
       }
-      const entry = JSON.parse(JSON.stringify({ expected, actual }, (_, value) =>
-        typeof value === "undefined" || typeof value === "bigint" ||
-        (typeof value === "number" && !Number.isFinite(value))
-          ? String(value) : value));
+      // Reserve one tag for an explicitly undefined scalar. Never let JSON
+      // drop it, coerce it to null or confuse it with a candidate string.
+      const entry = JSON.parse(JSON.stringify({ expected, actual }, (_, value) => {
+        if (value === undefined) return { $undefined: true };
+        if (typeof value === "bigint" || typeof value === "function" ||
+            typeof value === "symbol" || (value && Object.hasOwn(value, "$undefined")) ||
+            (typeof value === "number" && (!Number.isFinite(value) || Object.is(value, -0))))
+          throw Error("Cannot record comparison losslessly");
+        return value;
+      }));
       observations.set(key, entry);
       try {
         global.expect(actual)[method](expected);
         entry.status = "pass";
       } catch (error) {
-        if (error.matcherResult?.pass === false && error.matcherResult.name === method)
+        if (error.matcherResult?.pass === false && error.matcherResult.name === method) {
           entry.status = "fail";
+          // Large histories are already recorded. Keep Jest's stderr bounded.
+          throw Error("Comparison failed for " + key);
+        }
         throw error;
       }
     }
     return {
       toBe: (value) => compare("toBe", value),
-      toEqual: (value) => compare("toEqual", value),
+      toEqual: (value) => compare("toStrictEqual", value),
     };
   };
 }

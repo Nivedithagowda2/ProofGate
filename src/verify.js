@@ -2,20 +2,45 @@ const { plan, execute, hash, read } = require("./replay");
 const { save, load } = require("./author");
 const labels = ["Checks passed", "Blocked", "Inconclusive"];
 const { issue, reproduces } = require("./evidence");
+const { isDeepStrictEqual: equal } = require("node:util");
 const explanations = {
   missing_tests: "Required tests or comparison records are missing or duplicated.",
   runtime_exception: "Execution threw before a comparison completed.",
   timeout: "The replay exceeded its time limit.",
   syntax_error: "The module could not be parsed.",
-  inconsistent_execution: "The two rounds produced different results.",
+  inconsistent_execution: "Rounds, recorded comparisons or contract targets disagree.",
   execution_error: "The runner did not complete reliably.",
 };
-function candidateComparison(candidate) {
+function difference(row, calls) {
+  const k = row.actual.findIndex((frame, i) => !equal(frame, row.expected[i]));
+  const got = row.actual[k], want = row.expected[k], call = calls[k];
+  const field = ["before", "after", "earlier", "inputs", "result"].find(f => !equal(got[f], want[f]));
+  const message = {
+    before: "Unexpected starting state",
+    after: "Input mutation",
+    earlier: "Earlier returned state changed",
+    inputs: "Earlier caller input changed",
+  }[field];
+  const replay = row.check === "replayValid" || row.check === "replayInvalid";
+  const inconsistent = replay && row.actual.some(f =>
+    equal(f.before, got.before) && !equal(f.result, got.result));
+  const why = message || (call.op !== "coupon" ? "Unsupported operation changed state" :
+    inconsistent ? "Inconsistent replay of unchanged input" :
+    got.result.applied !== want.result.applied ? "Wrong redemption flag" : "Wrong coupon total");
+  return why + " at call " + (k + 1) + " (" + call.op + ", valid=" + call.valid +
+    ", " + call.source + "), " + field + " expected " + JSON.stringify(want[field]) +
+    ", received " + JSON.stringify(got[field]);
+}
+
+function candidateComparison(candidate, bundle) {
   const failureResult = reason => ({ code: "assertion_failure", reason });
   const failure = candidate.find(x => x.status === "fail");
+  const calls = bundle?.scenarios?.[failure?.check];
+  if (calls) return failureResult(failure.check + " on example " + (failure.index + 1) +
+    ". " + difference(failure, calls));
   if (failure?.check === "retries" && Array.isArray(failure.actual)) {
     const pos = failure.actual.findIndex((state, i) =>
-      !require("node:util").isDeepStrictEqual(state, failure.expected[i]));
+      !equal(state, failure.expected[i]));
     if (pos >= 0) return failureResult(
       "Application " + (pos + 1) + " on example " + (failure.index + 1) +
       " expected " + JSON.stringify(failure.expected[pos]) +
@@ -36,10 +61,10 @@ function decide(base, candidate, count, jobs = {}, bundle) {
     if (code) return { code, reason: side + " - " + explanations[code] +
       (job?.error ? " " + job.error : "") };
   }
-  const baseline = problem("original", base) || (reproduces(base, bundle?.kind)
+  const baseline = problem("original", base) || (reproduces(base, bundle?.kind, bundle?.spec)
     ? { code: "reproduced", reason: "Repeat defect reproduced on original." }
     : { code: "baseline_mismatch", reason: "The original did not isolate the repeat defect." });
-  const diagnostic = problem("candidate", candidate) || candidateComparison(candidate);
+  const diagnostic = problem("candidate", candidate) || candidateComparison(candidate, bundle);
   const diagnostics = { baseline, candidate: diagnostic };
   if (baseline.code !== "reproduced")
     return { verdict: labels[2], ...baseline, diagnostics };
@@ -73,6 +98,16 @@ function evaluate(id, files) {
   const revisions = Object.fromEntries(
     Object.entries(sources).map(([k, v]) => [k, hash(v)]),
   );
+  if (b.scenarios) {
+    run.differences = {};
+    for (const [name, rows] of Object.entries(run.rows)) {
+      if (issue(rows, b.spec.amounts.length, b)) continue;
+      const details = run.differences[name] = {};
+      for (const row of rows)
+        if (row.status === "fail" && b.scenarios[row.check])
+          details[[row.round, row.index, row.check].join("/")] = difference(row, b.scenarios[row.check]);
+    }
+  }
   const results = Object.keys(files).map((name) => {
     const rows = run.rows?.[name];
     return {

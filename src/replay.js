@@ -14,9 +14,8 @@ function plan(kind, spec = contracts[kind]) {
   return {
     kind,
     spec,
-    ...schedule(kind),
+    ...schedule(kind, spec),
     original: read("fixtures/original.js"),
-    repeats: 2,
     timeout: 30000,
     jest: require("jest/package.json").version,
     harness: probe.toString(),
@@ -27,7 +26,7 @@ function plan(kind, spec = contracts[kind]) {
 }
 
 // Stringified into the frozen suite. Each test starts from fresh state.
-function probe(step, kind, { amounts, expected }, applications) {
+function probe(step, kind, { amounts, expected }, applications, scenarios) {
   amounts.forEach((value, i) => {
     const apply = (state) => step(kind, state, true);
     const fresh = () => ({ value, applied: false });
@@ -78,7 +77,8 @@ function probe(step, kind, { amounts, expected }, applications) {
       expect(history).toEqual([redeemed, redeemed, redeemed, redeemed]);
     });
     test(i + " interleaved", () => {
-      const j = (i + 1) % amounts.length;
+      // Keep the original 17th-to-first cart pair in the expanded schedule.
+      const j = (i + 1) % (scenarios && i < 17 ? Math.min(17, amounts.length) : amounts.length);
       const other = { value: expected[j], applied: true };
       const a = apply(fresh());
       const history = [{ ...a }];
@@ -90,6 +90,43 @@ function probe(step, kind, { amounts, expected }, applications) {
       history.push({ ...retryA }, { ...retryB });
       expect(history).toEqual([redeemed, redeemed, other, redeemed, other, redeemed, other]);
     });
+    if (!scenarios) return;
+    for (const [name, calls] of Object.entries(scenarios)) {
+      test(i + " " + name, () => {
+        const j = (i + 1) % amounts.length;
+        const seed = fresh();
+        const carts = {
+          a: fresh(), b: { value: amounts[j], applied: false },
+          spread: { ...seed }, json: JSON.parse(JSON.stringify(seed)),
+        };
+        const copy = state => ({ ...state });
+        const inputs = [], results = [], actual = [], wanted = [];
+        for (const { op, valid, source } of calls) {
+          const cart = carts[source];
+          const before = copy(cart);
+          const result = step(op, cart, valid);
+          actual.push({
+            before, after: copy(cart), result: copy(result),
+            earlier: results.map(copy), inputs: inputs.map(copy),
+          });
+          const index = source === "b" || source === "usedB" ? j : i;
+          const used = source === "usedA" || source === "usedB";
+          const initial = { value: used ? expected[index] : amounts[index], applied: used };
+          const redeem = op === kind && valid;
+          wanted.push({
+            before: initial, after: before,
+            result: redeem ? { value: expected[index], applied: true } : initial,
+            earlier: wanted.map(frame => frame.result),
+            inputs: wanted.map(frame => frame.after),
+          });
+          if (redeem && source === "a") carts.usedA = result;
+          if (redeem && source === "b") carts.usedB = result;
+          inputs.push(cart);
+          results.push(result);
+        }
+        expect(actual).toEqual(wanted);
+      });
+    }
   });
 }
 
@@ -121,6 +158,7 @@ function execute(bundle, sources) {
             "," +
             JSON.stringify(bundle.spec) +
             "," + bundle.applications +
+            "," + JSON.stringify(bundle.scenarios) +
             ")});",
         );
     });
@@ -167,18 +205,26 @@ function execute(bundle, sources) {
     const assertions = data?.testResults?.[0]?.assertionResults;
     if (data?.testResults?.length !== 1 || !Array.isArray(assertions) ||
         assertions.length !== keys.length * bundle.repeats * bundle.spec.amounts.length * bundle.checks.length ||
-        !observations || Object.keys(observations).length > assertions.length)
+        !observations || Array.isArray(observations) || Object.keys(observations).length > assertions.length)
       return fault("missing_tests", "Unexpected test count");
     const rows = Object.fromEntries(keys.map(k => [k, []]));
+    const seen = new Set();
     for (const a of assertions) {
-      const group = /^(\d+)-([01])$/.exec(a?.ancestorTitles?.[0]);
-      const title = /^(\d+) (\w+)$/.exec(a?.title);
-      if (!group || !title || !bundle.checks.includes(title[2]) ||
+      const group = /^(0|[1-9]\d*)-(0|[1-9]\d*)$/.exec(a?.ancestorTitles?.[0]);
+      const title = /^(0|[1-9]\d*) (\w+)$/.exec(a?.title);
+      if (!group || !title || a.ancestorTitles.length !== 1 ||
+          Number(group[2]) >= bundle.repeats || Number(title[1]) >= bundle.spec.amounts.length ||
+          !bundle.checks.includes(title[2]) ||
           !keys[group[1]] || !["passed", "failed"].includes(a.status))
         return fault("missing_tests", "Unrecognized or skipped test");
-      const obs = observations?.[group[0] + " " + a.title];
+      const key = group[0] + " " + a.title;
+      if (seen.has(key) || a.fullName !== key)
+        return fault("missing_tests", "Duplicate or inconsistent test title");
+      seen.add(key);
+      const obs = observations[key];
       const status = a.status === "passed" ? "pass" : "fail";
-      if (obs?.status !== status || !Object.hasOwn(obs, "actual") || !Object.hasOwn(obs, "expected"))
+      if (obs?.status !== status || Object.keys(obs).length !== 3 ||
+          !Object.hasOwn(obs, "actual") || !Object.hasOwn(obs, "expected"))
         return fault(a.status === "failed" ? "runtime_exception" : "missing_tests",
           "No completed matching comparison for " + a.title);
       rows[keys[group[1]]].push({

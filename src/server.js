@@ -33,11 +33,12 @@ app.get("/api/runs", (_req, res) => {
 });
 app.post("/api/cart", (req, res) => {
   const amount = req.body?.amount;
-  if (!Number.isSafeInteger(amount) || amount < 1 || amount > 1000000)
+  if (!Number.isSafeInteger(amount) || amount < 0 || amount > 1000000)
     return res.sendStatus(400);
   const first = shop("coupon", { value: amount, applied: false }, true);
   res.json({
     first: first.value,
+    applied: first.applied,
     second: shop("coupon", first, true).value,
     expected: Number(expectedValue("coupon", amount)),
   });

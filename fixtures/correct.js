@@ -8,5 +8,6 @@ module.exports = (kind, state, valid) => {
     points: value + 25,
     stock: value - 2,
   };
+  if (!Object.hasOwn(result, kind)) return state;
   return { value: result[kind], applied: true };
 };

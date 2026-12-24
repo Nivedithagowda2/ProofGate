@@ -1,0 +1,263 @@
+{
+  "summary": {
+    "study": "Known-candidate regression evaluation",
+    "frozenId": "14918b6e0aeb5004a5ea73ec9b19a3a2e59c9e756a60ecb794f57bdec92c278f",
+    "runId": "a16a52fe-e9ce-4c62-8652-90b08b29cc80",
+    "reviewer": "Niveditha",
+    "totalCandidates": 30,
+    "defectsDetected": 23,
+    "defectsAccepted": 0,
+    "correctAccepted": 5,
+    "correctRejected": 0,
+    "inconclusive": 2,
+    "agreement": 28,
+    "defectDetectionPercent": 92,
+    "falseAcceptancePercent": 0,
+    "correctAcceptancePercent": 100,
+    "accuracyPercent": 93.33,
+    "precisionPercent": 100,
+    "f1Percent": null
+  },
+  "rows": [
+    {
+      "candidate": "C001",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C002",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C003",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C004",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C005",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C006",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C007",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": false,
+      "match": true
+    },
+    {
+      "candidate": "C008",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C009",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Inconclusive",
+      "weak": null,
+      "match": false
+    },
+    {
+      "candidate": "C010",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C011",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C012",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C013",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C014",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C015",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C016",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C017",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C018",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C019",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C020",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C021",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": false,
+      "match": true
+    },
+    {
+      "candidate": "C022",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C023",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C024",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C025",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C026",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C027",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Inconclusive",
+      "weak": null,
+      "match": false
+    },
+    {
+      "candidate": "C028",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": true,
+      "match": true
+    },
+    {
+      "candidate": "C029",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "weak": false,
+      "match": true
+    },
+    {
+      "candidate": "C030",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "weak": true,
+      "match": true
+    }
+  ]
+}
