@@ -1,0 +1,6 @@
+{
+  "report": "A 10% coupon must remain redeemed across retries, JSON reconstruction, invalid requests and interleaved carts.",
+  "rule": "Round the final total to whole rupees, half up. Apply once per cart. Preserve value and applied on invalid requests and all retries, including after JSON reconstruction. Other carts must remain unchanged. Exercise 20 consecutive valid applications including use 11.",
+  "amounts": [1000, 2000, 750, 125, 1, 5, 14, 16, 99, 101, 555, 999, 6, 15, 9007199254740985, 9007199254740986, 9007199254740991],
+  "expected": [900, 1800, 675, 113, 1, 5, 13, 14, 89, 91, 500, 899, 5, 14, 8106479329266887, 8106479329266887, 8106479329266892]
+}

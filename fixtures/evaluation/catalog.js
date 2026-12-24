@@ -1,11 +1,11 @@
 // Public evaluation only. First expression is an alternative implementation.
 const rules = {
   coupon: {
-    alternative: "x - Math.floor((x + 4) / 10)",
-    twentyPercent: "Math.round(x * .8)",
-    roundDown: "Math.floor(x * .9)",
+    alternative: "x - Math.floor(x / 10) - Number(x % 10 >= 6)",
+    twentyPercent: "Number((8n * BigInt(x) + 5n) / 10n)",
+    roundDown: "Number(9n * BigInt(x) / 10n)",
     flatDiscount: "x - 100",
-    cappedSaving: "Math.max(x - 120, Math.round(x * .9))",
+    cappedSaving: "x - Math.min(120, Number((BigInt(x) + 4n) / 10n))",
   },
   voucher: {
     alternative: "x > 50 ? x - 50 : 0",
@@ -51,7 +51,9 @@ module.exports = function variants(kind) {
     ].join("\n");
   }
   for (const [name, expression] of Object.entries(rules[kind]))
-    variants[name] = transition(expression);
+    variants[name] = name === "alternative"
+      ? transition(expression, `_ !== "${kind}" || !valid || state.applied`)
+      : transition(expression);
   variants.retry = transition(alternative, "!valid");
   variants.sharedState = transition(alternative, "!valid || used", true);
   variants.invalidAccepted = transition(alternative, "state.applied");

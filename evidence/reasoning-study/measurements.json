@@ -1,0 +1,38 @@
+﻿[
+    {
+        "model":  "gpt-6.3-astra",
+        "effort":  "low",
+        "uncachedInput":  13875,
+        "cachedInput":  77363,
+        "output":  6629,
+        "reasoning":  22,
+        "totalExcludingCache":  20504,
+        "totalIncludingCache":  97867,
+        "findings":  4,
+        "settingEvidence":  "Status screenshot"
+    },
+    {
+        "model":  "gpt-6.3-astra",
+        "effort":  "medium",
+        "uncachedInput":  18826,
+        "cachedInput":  156458,
+        "output":  9776,
+        "reasoning":  195,
+        "totalExcludingCache":  28602,
+        "totalIncludingCache":  185060,
+        "findings":  5,
+        "settingEvidence":  "Status screenshot"
+    },
+    {
+        "model":  "gpt-6.3-astra",
+        "effort":  "high",
+        "uncachedInput":  21053,
+        "cachedInput":  276571,
+        "output":  10885,
+        "reasoning":  1828,
+        "totalExcludingCache":  31938,
+        "totalIncludingCache":  308509,
+        "findings":  5,
+        "settingEvidence":  "CLI requested configuration"
+    }
+]

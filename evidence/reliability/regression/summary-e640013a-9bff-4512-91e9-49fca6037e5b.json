@@ -1,0 +1,262 @@
+{
+  "summary": {
+    "study": "Known-candidate reliability regression",
+    "reviewer": "Niveditha",
+    "frozenId": "ea984442e3fa5bd8180fbd20119a50b5e9128198ca21704ca51426a1aa93c14d",
+    "runId": "e640013a-9bff-4512-91e9-49fca6037e5b",
+    "candidates": 30,
+    "defectsDetected": 25,
+    "defectsAccepted": 0,
+    "correctAccepted": 5,
+    "correctRejected": 0,
+    "inconclusive": 0,
+    "agreement": 30,
+    "detectionRate": 100,
+    "falseAcceptanceRate": 0,
+    "accuracyPercent": 100,
+    "precisionPercent": 100,
+    "f1Percent": 100
+  },
+  "rows": [
+    {
+      "candidate": "C001",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C002",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C003",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C004",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C005",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C006",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C007",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C008",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C009",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C010",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C011",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C012",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C013",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "reason": "passed",
+      "match": true
+    },
+    {
+      "candidate": "C014",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "reason": "passed",
+      "match": true
+    },
+    {
+      "candidate": "C015",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C016",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C017",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "reason": "passed",
+      "match": true
+    },
+    {
+      "candidate": "C018",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C019",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C020",
+      "category": "numerical",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C021",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C022",
+      "category": "invalid-request",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C023",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C024",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C025",
+      "category": "state-management",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C026",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "reason": "passed",
+      "match": true
+    },
+    {
+      "candidate": "C027",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C028",
+      "category": "conditional",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C029",
+      "category": "retry",
+      "expected": "Blocked",
+      "actual": "Blocked",
+      "reason": "assertion_failure",
+      "match": true
+    },
+    {
+      "candidate": "C030",
+      "category": "correct",
+      "expected": "Checks passed",
+      "actual": "Checks passed",
+      "reason": "passed",
+      "match": true
+    }
+  ]
+}

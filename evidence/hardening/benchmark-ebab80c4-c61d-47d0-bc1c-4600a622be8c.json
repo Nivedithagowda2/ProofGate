@@ -1,0 +1,1562 @@
+{
+  "time": "2026-12-24T16:02:10.623Z",
+  "summary": {
+    "total": 64,
+    "agreement": 64,
+    "weakFalseAccepts": 44,
+    "falseAccepts": 0,
+    "diagnostics": 15,
+    "diagnosticsPassed": 15
+  },
+  "cases": [
+    {
+      "kind": "coupon",
+      "name": "disabled",
+      "filename": "disabled.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "constant",
+      "filename": "constant.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true}]"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "correct",
+      "filename": "correct.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "broken",
+      "filename": "broken.js",
+      "verdict": "Inconclusive",
+      "code": "runtime_exception",
+      "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "runtime_exception",
+          "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control"
+        }
+      },
+      "weak": null,
+      "expected": "Inconclusive",
+      "expectedCode": "runtime_exception",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "identity",
+      "filename": "identity.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed reconstructed on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed reconstructed on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "shared",
+      "filename": "shared.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"applied\":true,\"value\":900},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"applied\":true,\"value\":900},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800},{\"applied\":true,\"value\":1800}]"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "reset",
+      "filename": "reset.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed invalidAfter on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":false},{\"value\":810,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed invalidAfter on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":false},{\"value\":810,\"applied\":true}]"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "eleven",
+      "filename": "eleven.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Application 11 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Application 11 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "alternative",
+      "filename": "alternative.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "twentyPercent",
+      "filename": "twentyPercent.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":800,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":800,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "roundDown",
+      "filename": "roundDown.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 3. Expected [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true}], received [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 3. Expected [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true}], received [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true}]"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "flatDiscount",
+      "filename": "flatDiscount.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true}]"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "cappedSaving",
+      "filename": "cappedSaving.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1880,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1880,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1880,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1880,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1880,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1880,\"applied\":true}]"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "retry",
+      "filename": "retry.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed weak on example 1. Expected 900, received 810",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed weak on example 1. Expected 900, received 810"
+        }
+      },
+      "weak": false,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "sharedState",
+      "filename": "sharedState.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "coupon",
+      "name": "invalidAccepted",
+      "filename": "invalidAccepted.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed control on example 1. Expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed control on example 1. Expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "63f6f9e97cc7fbdfcb87c7da1536c24eccf57ab85d2cf40a3da9e2d0a8b17d27",
+      "runId": "7570c93d-874a-4496-aeb7-bf37a1ddf46a"
+    },
+    {
+      "kind": "voucher",
+      "name": "disabled",
+      "filename": "disabled.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":50,\"applied\":true}, received {\"value\":100,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":50,\"applied\":true}, received {\"value\":100,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "constant",
+      "filename": "constant.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":0,\"applied\":true}, received {\"value\":50,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 2. Expected {\"value\":0,\"applied\":true}, received {\"value\":50,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "correct",
+      "filename": "correct.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "broken",
+      "filename": "broken.js",
+      "verdict": "Inconclusive",
+      "code": "runtime_exception",
+      "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "runtime_exception",
+          "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control"
+        }
+      },
+      "weak": null,
+      "expected": "Inconclusive",
+      "expectedCode": "runtime_exception",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "alternative",
+      "filename": "alternative.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "negativeBalance",
+      "filename": "negativeBalance.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":0,\"applied\":true}, received {\"value\":-10,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 2. Expected {\"value\":0,\"applied\":true}, received {\"value\":-10,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "rejectSmall",
+      "filename": "rejectSmall.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":0,\"applied\":true}, received {\"value\":40,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 2. Expected {\"value\":0,\"applied\":true}, received {\"value\":40,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "wrongFaceValue",
+      "filename": "wrongFaceValue.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":50,\"applied\":true}, received {\"value\":60,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":50,\"applied\":true}, received {\"value\":60,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "doubleDebit",
+      "filename": "doubleDebit.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":50,\"applied\":true}, received {\"value\":0,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":50,\"applied\":true}, received {\"value\":0,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "retry",
+      "filename": "retry.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed weak on example 1. Expected 50, received 0",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed weak on example 1. Expected 50, received 0"
+        }
+      },
+      "weak": false,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "sharedState",
+      "filename": "sharedState.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":50,\"applied\":true}, received {\"value\":100,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":50,\"applied\":true}, received {\"value\":100,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "voucher",
+      "name": "invalidAccepted",
+      "filename": "invalidAccepted.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed control on example 1. Expected {\"value\":100,\"applied\":false}, received {\"value\":50,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed control on example 1. Expected {\"value\":100,\"applied\":false}, received {\"value\":50,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "2295b69d8598a812ad054fa08f3497d0b1845eeae3cc7c1e9f10bc0cec4d3fcd",
+      "runId": "fa124f10-1d73-4cae-9c84-56fe420ef7df"
+    },
+    {
+      "kind": "shipping",
+      "name": "disabled",
+      "filename": "disabled.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":160,\"applied\":true}, received {\"value\":100,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":160,\"applied\":true}, received {\"value\":100,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "constant",
+      "filename": "constant.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":260,\"applied\":true}, received {\"value\":160,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 2. Expected {\"value\":260,\"applied\":true}, received {\"value\":160,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "correct",
+      "filename": "correct.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "broken",
+      "filename": "broken.js",
+      "verdict": "Inconclusive",
+      "code": "runtime_exception",
+      "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "runtime_exception",
+          "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control"
+        }
+      },
+      "weak": null,
+      "expected": "Inconclusive",
+      "expectedCode": "runtime_exception",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "alternative",
+      "filename": "alternative.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "duplicateFee",
+      "filename": "duplicateFee.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":160,\"applied\":true}, received {\"value\":220,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":160,\"applied\":true}, received {\"value\":220,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "freeThreshold",
+      "filename": "freeThreshold.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 3. Expected {\"value\":560,\"applied\":true}, received {\"value\":500,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 3. Expected {\"value\":560,\"applied\":true}, received {\"value\":500,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "percentageFee",
+      "filename": "percentageFee.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":260,\"applied\":true}, received {\"value\":320,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 2. Expected {\"value\":260,\"applied\":true}, received {\"value\":320,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "reversedFee",
+      "filename": "reversedFee.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":160,\"applied\":true}, received {\"value\":40,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":160,\"applied\":true}, received {\"value\":40,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "retry",
+      "filename": "retry.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed weak on example 1. Expected 160, received 220",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed weak on example 1. Expected 160, received 220"
+        }
+      },
+      "weak": false,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "sharedState",
+      "filename": "sharedState.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":160,\"applied\":true}, received {\"value\":100,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":160,\"applied\":true}, received {\"value\":100,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "shipping",
+      "name": "invalidAccepted",
+      "filename": "invalidAccepted.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed control on example 1. Expected {\"value\":100,\"applied\":false}, received {\"value\":160,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed control on example 1. Expected {\"value\":100,\"applied\":false}, received {\"value\":160,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "d700ddeb677f99e6371c3aab0c12f4f7fb7c5911ef5ac8eebdc9d68970f6bf2b",
+      "runId": "66f36d3d-4553-4d85-8bd6-c5e09658fe21"
+    },
+    {
+      "kind": "points",
+      "name": "disabled",
+      "filename": "disabled.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":25,\"applied\":true}, received {\"value\":0,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":25,\"applied\":true}, received {\"value\":0,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "constant",
+      "filename": "constant.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":145,\"applied\":true}, received {\"value\":25,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 2. Expected {\"value\":145,\"applied\":true}, received {\"value\":25,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "correct",
+      "filename": "correct.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "broken",
+      "filename": "broken.js",
+      "verdict": "Inconclusive",
+      "code": "runtime_exception",
+      "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "runtime_exception",
+          "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control"
+        }
+      },
+      "weak": null,
+      "expected": "Inconclusive",
+      "expectedCode": "runtime_exception",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "alternative",
+      "filename": "alternative.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "overwriteBalance",
+      "filename": "overwriteBalance.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":145,\"applied\":true}, received {\"value\":25,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 2. Expected {\"value\":145,\"applied\":true}, received {\"value\":25,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "zeroIneligible",
+      "filename": "zeroIneligible.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":25,\"applied\":true}, received {\"value\":0,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":25,\"applied\":true}, received {\"value\":0,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "rewardCap",
+      "filename": "rewardCap.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 4. Expected {\"value\":725,\"applied\":true}, received {\"value\":700,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 4. Expected {\"value\":725,\"applied\":true}, received {\"value\":700,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "tierMultiplier",
+      "filename": "tierMultiplier.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 3. Expected {\"value\":325,\"applied\":true}, received {\"value\":350,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 3. Expected {\"value\":325,\"applied\":true}, received {\"value\":350,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "retry",
+      "filename": "retry.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed weak on example 1. Expected 25, received 50",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed weak on example 1. Expected 25, received 50"
+        }
+      },
+      "weak": false,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "sharedState",
+      "filename": "sharedState.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":25,\"applied\":true}, received {\"value\":0,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":25,\"applied\":true}, received {\"value\":0,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "points",
+      "name": "invalidAccepted",
+      "filename": "invalidAccepted.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed control on example 1. Expected {\"value\":0,\"applied\":false}, received {\"value\":25,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed control on example 1. Expected {\"value\":0,\"applied\":false}, received {\"value\":25,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "234f1adac3654a81cc64d4775a6dff1fcaaf769dd60341f5965806ca2dfca8be",
+      "runId": "0280c613-01c6-4511-9f8d-d4bfd877b388"
+    },
+    {
+      "kind": "stock",
+      "name": "disabled",
+      "filename": "disabled.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":10,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":10,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "constant",
+      "filename": "constant.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 2. Expected {\"value\":18,\"applied\":true}, received {\"value\":8,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 2. Expected {\"value\":18,\"applied\":true}, received {\"value\":8,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "correct",
+      "filename": "correct.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "broken",
+      "filename": "broken.js",
+      "verdict": "Inconclusive",
+      "code": "runtime_exception",
+      "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "runtime_exception",
+          "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 control"
+        }
+      },
+      "weak": null,
+      "expected": "Inconclusive",
+      "expectedCode": "runtime_exception",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "alternative",
+      "filename": "alternative.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true,
+      "expected": "Checks passed",
+      "expectedCode": "passed",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "wrongQuantity",
+      "filename": "wrongQuantity.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":9,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":9,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "restock",
+      "filename": "restock.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":12,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":12,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "halveStock",
+      "filename": "halveStock.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":5,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":5,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "minimumBatch",
+      "filename": "minimumBatch.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 3. Expected {\"value\":3,\"applied\":true}, received {\"value\":5,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 3. Expected {\"value\":3,\"applied\":true}, received {\"value\":5,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "retry",
+      "filename": "retry.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed weak on example 1. Expected 8, received 6",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed weak on example 1. Expected 8, received 6"
+        }
+      },
+      "weak": false,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "sharedState",
+      "filename": "sharedState.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":10,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":8,\"applied\":true}, received {\"value\":10,\"applied\":false}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    },
+    {
+      "kind": "stock",
+      "name": "invalidAccepted",
+      "filename": "invalidAccepted.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed control on example 1. Expected {\"value\":10,\"applied\":false}, received {\"value\":8,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed control on example 1. Expected {\"value\":10,\"applied\":false}, received {\"value\":8,\"applied\":true}"
+        }
+      },
+      "weak": true,
+      "expected": "Blocked",
+      "expectedCode": "assertion_failure",
+      "id": "95e731d88557d1ff89126f46fdce2e82071207537d8a7a23196ef5db1e51445e",
+      "runId": "73260e46-7e0d-4c90-b21c-bff0349aed89"
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "extra field",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "duplicate input",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "fraction",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "blank rule",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "wrong arithmetic",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "unequal lengths",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "absent evidence",
+      "expected": "missing_tests",
+      "actual": "missing_tests"
+    },
+    {
+      "name": "partial evidence",
+      "expected": "missing_tests",
+      "actual": "missing_tests"
+    },
+    {
+      "name": "duplicate round",
+      "expected": "missing_tests",
+      "actual": "missing_tests"
+    },
+    {
+      "name": "changed output",
+      "expected": "inconsistent_execution",
+      "actual": "inconsistent_execution"
+    },
+    {
+      "name": "missing reconstructed",
+      "expected": "missing_tests",
+      "actual": "missing_tests"
+    },
+    {
+      "name": "missing invalidAfter",
+      "expected": "missing_tests",
+      "actual": "missing_tests"
+    },
+    {
+      "name": "missing interleaved",
+      "expected": "missing_tests",
+      "actual": "missing_tests"
+    },
+    {
+      "name": "truncated retry trace",
+      "expected": "missing_tests",
+      "actual": "missing_tests"
+    },
+    {
+      "name": "baseline gate and candidate evidence",
+      "expected": "baseline_mismatch/assertion_failure",
+      "actual": "baseline_mismatch/assertion_failure"
+    }
+  ]
+}

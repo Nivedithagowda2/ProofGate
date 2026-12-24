@@ -22,6 +22,8 @@ function validateContract(kind, spec) {
     const e = validate.errors[0];
     throw Error("Invalid contract " + e.instancePath + " " + e.message);
   }
+  if (spec.behavior && kind !== "coupon")
+    throw Error("Coupon behavior requires the coupon contract");
   if (spec.amounts.length !== spec.expected.length)
     throw Error("Provide one expected result per amount");
   spec.amounts.forEach((amount, i) => {

@@ -2,40 +2,102 @@ const { plan, execute, hash, read } = require("./replay");
 const { save, load } = require("./author");
 const labels = ["Checks passed", "Blocked", "Inconclusive"];
 const { issue, reproduces } = require("./evidence");
+const { isDeepStrictEqual: equal } = require("node:util");
 const explanations = {
   missing_tests: "Required tests or comparison records are missing or duplicated.",
   runtime_exception: "Execution threw before a comparison completed.",
+  unverifiable: "A value could not be recorded losslessly.",
   timeout: "The replay exceeded its time limit.",
   syntax_error: "The module could not be parsed.",
-  inconsistent_execution: "The two rounds produced different results.",
+  inconsistent_execution: "Rounds, recorded comparisons or contract targets disagree.",
   execution_error: "The runner did not complete reliably.",
 };
-function decide(base, candidate, count, jobs = {}) {
-  const outcome = (i, code, reason) => ({ verdict: labels[i], code, reason });
-  for (const [side, rows] of [["original", base], ["candidate", candidate]]) {
-    const job = jobs[side];
-    const code = job?.error ? job.code || "execution_error" : issue(rows, count);
-    if (code) return outcome(2, code, side + " - " + explanations[code] +
-      (job?.error ? " " + job.error : ""));
-    if (side === "original" && !reproduces(rows))
-      return outcome(2, "baseline_mismatch", "The original did not isolate the repeat defect.");
-  }
+function invalidReturn(row) {
+  const { application, op, valid, source } = row.termination;
+  const { before, result } = row.actual.at(-1);
+  const problem = !result || typeof result !== "object" || Array.isArray(result) ||
+      Object.hasOwn(result, "$undefined") || Object.hasOwn(result, "$number")
+    ? "Expected a state object"
+    : !Object.hasOwn(result, "value") || !Object.hasOwn(result, "applied") ||
+      Object.keys(result).length !== 2 ? "Expected exactly value and applied"
+    : typeof result.applied !== "boolean" ? "The applied flag must be Boolean"
+    : "The value must be a nonnegative safe integer";
+  return (op !== "coupon" && row.check.startsWith("unsupported_") ? "Unsupported operation. " : "") +
+    "Invalid return in " + row.check + " on example " + (row.index + 1) +
+    ", round " + row.round + ", application " + application +
+    " (" + op + ", valid=" + valid + ", " + source + "). Input " + JSON.stringify(before) +
+    ", received " + JSON.stringify(result) + ". " + problem + ". Trace stopped.";
+}
+function difference(row, calls) {
+  const k = row.actual.findIndex((frame, i) => !equal(frame, row.expected[i]));
+  const got = row.actual[k], want = row.expected[k], call = calls[k];
+  const field = ["before", "after", "earlier", "inputs", "result"].find(f => !equal(got[f], want[f]));
+  const message = {
+    before: "Unexpected starting state",
+    after: "Input mutation",
+    earlier: "Earlier returned state changed",
+    inputs: "Earlier caller input changed",
+  }[field];
+  const replay = row.check === "replayValid" || row.check === "replayInvalid";
+  const inconsistent = replay && row.actual.some(f =>
+    equal(f.before, got.before) && !equal(f.result, got.result));
+  const why = message || (call.op !== "coupon" ? "Unsupported operation changed state" :
+    inconsistent ? "Inconsistent replay of unchanged input" :
+    got.result.applied !== want.result.applied ? "Wrong redemption flag" : "Wrong coupon total");
+  return why + " at call " + (k + 1) + " (" + call.op + ", valid=" + call.valid +
+    ", " + call.source + "), " + field + " expected " + JSON.stringify(want[field]) +
+    ", received " + JSON.stringify(got[field]);
+}
+
+function candidateComparison(candidate, bundle) {
+  const failureResult = reason => ({ code: "assertion_failure", category: "behavior", reason });
   const failure = candidate.find(x => x.status === "fail");
+  if (failure?.termination) return failureResult(invalidReturn(failure));
+  if (failure?.check === "weak" && failure.actual > failure.expected)
+    return failureResult("Retry increased the total on example " + (failure.index + 1) +
+      ", round " + failure.round + ", application 2 (" + (bundle?.kind || "coupon") +
+      "). Expected " + failure.expected + ", received " + failure.actual + ".");
+  const calls = bundle?.scenarios?.[failure?.check];
+  if (calls) return failureResult(failure.check + " on example " + (failure.index + 1) +
+    ". " + difference(failure, calls));
   if (failure?.check === "retries" && Array.isArray(failure.actual)) {
     const pos = failure.actual.findIndex((state, i) =>
-      !require("node:util").isDeepStrictEqual(state, failure.expected[i]));
-    if (pos >= 0) return outcome(1, "assertion_failure",
+      !equal(state, failure.expected[i]));
+    if (pos >= 0) return failureResult(
       "Application " + (pos + 1) + " on example " + (failure.index + 1) +
       " expected " + JSON.stringify(failure.expected[pos]) +
       ", received " + JSON.stringify(failure.actual[pos]));
   }
   if (failure)
-    return outcome(1, "assertion_failure",
+    return failureResult(
       "Failed " + failure.check + " on example " + (failure.index + 1) +
       ("actual" in failure ? ". Expected " + JSON.stringify(failure.expected) +
         ", received " + JSON.stringify(failure.actual) : ""));
-  return outcome(0, "passed",
-    "Repeat defect reproduced on original. All required candidate checks passed twice.");
+  return { code: "passed", reason: "All required candidate checks passed twice." };
+}
+
+function decide(base, candidate, count, jobs = {}, bundle) {
+  function problem(side, rows) {
+    const job = jobs[side];
+    let code = job?.error || job?.code
+      ? (Object.hasOwn(explanations, job.code) ? job.code : "execution_error")
+      : issue(rows, count, { ...bundle, strict: true });
+    if (!code && job && Object.hasOwn(job, "exit") &&
+        job.exit !== Number(rows.some(row => row.status === "fail"))) code = "execution_error";
+    if (code) return { code, category: "execution", reason: side + " - " + explanations[code] +
+      (job?.error ? " " + job.error : "") };
+  }
+  const baseline = problem("original", base) || (reproduces(base, bundle?.kind, bundle?.spec)
+    ? { code: "reproduced", reason: "Repeat defect reproduced on original." }
+    : { code: "baseline_mismatch", reason: "The original did not isolate the repeat defect." });
+  const diagnostic = problem("candidate", candidate) || candidateComparison(candidate, bundle);
+  const diagnostics = { baseline, candidate: diagnostic };
+  if (baseline.code !== "reproduced")
+    return { verdict: labels[2], ...baseline, diagnostics };
+  const verdict = diagnostic.code === "passed" ? labels[0] :
+    diagnostic.code === "assertion_failure" ? labels[1] : labels[2];
+  return { verdict, ...diagnostic, diagnostics,
+    reason: diagnostic.code === "passed" ? baseline.reason + " " + diagnostic.reason : diagnostic.reason };
 }
 function evaluate(id, files) {
   const frozen = load("frozen", id);
@@ -62,17 +124,26 @@ function evaluate(id, files) {
   const revisions = Object.fromEntries(
     Object.entries(sources).map(([k, v]) => [k, hash(v)]),
   );
+  run.differences = {};
+  for (const [name, rows] of Object.entries(run.rows)) {
+    if (issue(rows, b.spec.amounts.length, b)) continue;
+    const details = run.differences[name] = {};
+    for (const row of rows)
+      if (row.status === "fail" && (row.termination || b.scenarios?.[row.check]))
+        details[[row.round, row.index, row.check].join("/")] = row.termination
+          ? invalidReturn(row) : difference(row, b.scenarios[row.check]);
+  }
   const results = Object.keys(files).map((name) => {
     const rows = run.rows?.[name];
+    const weak = issue(rows, b.spec.amounts.length, b) ? null : rows.filter(x => x.check === "weak");
     return {
       name,
       filename: require("node:path").basename(files[name]),
       ...decide(run.rows.original, rows, b.spec.amounts.length, {
         original: run.jobs.original, candidate: run.jobs[name],
-      }),
-      weak: issue(rows, b.spec.amounts.length) ? null : rows
-          ?.filter((x) => x.check === "weak")
-          .every((x) => x.status === "pass") ?? null,
+      }, b),
+      // A stopped trace did not complete the scalar equality comparison.
+      weak: !weak || weak.some(x => x.termination) ? null : weak.every(x => x.status === "pass"),
     };
   });
   const report = { runId: require('node:crypto').randomUUID(), id, ...frozen, revisions, results, run };

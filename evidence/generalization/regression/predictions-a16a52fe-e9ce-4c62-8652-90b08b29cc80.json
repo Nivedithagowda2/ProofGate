@@ -1,0 +1,579 @@
+{
+  "runId": "a16a52fe-e9ce-4c62-8652-90b08b29cc80",
+  "frozenId": "14918b6e0aeb5004a5ea73ec9b19a3a2e59c9e756a60ecb794f57bdec92c278f",
+  "revisions": {
+    "original": "758ab7170532ac6b3b6ceb23c950f8d0438374502ea078c505bbb1f996849803",
+    "C001": "874bb9494a7303e729e37898551dddb04605abe522cd9bbbbc5bc95f1af73296",
+    "C002": "aa14ef48a502d45c6b048890d730d167ba21427a386cb134f19a27bc8d341276",
+    "C003": "8d566661543ceefc423e2a74c7c0ef377d37df2be55003f1f24c0c3d9b6d64e1",
+    "C004": "0c0b13822f6f9e7f2e67e93ee403eea7be8ddd170c8b6fcf9994dcc06500e834",
+    "C005": "c35494b7cbcc0a7945555f65b17244b14c602de6083ac1a8c204666703439581",
+    "C006": "1e26d99b5029aa6f1ff2ee871347994c586bb173033c63ddd8ea7a0954aa6443",
+    "C007": "fdda50748f2994a37ec56a50c0aaee75397d7fd3884a5e363cce7d3f7e354d65",
+    "C008": "9e31b1f190b208184029c441af15184eddc04ea3825cabec9899c3d1c20014df",
+    "C009": "4034771e83229a6c9326b51e1967def8dd9c9f33f82049d1b4697c2ddf096c2c",
+    "C010": "b9e6d018c44cd55de3650f16db480f3d574bc3e4a9c0998c332bc956c1aac111",
+    "C011": "d9910845097055bed68efb4f3d0df818c34e3ff510610dba2979b51e529de6eb",
+    "C012": "65478a1959866537d52fde3ad042353654c540ca96fb161428ac75d555421a2d",
+    "C013": "72770ecb3f53ce0c5aaa29b6d5468ab841d8e50973927268e77e4ad8900f7b38",
+    "C014": "b9437ce1ea31e66e86a568f26bc1c5d3803f520c3221ef5b41801be5c2729581",
+    "C015": "4fdd5d7b05edd7c888276d8d13e931f4b21a77e32c7af998786cd394d2887cfe",
+    "C016": "3b0136613e64abedc489bb7cdfadd0c4787ff35699c40daf2e2beb36a5071db8",
+    "C017": "e2e3e7d9b3ce9e7a512a416cc358dc0fda3bebc834343bcf0f4fc406aec8a288",
+    "C018": "6eefad495153f6fd9e70f887247e131e435371218c1ac2bafa7ceb772fbc3d0c",
+    "C019": "b9f9a364c5d42a615a88a4a21548d70a8d2364bb5a9acdaaf9df2300fabe5780",
+    "C020": "3eb9ef9903cc1b9c721761b31bc5c744c89f6806537dbd7a6fbf620adf17b684",
+    "C021": "6cc385dab86743f9ce2a96eee2ce9c549fd35af33ea252f39b8383f0a4afd955",
+    "C022": "f5e2ff83809bcef76385ad4fc82615444d66264ca1e74721f78609565354196d",
+    "C023": "4fe4752c8a814f52548032ab44fd1cb0db522aec87f325d40a16a1332b1d6f34",
+    "C024": "7989f823372adeb7b2a89df3be9b06a4077189f5be07845fc3aede5f3cb9ee64",
+    "C025": "bfa9d7460416ee2c0c329ef59dceedc0a372e893ee77773b1df3461332fc65e8",
+    "C026": "35b8be46455fed6ace2ad5c863bbec13163e87d7daa442557fb9d4def4722531",
+    "C027": "b858512b4f9f185d5268654b858df0efd1858870a441ca1a2a61005d39471716",
+    "C028": "b817757d54bac96f5fa4e5907e1b5c17d3c3a3dc68983307e8a3d2539cb13acc",
+    "C029": "4d4475337840290f31c0939c0839d7eda7eaf322ae174ec3696364c8e1abcbcb",
+    "C030": "62edfb0d8de88797fd5a9287f18d1f4488d077c98bcd1984e6724f942b6c6437"
+  },
+  "results": [
+    {
+      "name": "C001",
+      "filename": "C001.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "immutable on example 1. Input mutation at call 2 (coupon, valid=true, a), after expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "immutable on example 1. Input mutation at call 2 (coupon, valid=true, a), after expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C002",
+      "filename": "C002.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed invalidAfter on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":false},{\"value\":810,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed invalidAfter on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":false},{\"value\":810,\"applied\":true}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C003",
+      "filename": "C003.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed control on example 1. Expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed control on example 1. Expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C004",
+      "filename": "C004.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 4. Expected [{\"value\":113,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":true}], received [{\"value\":113,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":false},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":false},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":false}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 4. Expected [{\"value\":113,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":true}], received [{\"value\":113,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":false},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":false},{\"value\":113,\"applied\":true},{\"value\":1,\"applied\":false}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C005",
+      "filename": "C005.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 3. Expected [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true}], received [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 3. Expected [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true}], received [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C006",
+      "filename": "C006.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "replayValid on example 1. Inconsistent replay of unchanged input at call 2 (coupon, valid=true, a), result expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "replayValid on example 1. Inconsistent replay of unchanged input at call 2 (coupon, valid=true, a), result expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C007",
+      "filename": "C007.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 7. Expected [{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true}], received [{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 7. Expected [{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true}], received [{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true}]"
+        }
+      },
+      "weak": false
+    },
+    {
+      "name": "C008",
+      "filename": "C008.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 14. Expected [{\"value\":14,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true}], received [{\"value\":14,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":9007198395747527,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":9007198395747527,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":9007198395747527,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 14. Expected [{\"value\":14,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true}], received [{\"value\":14,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":9007198395747527,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":9007198395747527,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":9007198395747527,\"applied\":true}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C009",
+      "filename": "C009.js",
+      "verdict": "Inconclusive",
+      "code": "runtime_exception",
+      "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 retries",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "runtime_exception",
+          "reason": "candidate - Execution threw before a comparison completed. No completed matching comparison for 0 retries"
+        }
+      },
+      "weak": null
+    },
+    {
+      "name": "C010",
+      "filename": "C010.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "retained on example 17. Wrong redemption flag at call 4 (coupon, valid=true, b), result expected {\"value\":0,\"applied\":true}, received {\"value\":0,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "retained on example 17. Wrong redemption flag at call 4 (coupon, valid=true, b), result expected {\"value\":0,\"applied\":true}, received {\"value\":0,\"applied\":false}"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C011",
+      "filename": "C011.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed repeat on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":900,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed repeat on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":900,\"applied\":false}"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C012",
+      "filename": "C012.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed control on example 1. Expected {\"value\":1000,\"applied\":false}, received {\"value\":1000,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed control on example 1. Expected {\"value\":1000,\"applied\":false}, received {\"value\":1000,\"applied\":true}"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C013",
+      "filename": "C013.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C014",
+      "filename": "C014.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C015",
+      "filename": "C015.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1900,\"applied\":true}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C016",
+      "filename": "C016.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "unsupported_unlisted on example 1. Unsupported operation changed state at call 1 (unlisted, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "unsupported_unlisted on example 1. Unsupported operation changed state at call 1 (unlisted, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C017",
+      "filename": "C017.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C018",
+      "filename": "C018.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 3. Expected [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true}], received [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 3. Expected [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true}], received [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":112,\"applied\":true}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C019",
+      "filename": "C019.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 7. Expected [{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true}], received [{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":15,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":15,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":15,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 7. Expected [{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":14,\"applied\":true}], received [{\"value\":13,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":15,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":15,\"applied\":true},{\"value\":13,\"applied\":true},{\"value\":15,\"applied\":true}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C020",
+      "filename": "C020.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 15. Expected [{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true}], received [{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266888,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266888,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266888,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 15. Expected [{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true}], received [{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266888,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266888,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":8106479329266888,\"applied\":true}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C021",
+      "filename": "C021.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed weak on example 1. Expected 900, received 810",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed weak on example 1. Expected 900, received 810"
+        }
+      },
+      "weak": false
+    },
+    {
+      "name": "C022",
+      "filename": "C022.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "unsupported_unlisted on example 1. Unsupported operation changed state at call 1 (unlisted, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":0,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "unsupported_unlisted on example 1. Unsupported operation changed state at call 1 (unlisted, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":0,\"applied\":false}"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C023",
+      "filename": "C023.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C024",
+      "filename": "C024.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 14. Expected [{\"value\":14,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true}], received [{\"value\":14,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":9007199254740985,\"applied\":false},{\"value\":14,\"applied\":true},{\"value\":9007199254740985,\"applied\":false},{\"value\":14,\"applied\":true},{\"value\":9007199254740985,\"applied\":false}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 14. Expected [{\"value\":14,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":8106479329266887,\"applied\":true}], received [{\"value\":14,\"applied\":true},{\"value\":14,\"applied\":true},{\"value\":9007199254740985,\"applied\":false},{\"value\":14,\"applied\":true},{\"value\":9007199254740985,\"applied\":false},{\"value\":14,\"applied\":true},{\"value\":9007199254740985,\"applied\":false}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C025",
+      "filename": "C025.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 1. Expected [{\"value\":900,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true}], received [{\"value\":900,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true},{\"value\":1800,\"applied\":true}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C026",
+      "filename": "C026.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C027",
+      "filename": "C027.js",
+      "verdict": "Inconclusive",
+      "code": "inconsistent_execution",
+      "reason": "candidate - Rounds, recorded comparisons or contract targets disagree.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "inconsistent_execution",
+          "reason": "candidate - Rounds, recorded comparisons or contract targets disagree."
+        }
+      },
+      "weak": null
+    },
+    {
+      "name": "C028",
+      "filename": "C028.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed interleaved on example 3. Expected [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true}], received [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":125,\"applied\":false},{\"value\":675,\"applied\":true},{\"value\":125,\"applied\":false},{\"value\":675,\"applied\":true},{\"value\":125,\"applied\":false}]",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed interleaved on example 3. Expected [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":113,\"applied\":true}], received [{\"value\":675,\"applied\":true},{\"value\":675,\"applied\":true},{\"value\":125,\"applied\":false},{\"value\":675,\"applied\":true},{\"value\":125,\"applied\":false},{\"value\":675,\"applied\":true},{\"value\":125,\"applied\":false}]"
+        }
+      },
+      "weak": true
+    },
+    {
+      "name": "C029",
+      "filename": "C029.js",
+      "verdict": "Blocked",
+      "code": "assertion_failure",
+      "reason": "Failed weak on example 1. Expected 900, received 810",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "assertion_failure",
+          "reason": "Failed weak on example 1. Expected 900, received 810"
+        }
+      },
+      "weak": false
+    },
+    {
+      "name": "C030",
+      "filename": "C030.js",
+      "verdict": "Checks passed",
+      "code": "passed",
+      "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+      "diagnostics": {
+        "baseline": {
+          "code": "reproduced",
+          "reason": "Repeat defect reproduced on original."
+        },
+        "candidate": {
+          "code": "passed",
+          "reason": "All required candidate checks passed twice."
+        }
+      },
+      "weak": true
+    }
+  ]
+}

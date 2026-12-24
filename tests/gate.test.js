@@ -2,16 +2,28 @@ const { decide } = require("../src/verify");
 const { execute, plan } = require("../src/replay");
 const fs = require("node:fs");
 const { draft, freeze, load } = require("../src/author");
-const rows = (failed = []) =>
-  [1, 2].flatMap((round) =>
-    ["first", "control", "repeat", "weak", "independent", "retries"].map((check) => ({
-      round,
-      check,
-      index: 0,
-      status: failed.includes(check) ? "fail" : "pass",
-    })),
-  );
-const original = rows(["weak", "repeat", "retries"]);
+function rows(failed = []) {
+  const a = { value: 900, applied: true };
+  const b = { value: 810, applied: true };
+  const control = { value: 1000, applied: false };
+  let price = control.value;
+  const history = Array.from({ length: 20 }, () => {
+    price = Number(require("../src/contract").expectedValue("coupon", price));
+    return { value: price, applied: true };
+  });
+  const comparisons = {
+    first: [a, control], control: [control, a], repeat: [a, b], weak: [900, 810],
+    independent: [a, control], retries: [Array(20).fill(a), history],
+    reconstructed: [a, b], invalidAfter: [[a, a, a, a], [a, a, a, b]],
+    interleaved: [Array(7).fill(a), [a, a, a, b, a, b, b]],
+  };
+  return [1, 2].flatMap(round => Object.entries(comparisons).map(([check, [expected, wrong]]) => {
+    const fail = failed.includes(check);
+    return { round, check, index: 0, expected, actual: fail ? wrong : expected,
+      status: fail ? "fail" : "pass" };
+  }));
+}
+const original = rows(["weak", "repeat", "retries", "reconstructed", "invalidAfter", "interleaved"]);
 test.each([
   ["repair", original, rows(), "Checks passed"],
   ["disabled", original, rows(["first", "repeat"]), "Blocked"],
@@ -80,6 +92,7 @@ test("shop endpoint reproduces duplicate coupon", async () => {
     );
     expect(await response.json()).toEqual({
       first: 900,
+      applied: true,
       second: 810,
       expected: 900,
     });

@@ -28,8 +28,12 @@ test("equal voucher results are valid, insufficient inventory is outside the rul
 
 test("does not accept fabricated rounds or unstable failing outputs", () => {
   const rows = [1, 2].flatMap(round =>
-    ["first", "repeat", "control", "weak", "independent", "retries"].map(check =>
-      ({ check, round, index: 0, status: "fail", actual: 1 })));
+    ["first", "repeat", "control", "weak", "independent", "retries", "reconstructed", "invalidAfter", "interleaved"].map(check => {
+      const length = { retries: 20, invalidAfter: 4, interleaved: 7 }[check];
+      return { check, round, index: 0, status: "fail",
+        actual: length ? Array(length).fill(1) : 1,
+        expected: length ? Array(length).fill(0) : 0 };
+    }));
   expect(issue(rows, 1)).toBeUndefined();
   rows[0].round = 3;
   expect(issue(rows, 1)).toBe("missing_tests");

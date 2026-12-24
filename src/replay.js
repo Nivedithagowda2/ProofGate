@@ -6,6 +6,7 @@ const { spawnSync } = require("node:child_process");
 const hash = (data) => crypto.createHash("sha256").update(data).digest("hex");
 const read = (name) => fs.readFileSync(name, "utf8");
 const contracts = require("../fixtures/contracts.json");
+const { schedule } = require("./evidence");
 
 function plan(kind, spec = contracts[kind]) {
   if (!Object.hasOwn(contracts, kind)) throw Error("Unsupported contract kind");
@@ -13,8 +14,8 @@ function plan(kind, spec = contracts[kind]) {
   return {
     kind,
     spec,
+    ...schedule(kind, spec),
     original: read("fixtures/original.js"),
-    repeats: 2,
     timeout: 30000,
     jest: require("jest/package.json").version,
     harness: probe.toString(),
@@ -25,42 +26,81 @@ function plan(kind, spec = contracts[kind]) {
 }
 
 // Stringified into the frozen suite. Each test starts from fresh state.
-function probe(step, kind, { amounts, expected }) {
+function probe(step, kind, { amounts, expected }, applications, scenarios, classic) {
+  // Inspect data properties without running getters or candidate serialization.
+  const state = x => x && typeof x === "object" && !Array.isArray(x) &&
+    Object.keys(x).length === 2 && Object.hasOwn(x, "value") && Object.hasOwn(x, "applied") &&
+    Number.isSafeInteger(x.value) && x.value >= 0 && typeof x.applied === "boolean";
+  const copy = x => {
+    const snapshot = expect.snapshot(x);
+    if (!state(snapshot)) expect.unverifiable();
+    return snapshot;
+  };
   amounts.forEach((value, i) => {
-    const apply = (state) => step(kind, state, true);
-    const fresh = () => ({ value, applied: false });
-    test(i + " control", () =>
-      expect(step(kind, fresh(), false)).toEqual(fresh()),
-    );
-    test(i + " weak", () => {
-      const first = apply(fresh());
-      const initial = first.value;
-      expect(apply(first).value).toBe(initial);
-    });
-    test(i + " first", () =>
-      expect(apply(fresh())).toEqual({ value: expected[i], applied: true }),
-    );
-    test(i + " repeat", () =>
-      expect(apply(apply(fresh()))).toEqual({
-        value: expected[i],
-        applied: true,
-      }),
-    );
-    test(i + " retries", () => {
-      let state = fresh();
-      const history = [];
-      for (let n = 1; n <= 10; n++) {
-        state = apply(state);
-        history.push({ ...state });
-      }
-      expect(history).toEqual(Array.from({ length: 10 }, () => ({
-        value: expected[i], applied: true,
-      })));
-    });
-    test(i + " independent", () => {
-      apply(fresh());
-      expect(apply(fresh())).toEqual({ value: expected[i], applied: true });
-    });
+    for (const [check, calls] of Object.entries({ ...classic, ...scenarios })) {
+      test(i + " " + check, () => {
+        const ring = check === "interleaved" && scenarios && i < 17 ? Math.min(17, amounts.length) : amounts.length;
+        const j = (i + 1) % ring;
+        const fresh = () => ({ value, applied: false });
+        const seed = fresh();
+        const carts = {
+          a: fresh(), b: { value: amounts[j], applied: false }, fresh: fresh(),
+          spread: { ...seed }, json: JSON.parse(JSON.stringify(seed)),
+        };
+        const inputs = [], results = [], actual = [], wanted = [];
+        const redeemed = { value: expected[i], applied: true };
+        const other = { value: expected[j], applied: true };
+        for (const [k, call] of calls.entries()) {
+          const { op, valid, source } = call;
+          const cart = source === "restored" ? JSON.parse(JSON.stringify(copy(results[0]))) : carts[source];
+          const before = copy(cart);
+          const result = expect.invoke(step, op, cart, valid);
+          const output = expect.snapshot(result);
+          actual.push({
+            before, after: copy(cart), result: output,
+            earlier: results.map(copy), inputs: inputs.map(copy),
+          });
+          const validReturn = Boolean(state(output));
+          if (!validReturn)
+            return expect.terminal(validReturn, actual, { application: k + 1, ...call });
+
+          carts["result" + k] = result;
+          inputs.push(cart);
+          results.push(result);
+          if (!scenarios?.[check]) continue;
+          const index = source === "b" || source === "usedB" ? j : i;
+          const used = source === "usedA" || source === "usedB";
+          const initial = { value: used ? expected[index] : amounts[index], applied: used };
+          const redeem = op === kind && valid;
+          wanted.push({
+            before: initial, after: before,
+            result: redeem ? { value: expected[index], applied: true } : initial,
+            earlier: wanted.map(frame => frame.result),
+            inputs: wanted.map(frame => frame.after),
+          });
+          if (redeem && source === "a") carts.usedA = result;
+          if (redeem && source === "b") carts.usedB = result;
+        }
+        if (scenarios?.[check]) return expect(actual).toEqual(wanted);
+        // Retain the original projections and observation times on complete traces.
+        const [one, two, three, four] = actual;
+        switch (check) {
+          case "control": return expect(one.result).toEqual(fresh());
+          case "weak": return expect(two.result.value).toBe(one.result.value);
+          case "retries":
+            return expect(actual.map(f => f.result)).toEqual(Array(applications).fill(redeemed));
+          case "invalidAfter":
+            return expect([one.result, two.after, two.result, three.result]).toEqual(Array(4).fill(redeemed));
+          case "interleaved":
+            return expect([one.result, two.earlier[0], two.result, three.result,
+              three.earlier[1], four.earlier[2], four.result])
+              .toEqual([redeemed, redeemed, other, redeemed, other, redeemed, other]);
+          case "first": case "repeat": case "reconstructed": case "independent":
+            return expect(actual.at(-1).result).toEqual(redeemed);
+          default: throw Error("Unknown comparison");
+        }
+      });
+    }
   });
 }
 
@@ -91,6 +131,8 @@ function execute(bundle, sources) {
             JSON.stringify(bundle.kind) +
             "," +
             JSON.stringify(bundle.spec) +
+            "," + bundle.applications +
+            "," + JSON.stringify(bundle.scenarios) + "," + JSON.stringify(bundle.classic) +
             ")});",
         );
     });
@@ -136,19 +178,31 @@ function execute(bundle, sources) {
     }
     const assertions = data?.testResults?.[0]?.assertionResults;
     if (data?.testResults?.length !== 1 || !Array.isArray(assertions) ||
-        assertions.length !== keys.length * bundle.repeats * bundle.spec.amounts.length * 6)
+        assertions.length !== keys.length * bundle.repeats * bundle.spec.amounts.length * bundle.checks.length ||
+        !observations || Array.isArray(observations) || Object.keys(observations).length > assertions.length)
       return fault("missing_tests", "Unexpected test count");
     const rows = Object.fromEntries(keys.map(k => [k, []]));
+    const seen = new Set();
     for (const a of assertions) {
-      const group = /^(\d+)-([01])$/.exec(a?.ancestorTitles?.[0]);
-      const title = /^(\d+) (control|weak|first|repeat|retries|independent)$/.exec(a?.title);
-      if (!group || !title || !keys[group[1]] || !["passed", "failed"].includes(a.status))
+      const group = /^(0|[1-9]\d*)-(0|[1-9]\d*)$/.exec(a?.ancestorTitles?.[0]);
+      const title = /^(0|[1-9]\d*) (\w+)$/.exec(a?.title);
+      if (!group || !title || a.ancestorTitles.length !== 1 ||
+          Number(group[2]) >= bundle.repeats || Number(title[1]) >= bundle.spec.amounts.length ||
+          !bundle.checks.includes(title[2]) ||
+          !keys[group[1]] || !["passed", "failed"].includes(a.status))
         return fault("missing_tests", "Unrecognized or skipped test");
-      const obs = observations?.[group[0] + " " + a.title];
+      const key = group[0] + " " + a.title;
+      if (seen.has(key) || a.fullName !== key)
+        return fault("missing_tests", "Duplicate or inconsistent test title");
+      seen.add(key);
+      const obs = observations[key];
       const status = a.status === "passed" ? "pass" : "fail";
-      if (obs?.status !== status || !Object.hasOwn(obs, "actual") || !Object.hasOwn(obs, "expected"))
-        return fault(a.status === "failed" ? "runtime_exception" : "missing_tests",
-          "No completed matching comparison for " + a.title);
+      if (status === "fail" && obs?.status === "error" &&
+          ["runtime_exception", "unverifiable"].includes(obs.code))
+        return fault(obs.code, "No completed comparison for " + key);
+      if (obs?.status !== status || Object.keys(obs).length !== (Object.hasOwn(obs, "termination") ? 4 : 3) ||
+          !Object.hasOwn(obs, "actual") || !Object.hasOwn(obs, "expected"))
+        return fault("missing_tests", "No completed matching comparison for " + key);
       rows[keys[group[1]]].push({
         round: Number(group[2]) + 1, index: Number(title[1]), check: title[2], ...obs,
       });

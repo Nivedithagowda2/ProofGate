@@ -9,6 +9,9 @@
     "expected"
   ],
   "properties": {
+    "behavior": {
+      "const": "coupon-preservation"
+    },
     "report": {
       "$ref": "#/definitions/text"
     },

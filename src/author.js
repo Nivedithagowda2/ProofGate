@@ -25,6 +25,7 @@ function draft(kind, spec) {
         .length,
       firstFailures: v.filter((x) => x.check === "first" && x.status === "fail")
         .length,
+      comparisons: v.length,
     })),
   );
   console.log(
@@ -41,12 +42,11 @@ function load(prefix, id) {
   return obj;
 }
 function checkChallenge(bundle, challenge) {
-  const { issue, reproduces } = require("./evidence");
+  const { issue, reproduces, disabledChallenge } = require("./evidence");
   const { original, disabled } = challenge.rows || {};
   const n = bundle.spec.amounts.length;
-  if (challenge.error || issue(original, n) || issue(disabled, n) ||
-      !reproduces(original) || disabled.some(x =>
-        x.status !== (["control", "weak"].includes(x.check) ? "pass" : "fail")))
+  if (challenge.error || issue(original, n, bundle) || issue(disabled, n, bundle) ||
+      !reproduces(original, bundle.kind, bundle.spec) || !disabledChallenge(disabled, bundle))
     throw Error("Challenge incomplete or inconsistent");
 }
 function freeze(draftId, reviewer, example = false) {

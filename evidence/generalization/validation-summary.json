@@ -1,0 +1,749 @@
+{
+  "baselineRevision": "c08c68babaf82fcc313c73fa4d91a9f41e646f6c",
+  "branch": "improvement/heldout-generalization",
+  "environment": {
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "jest": "30.5.2",
+    "model": null,
+    "effort": null,
+    "tokens": null,
+    "taskDuration": null
+  },
+  "baseline": {
+    "tests": {
+      "suites": 5,
+      "passed": 60,
+      "failed": 0,
+      "jestSeconds": 20.01
+    },
+    "benchmark": null,
+    "reproduction": {
+      "fixtures": [
+        "original",
+        "correct"
+      ],
+      "operations": [
+        "unlisted",
+        "unknown_action"
+      ],
+      "valid": true,
+      "input": {
+        "value": 125,
+        "applied": false
+      },
+      "beforeFix": {
+        "value": {
+          "$undefined": true
+        },
+        "applied": true
+      },
+      "afterFix": {
+        "value": 125,
+        "applied": false
+      }
+    }
+  },
+  "updated": {
+    "tests": {
+      "suites": 6,
+      "passed": 75,
+      "failed": 0,
+      "jestSeconds": 21.115
+    },
+    "contract": "fixtures/coupon-generalization.json",
+    "independentlyValidatedTotals": 20,
+    "priorPairsPreserved": 17,
+    "schedule": {
+      "inputs": 20,
+      "checks": [
+        "control",
+        "weak",
+        "first",
+        "repeat",
+        "retries",
+        "independent",
+        "reconstructed",
+        "invalidAfter",
+        "interleaved",
+        "immutable",
+        "replayValid",
+        "replayInvalid",
+        "unsupported_unlisted",
+        "unsupported_unknown_action",
+        "retained"
+      ],
+      "applications": 20,
+      "rounds": 2,
+      "expectedPerRound": 300,
+      "expectedPerImplementation": 600
+    },
+    "draft": {
+      "draftId": "9978e8c33fc78a21c598571e9f4a9f6a7d7c5b39dec69bc7a3ba223ee63806e4",
+      "reviewer": null,
+      "approval": null,
+      "frozenId": null,
+      "runner": "f236e7a11af328f2f7ae4827c9283fea0284438f5d23d216f6d4493881663af0",
+      "lock": "1918fa42777745d9c90091a74038dd6743dde15407a817b3bad9fdc4da1171e5",
+      "time": "2026-12-24T16:58:43.173Z",
+      "challengeMs": 3140,
+      "original": {
+        "byRound": [
+          300,
+          300
+        ],
+        "total": 600,
+        "failuresByCheck": {
+          "control": 0,
+          "weak": 30,
+          "first": 0,
+          "repeat": 30,
+          "retries": 30,
+          "independent": 0,
+          "reconstructed": 30,
+          "invalidAfter": 30,
+          "interleaved": 36,
+          "immutable": 30,
+          "replayValid": 0,
+          "replayInvalid": 0,
+          "unsupported_unlisted": 30,
+          "unsupported_unknown_action": 30,
+          "retained": 36
+        }
+      },
+      "disabled": {
+        "byRound": [
+          300,
+          300
+        ],
+        "total": 600,
+        "failuresByCheck": {
+          "control": 0,
+          "weak": 0,
+          "first": 40,
+          "repeat": 40,
+          "retries": 40,
+          "independent": 40,
+          "reconstructed": 40,
+          "invalidAfter": 40,
+          "interleaved": 40,
+          "immutable": 40,
+          "replayValid": 40,
+          "replayInvalid": 0,
+          "unsupported_unlisted": 40,
+          "unsupported_unknown_action": 40,
+          "retained": 40
+        }
+      }
+    },
+    "benchmark": {
+      "scope": "Public synthetic regression catalog on unapproved samples",
+      "file": ".proofgate/benchmark-a964c33a-c3a5-4390-90e4-97d2ccae9b5b.json",
+      "time": "2026-12-24T16:58:42.033Z",
+      "candidates": {
+        "total": 64,
+        "agreement": 64,
+        "weakFalseAccepts": 44,
+        "falseAccepts": 0,
+        "codes": {
+          "assertion_failure": 49,
+          "passed": 10,
+          "runtime_exception": 5
+        },
+        "deviationsFromExpected": [],
+        "runs": {
+          "coupon": {
+            "path": ".proofgate/run-c75b063289e568ded756a70772828333cf5b3b96903875f8b9540ba96ed1e5dd.json",
+            "runId": "01e6dc9f-37e2-4853-a641-e942b7d69e92",
+            "sampleId": "187cb9aa033c015e048b561802f9f21c182420c8e9df82362108bb3786443345",
+            "counts": {
+              "assertion_failure": 13,
+              "passed": 2,
+              "runtime_exception": 1
+            },
+            "cases": [
+              {
+                "name": "disabled",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "constant",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "correct",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "broken",
+                "verdict": "Inconclusive",
+                "code": "runtime_exception",
+                "weak": null,
+                "comparisons": null
+              },
+              {
+                "name": "identity",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "shared",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "reset",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "eleven",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "alternative",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "twentyPercent",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "roundDown",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "flatDiscount",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "cappedSaving",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "retry",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": false,
+                "comparisons": 600
+              },
+              {
+                "name": "sharedState",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              },
+              {
+                "name": "invalidAccepted",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 600
+              }
+            ]
+          },
+          "voucher": {
+            "path": ".proofgate/run-924aecd844ab46bee2f465a2a932fd96ea920cfab781127ba6eefa679f1d7fc2.json",
+            "runId": "11aacb00-c008-4af2-9f90-4fc88922d39a",
+            "sampleId": "0eb0a18ff62d24f1463c28ed821e3108b762bdaa9b1c368132df3dd29ff192bd",
+            "counts": {
+              "assertion_failure": 9,
+              "passed": 2,
+              "runtime_exception": 1
+            },
+            "cases": [
+              {
+                "name": "disabled",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "constant",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "correct",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "broken",
+                "verdict": "Inconclusive",
+                "code": "runtime_exception",
+                "weak": null,
+                "comparisons": null
+              },
+              {
+                "name": "alternative",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "negativeBalance",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "rejectSmall",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "wrongFaceValue",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "doubleDebit",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "retry",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": false,
+                "comparisons": 48
+              },
+              {
+                "name": "sharedState",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "invalidAccepted",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              }
+            ]
+          },
+          "shipping": {
+            "path": ".proofgate/run-5192eb3362be5994f11d99fd128242738bb2a64db28e617d26c4e7acfb59d64a.json",
+            "runId": "e6355332-bfc8-42d6-b60d-c88aba58d99a",
+            "sampleId": "027665b3f1fb0ab5a82345b86b297137c6308c36d65b1282943d9fadaca8a62f",
+            "counts": {
+              "assertion_failure": 9,
+              "passed": 2,
+              "runtime_exception": 1
+            },
+            "cases": [
+              {
+                "name": "disabled",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "constant",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "correct",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "broken",
+                "verdict": "Inconclusive",
+                "code": "runtime_exception",
+                "weak": null,
+                "comparisons": null
+              },
+              {
+                "name": "alternative",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "duplicateFee",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "freeThreshold",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "percentageFee",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "reversedFee",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "retry",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": false,
+                "comparisons": 48
+              },
+              {
+                "name": "sharedState",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "invalidAccepted",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              }
+            ]
+          },
+          "points": {
+            "path": ".proofgate/run-fc9b681cbdbf4a9bfb29fce326011228f8dfbb7844d8fe328defbc31a0f190dd.json",
+            "runId": "d2733389-9d6b-426d-9bc6-9d6df08f51fe",
+            "sampleId": "5526b9d93df8670e162799abd2dd566c19ad276768064de7c7feffbbf1f5bc1b",
+            "counts": {
+              "assertion_failure": 9,
+              "passed": 2,
+              "runtime_exception": 1
+            },
+            "cases": [
+              {
+                "name": "disabled",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "constant",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "correct",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "broken",
+                "verdict": "Inconclusive",
+                "code": "runtime_exception",
+                "weak": null,
+                "comparisons": null
+              },
+              {
+                "name": "alternative",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "overwriteBalance",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "zeroIneligible",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "rewardCap",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "tierMultiplier",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "retry",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": false,
+                "comparisons": 48
+              },
+              {
+                "name": "sharedState",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "invalidAccepted",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              }
+            ]
+          },
+          "stock": {
+            "path": ".proofgate/run-71eebd15ac969ca9282291a34858e342d87c7a31b722e579248d11344e55b243.json",
+            "runId": "5983f9c3-6072-4001-8dd8-137c02046a4e",
+            "sampleId": "e07aa9194f8b0d9493eeeccd7d1c1ade151fac27865a61d6a090c8c79449a44a",
+            "counts": {
+              "assertion_failure": 9,
+              "passed": 2,
+              "runtime_exception": 1
+            },
+            "cases": [
+              {
+                "name": "disabled",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "constant",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "correct",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "broken",
+                "verdict": "Inconclusive",
+                "code": "runtime_exception",
+                "weak": null,
+                "comparisons": null
+              },
+              {
+                "name": "alternative",
+                "verdict": "Checks passed",
+                "code": "passed",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "wrongQuantity",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "restock",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "halveStock",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "minimumBatch",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "retry",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": false,
+                "comparisons": 48
+              },
+              {
+                "name": "sharedState",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              },
+              {
+                "name": "invalidAccepted",
+                "verdict": "Blocked",
+                "code": "assertion_failure",
+                "weak": true,
+                "comparisons": 48
+              }
+            ]
+          }
+        }
+      },
+      "verifierDiagnostics": {
+        "total": 15,
+        "passed": 15,
+        "cases": [
+          {
+            "name": "extra field",
+            "expected": "rejected",
+            "actual": "rejected"
+          },
+          {
+            "name": "duplicate input",
+            "expected": "rejected",
+            "actual": "rejected"
+          },
+          {
+            "name": "fraction",
+            "expected": "rejected",
+            "actual": "rejected"
+          },
+          {
+            "name": "blank rule",
+            "expected": "rejected",
+            "actual": "rejected"
+          },
+          {
+            "name": "wrong arithmetic",
+            "expected": "rejected",
+            "actual": "rejected"
+          },
+          {
+            "name": "unequal lengths",
+            "expected": "rejected",
+            "actual": "rejected"
+          },
+          {
+            "name": "absent evidence",
+            "expected": "missing_tests",
+            "actual": "missing_tests"
+          },
+          {
+            "name": "partial evidence",
+            "expected": "missing_tests",
+            "actual": "missing_tests"
+          },
+          {
+            "name": "duplicate round",
+            "expected": "missing_tests",
+            "actual": "missing_tests"
+          },
+          {
+            "name": "changed output",
+            "expected": "inconsistent_execution",
+            "actual": "inconsistent_execution"
+          },
+          {
+            "name": "missing reconstructed",
+            "expected": "missing_tests",
+            "actual": "missing_tests"
+          },
+          {
+            "name": "missing invalidAfter",
+            "expected": "missing_tests",
+            "actual": "missing_tests"
+          },
+          {
+            "name": "missing interleaved",
+            "expected": "missing_tests",
+            "actual": "missing_tests"
+          },
+          {
+            "name": "truncated retry trace",
+            "expected": "missing_tests",
+            "actual": "missing_tests"
+          },
+          {
+            "name": "baseline gate and candidate evidence",
+            "expected": "baseline_mismatch/assertion_failure",
+            "actual": "baseline_mismatch/assertion_failure"
+          }
+        ]
+      }
+    }
+  },
+  "independentGeneralizationMeasured": false
+}

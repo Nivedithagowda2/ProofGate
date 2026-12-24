@@ -1,0 +1,7 @@
+{
+  "behavior": "coupon-preservation",
+  "report": "A 10% coupon must remain redeemed across retries, JSON reconstruction, invalid requests and interleaved carts. Preserve caller inputs and past results, replay unchanged requests consistently and handle zero and unknown operations.",
+  "rule": "Round the final total to whole rupees, half up. Apply once per cart, including zero (return value 0 and applied true). Preserve value and applied on invalid coupon requests and all coupon retries, including after JSON reconstruction. Other carts must remain unchanged. Exercise 20 consecutive valid applications including use 11. Never mutate supplied states or earlier results. Replaying the unchanged original coupon request by reference or equivalent copy must yield equivalent results. Operations outside coupon, voucher, shipping, points and stock preserve state for either validity flag before and after redemption.",
+  "amounts": [1000, 2000, 750, 125, 1, 5, 14, 16, 99, 101, 555, 999, 6, 15, 9007199254740985, 9007199254740986, 9007199254740991, 0, 4, 9007199254740984],
+  "expected": [900, 1800, 675, 113, 1, 5, 13, 14, 89, 91, 500, 899, 5, 14, 8106479329266887, 8106479329266887, 8106479329266892, 0, 4, 8106479329266886]
+}
