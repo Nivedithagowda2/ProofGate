@@ -1,0 +1,335 @@
+{
+  "baseline": "0d3cc9d32f07cf7b8607354dde8219ac856b7233",
+  "environment": {
+    "revision": "0d3cc9d32f07cf7b8607354dde8219ac856b7233",
+    "branch": "detached HEAD",
+    "initialStatus": "## HEAD (no branch)",
+    "initialNodeModulesExists": false,
+    "initialProofgateArtifactsObserved": false,
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "jest": "30.5.2",
+    "os": "Microsoft Windows 10.0.26200",
+    "arch": "x64",
+    "powerShell": "5.1.26100.8737",
+    "declaredNodeRange": ">=22",
+    "documentedNodeMajor": 24,
+    "lockfile": "package-lock.json",
+    "lockfileSha256": "1918fa42777745d9c90091a74038dd6743dde15407a817b3bad9fdc4da1171e5",
+    "npmInvocationNote": "PowerShell blocked npm.ps1 (PSSecurityException). Used npm.cmd without changing execution policy."
+  },
+  "commands": [
+    {
+      "command": "npm.cmd ci --no-audit --no-fund",
+      "exitCode": 0,
+      "elapsedMs": 35344
+    },
+    {
+      "command": "npm.cmd test",
+      "exitCode": 0,
+      "elapsedMs": 63883,
+      "runnerMs": 61988
+    },
+    {
+      "command": "npm.cmd run benchmark",
+      "exitCode": 0,
+      "elapsedMs": 137595
+    },
+    {
+      "command": "node --test evidence/independent-repair/repair-checks.cjs",
+      "exitCode": 0,
+      "elapsedMs": 277,
+      "runnerMs": 153.8462
+    },
+    {
+      "command": "Copy both approved JSON files to .proofgate with System.IO.File.Copy(overwrite=false), then compare SHA-256 file hashes",
+      "exitCode": 0,
+      "elapsedMs": 477
+    },
+    {
+      "command": "node src/cli.js verify ea984442e3fa5bd8180fbd20119a50b5e9128198ca21704ca51426a1aa93c14d evidence/independent-repair/candidate.js",
+      "exitCode": 0,
+      "elapsedMs": 6093
+    }
+  ],
+  "installation": {
+    "packagesAdded": 346,
+    "warnings": [
+      {
+        "type": "deprecation",
+        "package": "glob@10.5.0"
+      },
+      {
+        "type": "deprecation",
+        "package": "glob@13.0.7"
+      }
+    ],
+    "failures": [],
+    "auditRun": false
+  },
+  "tests": {
+    "jest": {
+      "suites": 8,
+      "passedSuites": 8,
+      "failedSuites": 0,
+      "passed": 125,
+      "failed": 0
+    },
+    "repair": {
+      "suites": 0,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "historicalJest": {
+      "source": "evidence/reliability/validation-summary.json",
+      "suites": 7,
+      "passed": 123,
+      "failed": 0,
+      "runnerMs": 37692
+    }
+  },
+  "approved": {
+    "frozenPath": "evidence/reliability/approved/frozen-ea984442e3fa5bd8180fbd20119a50b5e9128198ca21704ca51426a1aa93c14d.json",
+    "draftPath": "evidence/reliability/approved/draft-b1cea19b7bd70e5ee5fdc09a8bf6adcaec3a767fdb7f3acccf8c9e30746a2c39.json",
+    "frozenDigest": "ea984442e3fa5bd8180fbd20119a50b5e9128198ca21704ca51426a1aa93c14d",
+    "draftDigest": "b1cea19b7bd70e5ee5fdc09a8bf6adcaec3a767fdb7f3acccf8c9e30746a2c39",
+    "draftLinkMatches": true,
+    "bundlesMatch": true,
+    "restoredBytesMatch": true
+  },
+  "repair": {
+    "archivePath": "evidence/independent-repair/run-59c15335cd914684c1f77e2a7a348445d0abb60c41efcd258c1fb1db9b3fb52f.json",
+    "localPath": ".proofgate/run-3232370ecaf6b93d4903615a7a9e83b6621754739bc35a76144e01842bfb374c.json",
+    "archive": {
+      "runId": "0e4075e1-66f2-4beb-927a-e009777e67ff",
+      "timestamp": "2026-12-24T18:31:44.514Z",
+      "workerMs": 3250,
+      "frozenId": "ea984442e3fa5bd8180fbd20119a50b5e9128198ca21704ca51426a1aa93c14d",
+      "draftId": "b1cea19b7bd70e5ee5fdc09a8bf6adcaec3a767fdb7f3acccf8c9e30746a2c39",
+      "revisions": {
+        "original": "758ab7170532ac6b3b6ceb23c950f8d0438374502ea078c505bbb1f996849803",
+        "candidate": "4a7c06e48befca4980f9c2563786bcb426cd18a42fce55323267a1c4dba5750a"
+      },
+      "inputs": 20,
+      "rounds": 2,
+      "applications": 20,
+      "checks": [
+        "control",
+        "weak",
+        "first",
+        "repeat",
+        "retries",
+        "independent",
+        "reconstructed",
+        "invalidAfter",
+        "interleaved",
+        "immutable",
+        "replayValid",
+        "replayInvalid",
+        "unsupported_unlisted",
+        "unsupported_unknown_action",
+        "retained"
+      ],
+      "result": {
+        "name": "candidate",
+        "filename": "candidate.js",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+        "diagnostics": {
+          "baseline": {
+            "code": "reproduced",
+            "reason": "Repeat defect reproduced on original."
+          },
+          "candidate": {
+            "code": "passed",
+            "reason": "All required candidate checks passed twice."
+          }
+        },
+        "weak": true
+      },
+      "rows": {
+        "original": {
+          "total": 600,
+          "failures": 312,
+          "failuresByCheck": {
+            "weak": 30,
+            "repeat": 30,
+            "retries": 30,
+            "reconstructed": 30,
+            "invalidAfter": 30,
+            "interleaved": 36,
+            "immutable": 30,
+            "unsupported_unlisted": 30,
+            "unsupported_unknown_action": 30,
+            "retained": 36
+          }
+        },
+        "candidate": {
+          "total": 600,
+          "failures": 0,
+          "failuresByCheck": {}
+        }
+      }
+    },
+    "observed": {
+      "runId": "ce131e69-888c-4dde-818d-4a666797d4e5",
+      "timestamp": "2026-12-25T13:34:52.126Z",
+      "workerMs": 5442,
+      "frozenId": "ea984442e3fa5bd8180fbd20119a50b5e9128198ca21704ca51426a1aa93c14d",
+      "draftId": "b1cea19b7bd70e5ee5fdc09a8bf6adcaec3a767fdb7f3acccf8c9e30746a2c39",
+      "revisions": {
+        "original": "758ab7170532ac6b3b6ceb23c950f8d0438374502ea078c505bbb1f996849803",
+        "candidate": "4a7c06e48befca4980f9c2563786bcb426cd18a42fce55323267a1c4dba5750a"
+      },
+      "inputs": 20,
+      "rounds": 2,
+      "applications": 20,
+      "checks": [
+        "control",
+        "weak",
+        "first",
+        "repeat",
+        "retries",
+        "independent",
+        "reconstructed",
+        "invalidAfter",
+        "interleaved",
+        "immutable",
+        "replayValid",
+        "replayInvalid",
+        "unsupported_unlisted",
+        "unsupported_unknown_action",
+        "retained"
+      ],
+      "result": {
+        "name": "candidate",
+        "filename": "candidate.js",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+        "diagnostics": {
+          "baseline": {
+            "code": "reproduced",
+            "reason": "Repeat defect reproduced on original."
+          },
+          "candidate": {
+            "code": "passed",
+            "reason": "All required candidate checks passed twice."
+          }
+        },
+        "weak": true
+      },
+      "rows": {
+        "original": {
+          "total": 600,
+          "failures": 312,
+          "failuresByCheck": {
+            "weak": 30,
+            "repeat": 30,
+            "retries": 30,
+            "reconstructed": 30,
+            "invalidAfter": 30,
+            "interleaved": 36,
+            "immutable": 30,
+            "unsupported_unlisted": 30,
+            "unsupported_unknown_action": 30,
+            "retained": 36
+          }
+        },
+        "candidate": {
+          "total": 600,
+          "failures": 0,
+          "failuresByCheck": {}
+        }
+      }
+    },
+    "comparison": {
+      "original": {
+        "archiveDuplicates": 0,
+        "newDuplicates": 0,
+        "missing": 0,
+        "extra": 0,
+        "sameStatus": 600,
+        "changedStatus": 0,
+        "changedFullRows": 0
+      },
+      "candidate": {
+        "archiveDuplicates": 0,
+        "newDuplicates": 0,
+        "missing": 0,
+        "extra": 0,
+        "sameStatus": 600,
+        "changedStatus": 0,
+        "changedFullRows": 0
+      }
+    },
+    "sourceHashes": {
+      "evidence/independent-repair/candidate.js": "4a7c06e48befca4980f9c2563786bcb426cd18a42fce55323267a1c4dba5750a",
+      "evidence/independent-repair/original.js": "758ab7170532ac6b3b6ceb23c950f8d0438374502ea078c505bbb1f996849803",
+      "fixtures/original.js": "758ab7170532ac6b3b6ceb23c950f8d0438374502ea078c505bbb1f996849803"
+    },
+    "archivedBundleMatches": true,
+    "localBundleMatches": true,
+    "resultsMatch": true,
+    "differencesMatch": true
+  },
+  "benchmark": {
+    "path": ".proofgate/benchmark-bed9ddac-24e0-484b-a6e5-b3532b88f6c4.json",
+    "summary": {
+      "total": 64,
+      "agreement": 64,
+      "weakFalseAccepts": 42,
+      "falseAccepts": 0,
+      "diagnostics": 15,
+      "diagnosticsPassed": 15
+    },
+    "verdicts": {
+      "Blocked": 49,
+      "Checks passed": 10,
+      "Inconclusive": 5
+    },
+    "diagnosticMismatches": [],
+    "archivedCaseCount": 64,
+    "differingCases": [],
+    "archivedDiagnostics": {
+      "total": 15,
+      "passed": 15
+    },
+    "diagnosticRecordsMatch": true
+  },
+  "findings": {
+    "missingRequiredDependencies": [],
+    "missingRequiredTrackedFiles": [],
+    "confirmedDocumentationDefects": [
+      "Archived repair report names repair.test.cjs, absent from this worktree. The runnable tracked script is evidence/independent-repair/repair-checks.cjs.",
+      "The PowerShell example uses bare npm, which resolves to npm.ps1 and is blocked on this host. The .cmd shim works."
+    ],
+    "historicalDifferences": [
+      "Earlier reliability validation recorded 7 suites and 123 tests. Current HEAD passed 8 suites and 125 tests. Commit 105e18d added the study suite and updated reliability.test.js.",
+      "Repair worker time was 3250 ms in the archive and 5442 ms locally. Run IDs and timestamps differ."
+    ],
+    "runtimeState": "Frozen verification requires restoration into ignored .proofgate. The evidence guide documents the copy for the showcase and supplies the tracked files. Prior raw benchmark paths referenced by the historical summary are ignored and absent. The tracked summary contains comparable per-case and diagnostic records.",
+    "recommendations": [
+      "Add the complete copy-and-verify recipe to the independent repair report and show a no-overwrite copy.",
+      "Label historical test counts with the tested revision and document npm.cmd for PowerShell hosts with script execution disabled."
+    ]
+  },
+  "limitations": [
+    "One local Windows x64 run with Node 24.16.0. Node 22, other environments and cold npm cache were untested.",
+    "Hosted CI, deployment, dashboard operation and the separate external study were outside scope.",
+    "No new approval or reviewer identity validation. No model settings or token usage measured."
+  ],
+  "taskLog": ".proofgate/reproducibility-audit/evidence/tasks.jsonl",
+  "finalGitStatus": {
+    "branch": "detached HEAD",
+    "trackedChanges": [],
+    "porcelain": [
+      "?? SOL-REPRODUCIBILITY-AUDIT.md",
+      "?? SOL-REPRODUCIBILITY-RESULTS.json"
+    ]
+  }
+}
