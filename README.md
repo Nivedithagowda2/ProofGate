@@ -167,7 +167,7 @@ flowchart TD
 
 ---
 
-## 🔬 Why ProofGate Is Different
+##  Why ProofGate Is Different
 
 | Capability | Repeat-only regression test | ProofGate V3 |
 |---|---|---|
@@ -676,17 +676,7 @@ The public dashboard demonstrates recorded verification results and an interacti
 
 ---
 
-##  Future Roadmap
 
-- [ ] Independent evaluation against previously unseen defects
-- [ ] GitHub pull request integration
-- [ ] Automated pull request verification summaries
-- [ ] Property-based testing
-- [ ] Additional programming languages
-- [ ] Stronger sandboxed execution
-- [ ] Database migration verification
-- [ ] Dependency upgrade validation
-- [ ] Authenticated reviewer approvals
 
 ---
 
