@@ -31,6 +31,44 @@ The comparison extracts the original predictions and dataset labels from the sep
 
 [Codex session measurements](codex/actual-session-usage.json) and [effort experiment](reasoning-study/REASONING-STUDY.md) cover different sessions. One run per setting gives exploratory observations. Cached input counts are included in aggregate usage. Per-task settings and usage were sometimes unavailable. [Earlier index](INDEX.md) describes a development snapshot.
 
+## Reproduce the independent repair
+
+At revision `0d3cc9d`, the Windows x64 audit with Node 24.16.0 and npm 11.13.0 reported 125 Jest tests across eight suites and five separate repair tests passing. The public benchmark matched 64 expected verdicts and reason codes, including five expected inconclusive results. All 15 verifier diagnostics passed. These figures describe one local run.
+
+The [repair author's report](independent-repair/repair-report.md) uses the original filename `repair.test.cjs`. The repository stores that test as [repair-checks.cjs](independent-repair/repair-checks.cjs). Use a fresh, trusted checkout. On Windows, `npm.cmd` works when PowerShell blocks `npm.ps1`. No execution policy change is needed.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    npm.cmd ci --no-audit --no-fund
+    if ($LASTEXITCODE) { throw 'Installation failed' }
+    npm.cmd test
+    if ($LASTEXITCODE) { throw 'Jest failed' }
+    npm.cmd run benchmark
+    if ($LASTEXITCODE) { throw 'Benchmark failed' }
+    node --test evidence/independent-repair/repair-checks.cjs
+    if ($LASTEXITCODE) { throw 'Repair checks failed' }
+
+    $id = 'ea984442e3fa5bd8180fbd20119a50b5e9128198ca21704ca51426a1aa93c14d'
+    $draft = 'b1cea19b7bd70e5ee5fdc09a8bf6adcaec3a767fdb7f3acccf8c9e30746a2c39'
+    New-Item -ItemType Directory -Force -Path .proofgate | Out-Null
+    foreach ($name in @("draft-$draft.json", "frozen-$id.json")) {
+        $source = Get-Item -LiteralPath "evidence/reliability/approved/$name"
+        $target = Join-Path (Get-Item .proofgate).FullName $name
+        if (!(Test-Path -LiteralPath $target)) {
+            [System.IO.File]::Copy($source.FullName, $target, $false)
+        }
+        if ((Get-FileHash $target).Hash -ne (Get-FileHash $source.FullName).Hash) {
+            throw "Existing file differs. Use a fresh checkout. $name"
+        }
+    }
+    node src/cli.js verify $id evidence/independent-repair/candidate.js
+    if ($LASTEXITCODE) { throw 'Review the verifier output above' }
+}
+```
+
+The recorded repair passed 600 comparisons across 20 amounts, 15 checks and two rounds. The original failed 312 of its 600 comparisons. The audit reported matching identities, statuses and payloads for both sets. A new run receives its own ID and time. This check reuses the approved contract without approving a new draft. The install above skips npm's vulnerability audit.
+
 ## Reproduce locally
 
 Use Node 24 and run these from the repository root in a trusted checkout.
@@ -47,7 +85,7 @@ The showcase creates an automated sample. To inspect the archived human-approved
 
 ~~~powershell
 New-Item -ItemType Directory -Force -Path .proofgate | Out-Null
-Copy-Item .\evidence\reliability\approved\*.json .\.proofgate
+# Use the approved files restored by the independent repair procedure above.
 node src/review.js --inspect b1cea19b7bd70e5ee5fdc09a8bf6adcaec3a767fdb7f3acccf8c9e30746a2c39
 npm run showcase -- ea984442e3fa5bd8180fbd20119a50b5e9128198ca21704ca51426a1aa93c14d
 ~~~

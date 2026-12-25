@@ -6,14 +6,15 @@
 
 **What if an AI-generated bug fix passes every existing test but still breaks your application?**
 
-ProofGate helps developers detect incorrect patches before they reach production.
+ProofGate checks proposed bug fixes against frozen behavioral requirements. The demo uses synthetic shopping scenarios to show how a faulty patch can pass a weak test.
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_ProofGate-00C853?style=for-the-badge)](https://proofgate-yi13.onrender.com/)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/Nivedithagowda2/ProofGate)
 [![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Built with Codex](https://img.shields.io/badge/Built_with-OpenAI_Codex-412991?style=for-the-badge)](https://openai.com/codex/)
 
-![Tests](https://img.shields.io/badge/Tests-125%2F125_Passed-success)
+[![Recorded tests](https://img.shields.io/badge/Tests_at_0d3cc9d-125%2F125-success)](evidence/START-HERE.md#reproduce-the-independent-repair)
+[Current CI](https://github.com/Nivedithagowda2/ProofGate/actions/workflows/checks.yml)
 ![Benchmark](https://img.shields.io/badge/Benchmark-64%2F64-success)
 ![Diagnostics](https://img.shields.io/badge/Diagnostics-15%2F15-success)
 ![Version](https://img.shields.io/badge/Version-V3-blue)

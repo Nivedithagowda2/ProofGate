@@ -41,8 +41,8 @@ The demo command is ephemeral. The dashboard container shows the included report
 
 ## Evaluation and release
 
-The [benchmark results](docs/benchmark-results.md) separate candidate decisions from validation diagnostics. Each new report includes a run UUID, frozen ID, filename, reason code and completed comparisons. Historical reports remain readable. Changes to the runner or lock require fresh review before verification.
+The [benchmark results](benchmark-results.md) separate candidate decisions from validation diagnostics. Each new report includes a run UUID, frozen ID, filename, reason code and completed comparisons. Historical reports remain readable. Changes to the runner or lock require fresh review before verification.
 
-See the [user guide](docs/user-guide.md) for contract limits, alternate ports and local release checks. Read the [architecture](docs/architecture.md), [testing strategy](docs/testing-strategy.md) and [limitations](docs/known-limitations.md) before interpreting a green result. The [initial review](docs/architecture-review.md) and [implementation plan](docs/implementation-plan.md) describe the changes.
+See the [user guide](user-guide.md) for contract limits, alternate ports and local release checks. Read the [architecture](architecture.md), [testing strategy](testing-strategy.md) and [limitations](known-limitations.md) before interpreting a green result. The [initial review](architecture-review.md) and [implementation plan](implementation-plan.md) describe the changes.
 
-The [original evidence](evidence/INDEX.md) is preserved. The [assessment record](evidence/assessment/README.md) describes this pass. Use node src/log.js for actual work. Keep raw local artifacts private. No publication, automatic repair or merge is part of this workflow.
+The [original evidence](../evidence/INDEX.md) is preserved. The [assessment record](../evidence/assessment/README.md) describes this pass. Use node src/log.js for actual work. Keep raw local artifacts private. No publication, automatic repair or merge is part of this workflow.
