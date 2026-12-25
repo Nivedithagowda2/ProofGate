@@ -4,6 +4,12 @@
 
 ### Independent Verification for AI-Generated Bug Fixes
 
+**[Try the demo](https://proofgate-yi13.onrender.com/) · [Review the model evidence](evidence/model-selection/session-evidence.json)**
+
+A disabled coupon can pass a retry test because the price never changes. On 25 synthetic defects, ProofGate caught **20 on first evaluation** versus **5** for a repeat-only check. After investigating the misses, it caught all 25 on the same cases.
+
+Luna Low checked documentation. Sol Medium reproduced the benchmark and repair. Astra High contributed earlier verifier work. These were different assignments.
+
 **What if an AI-generated bug fix passes every existing test but still breaks your application?**
 
 ProofGate checks proposed bug fixes against frozen behavioral requirements. The demo uses synthetic shopping scenarios to show how a faulty patch can pass a weak test.

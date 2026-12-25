@@ -1,0 +1,98 @@
+[
+  {
+    "oid": "685e9dc6f7ea7cd1a6ebf4a2b22a58bb4465da9f",
+    "body": "tree a4a19f6430b8509b8e11f3746f3e2aad11dbf8df\nauthor Codex workspace <codex@localhost> 1797874395 +0000\ncommitter Codex workspace <codex@localhost> 1797874395 +0000\n\nDefine the independent verification contract and evidence policy\n",
+    "files": [
+      ".gitignore",
+      "AGENTS.md",
+      "evidence/PLAN.md",
+      "package.json"
+    ]
+  },
+  {
+    "oid": "fb166fff4630a6fd6ba11be9365588f9b82b06fc",
+    "body": "tree d73e76d9ceaa36ef9e427d98b6c63199a77c42e9\nparent 685e9dc6f7ea7cd1a6ebf4a2b22a58bb4465da9f\nauthor Codex workspace <codex@localhost> 1797874439 +0000\ncommitter Codex workspace <codex@localhost> 1797874439 +0000\n\nAdd replay contracts, Jest challenge runner and versioned review boundary\n",
+    "files": [
+      "fixtures/contracts.json",
+      "fixtures/disabled.js",
+      "fixtures/original.js",
+      "package-lock.json",
+      "src/author.js",
+      "src/replay.js"
+    ]
+  },
+  {
+    "oid": "4553484e37e5734f6d345768de27fbc32cd6f747",
+    "body": "tree fa8ac3f1a0eec39740c849b7a75c4bade8946e80\nparent fb166fff4630a6fd6ba11be9365588f9b82b06fc\nauthor Codex workspace <codex@localhost> 1797874528 +0000\ncommitter Codex workspace <codex@localhost> 1797874528 +0000\n\nCompare isolated Jest runs and expose replayable shop evidence via CLI and dashboard\n",
+    "files": [
+      "fixtures/broken.js",
+      "fixtures/constant.js",
+      "fixtures/correct.js",
+      "public/index.html",
+      "src/cli.js",
+      "src/replay.js",
+      "src/server.js",
+      "src/verify.js"
+    ]
+  },
+  {
+    "oid": "87d82e7b143c740cc4ae241d08cc6e7b5ed63683",
+    "body": "tree bbf6f0d9b216c3ac12bca20492b7f530e9039f04\nparent 4553484e37e5734f6d345768de27fbc32cd6f747\nauthor Codex workspace <codex@localhost> 1797874571 +0000\ncommitter Codex workspace <codex@localhost> 1797874571 +0000\n\nTest verdict failures, format sources and add Docker and CI automation\n",
+    "files": [
+      ".dockerignore",
+      ".gitattributes",
+      ".github/workflows/checks.yml",
+      "Dockerfile",
+      "fixtures/broken.js",
+      "fixtures/constant.js",
+      "fixtures/contracts.json",
+      "fixtures/correct.js",
+      "fixtures/original.js",
+      "package.json",
+      "public/index.html",
+      "src/author.js",
+      "src/cli.js",
+      "src/log.js",
+      "src/replay.js",
+      "src/server.js",
+      "src/verify.js",
+      "tests/gate.test.js"
+    ]
+  },
+  {
+    "oid": "6b2f062b02c66cd34e51d22eebdeeda491ef76a4",
+    "body": "tree 88954ad677b5bb5747872288ca50b9e5befc1d69\nparent 87d82e7b143c740cc4ae241d08cc6e7b5ed63683\nauthor Codex workspace <codex@localhost> 1797874659 +0000\ncommitter Codex workspace <codex@localhost> 1797874659 +0000\n\nDocument human approval and package measured sample runs and review findings\n",
+    "files": [
+      "README.md",
+      "evidence/INDEX.md",
+      "evidence/benchmark.log",
+      "evidence/browser.log",
+      "evidence/cli.log",
+      "evidence/sample/benchmark-1797874573012.json",
+      "evidence/sample/draft-2df24df3d13a536d93a21444fce217f33b02a9b33c65a0b595503d5d07a4c29a.json",
+      "evidence/sample/draft-a74689fb737da092784046a708aa8b1ba26731292c182bd8d6b72a6851fe7701.json",
+      "evidence/sample/draft-f0ac7e4302a9437a43b37b8e05f7fe23aa1621a7799b846270d1b5a898796fdb.json",
+      "evidence/sample/draft-f181c2644659dc2190e98002d6a9dd8ab347c7cf747d479f702d63af114fa897.json",
+      "evidence/sample/draft-fadc2aa2a8365f53b32f5880506b675e0d94888d0125ba178223e32749c707ab.json",
+      "evidence/sample/frozen-00bdbc736b95f81ea7e7b9a543f132ff992172f78217d6f992af6a245c56ea8b.json",
+      "evidence/sample/frozen-46029c85966a4605a148c1b6ce53618668ea218383560f5891f2d4997e2f5bfa.json",
+      "evidence/sample/frozen-960af40c1a8aeca70f8d7b5871540f507e2fc408065bf899dccce0f559d0b6bb.json",
+      "evidence/sample/frozen-972a61a983d2221d2265cca186000352399003ca2398023621eed4ef6d7b041c.json",
+      "evidence/sample/frozen-9730d4d773ebc7e08b3148903abc8f90a274cbaa3a5871a66077fd888faf85d6.json",
+      "evidence/sample/run-072af505884c12b8fbb02d4989a355143b701240fed53425e63fb8007fbbb7ee.json",
+      "evidence/sample/run-20ca7a666ca557536f1a9f180fbb8e56e57c3ca589762e525bb8e89b0687d1c6.json",
+      "evidence/sample/run-924f3ba58014e8a054e9b932869b2d8fdfdfd6f3e80dfdc21d228531734566aa.json",
+      "evidence/sample/run-d3dda94c0bcf5553b758291b30023684e961a8d0a06732bc782bfe7fd8139121.json",
+      "evidence/sample/run-fc75dec92e66471ef244dcdcc94e60d5fd535965bba48502dc3f00ce4adb245e.json",
+      "evidence/tests.log"
+    ]
+  },
+  {
+    "oid": "35a37324dc279a5857ea040ffb64d2af8dc66055",
+    "body": "tree 456abc6b5e1c5568cf3930861e59f84de2cdb68f\nparent 6b2f062b02c66cd34e51d22eebdeeda491ef76a4\nauthor Codex workspace <codex@localhost> 1797874676 +0000\ncommitter Codex workspace <codex@localhost> 1797874676 +0000\n\nRecord session task summaries and available model metadata\n",
+    "files": [
+      "evidence/history.log",
+      "evidence/tasks.jsonl"
+    ]
+  }
+]
