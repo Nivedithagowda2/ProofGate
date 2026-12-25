@@ -91,3 +91,9 @@ npm run showcase -- ea984442e3fa5bd8180fbd20119a50b5e9128198ca21704ca51426a1aa93
 ~~~
 
 Refresh the dashboard. This runs five trusted demonstration fixtures using the approved settings. The study panel remains fixed. Local reviewer labels are unauthenticated. Child processes do not safely isolate untrusted code.
+
+## Development history and attribution
+
+The public repository began with a V3 import. The five short IDs in the first nine task rows refer to [earlier local Git records](early-commits.json) from a separate history. The supplied terminal record shows the history bundle fetch failed. These commits are not claimed as public ancestors. The six records include the later task-log commit. Git objects can be checked with `git hash-object -t commit --stdin` using each exact body. Tree contents are omitted.
+
+The [session metadata](model-selection/session-evidence.json) was exported retrospectively from the two local logs. It contains no messages or tool arguments. The log digests allow comparison with the retained private files. Rows 53 and 54 of [the ledger](tasks.jsonl) use the actual append time. Their commit field identifies publication of the reports, not the earlier baseline evaluated. Counts cover whole sessions, including cached input. Reasoning is included within output. Do not add these counts again to the model report. Missing earlier per-task measurements remain unknown.

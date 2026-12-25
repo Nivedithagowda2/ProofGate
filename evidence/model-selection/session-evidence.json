@@ -1,0 +1,51 @@
+{
+  "source": "Retrospective local Codex metadata export. Each reported total is the last cumulative counter for one session. Tool invocations count function_call and custom_tool_call records.",
+  "sessions": [
+    {
+      "label": "Luna",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "baseline": "0d3cc9d32f07cf7b8607354dde8219ac856b7233",
+      "reportCommit": "dc9cf3151c1a46c79c7a4e18c7e0e404da73c47f",
+      "report": "LUNA-DOCUMENTATION-AUDIT.md",
+      "sessionStartUTC": "2026-12-25T13:24:44.113Z",
+      "lastTaskCompleteUTC": "2026-12-25T13:26:31.319Z",
+      "elapsedSeconds": 107.206,
+      "toolInvocations": 7,
+      "usageObservations": 8,
+      "finalCounterUTC": "2026-12-25T13:26:30.926Z",
+      "counters": {
+        "inputIncludingCache": 171977,
+        "cachedInput": 157615,
+        "output": 3634,
+        "reasoningWithinOutput": 0,
+        "totalIncludingCache": 175611,
+        "totalExcludingCache": 17996
+      },
+      "sourceLogSHA256": "d84e26bb3cd74f59340370a50d8511d58c70c7e91ca058d1405e0dbd1e312bff"
+    },
+    {
+      "label": "Sol",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "baseline": "0d3cc9d32f07cf7b8607354dde8219ac856b7233",
+      "reportCommit": "dc9cf3151c1a46c79c7a4e18c7e0e404da73c47f",
+      "report": "SOL-REPRODUCIBILITY-RESULTS.json",
+      "sessionStartUTC": "2026-12-25T13:30:08.302Z",
+      "lastTaskCompleteUTC": "2026-12-25T13:36:52.082Z",
+      "elapsedSeconds": 403.78,
+      "toolInvocations": 38,
+      "usageObservations": 39,
+      "finalCounterUTC": "2026-12-25T13:36:52.027Z",
+      "counters": {
+        "inputIncludingCache": 1414804,
+        "cachedInput": 1376732,
+        "output": 10371,
+        "reasoningWithinOutput": 804,
+        "totalIncludingCache": 1425175,
+        "totalExcludingCache": 48443
+      },
+      "sourceLogSHA256": "40c470e20aa42bffbded1c4f4274d4b7937a316685207339b806e0b9758fdd96"
+    }
+  ]
+}
