@@ -9,6 +9,7 @@
     "test": "jest --runInBand",
     "start": "node src/server.js",
     "gate": "node src/cli.js",
+    "check:semver": "node examples/semver/check.cjs",
     "benchmark": "node src/cli.js benchmark",
     "demo": "node src/cli.js demo",
     "showcase": "node src/showcase.js",

@@ -18,6 +18,17 @@
     <p>Regression run · 20 amounts × 15 checks × 2 rounds. The five missed cases informed the fixes.</p>
   </div>
 </section>
+<details id="semver-case">
+  <summary>External case · npm semver · 8/12 → 12/12 examples passed per round</summary>
+  <p>Should <code>~1.2.*</code> accept <code>1.2.0-rc</code> when prereleases are enabled?
+  Both versions accept stable <code>1.2.0</code>. Only 7.8.6 accepts the prerelease in this comparison.</p>
+  <p>Version 6.3.2 missed four examples. Version 7.8.6 passed all twelve.
+  Two rounds produced 48 observations of one issue across two major versions.</p>
+  <p>This archived replay is separate from the coupon benchmark and approval process.
+  It does not isolate a single upstream commit.</p>
+  <a href="semver-results.json" download>Download 48 observations</a> ·
+  <a href="https://github.com/npm/node-semver/pull/878">Upstream change</a>
+</details>
 <p class="hint">The study above is fixed. The saved run below has its own date, inputs and verdicts.</p>
 <div id="view" aria-live="polite">Loading saved runs…</div>
 <section id="shop"><small>REPLAYGUARD / ORIGINAL SHOP</small><h2>Try the duplicate coupon</h2>
