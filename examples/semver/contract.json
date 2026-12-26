@@ -1,0 +1,19 @@
+{
+ "source": "https://github.com/npm/node-semver/pull/878",
+ "rule": "With includePrerelease enabled, an open tilde range includes prereleases at its lower boundary. Preserve explicit lower bounds, stable-version behavior and the next-minor exclusion. Each expected result is specified before running either library.",
+ "columns": ["version","range","includePrerelease","expected","purpose"],
+ "examples": [
+ ["1.2.0-rc","~1.2.*",true,true,"Reported example"],
+ ["1.2.0-rc","1.2.*",true,true,"Wildcard control from upstream"],
+ ["1.2.0-rc","~1.2.*",false,false,"Default exclusion"],
+ ["1.2.0","~1.2.*",true,true,"Stable lower bound"],
+ ["1.3.0","~1.2.*",true,false,"Next minor"],
+ ["1.2.0-rc","~1.2.0",true,false,"Explicit minimum"],
+ ["1.2.0-alpha","~1.2.0-beta",true,false,"Earlier than explicit beta"],
+ ["1.2.0-rc","~1.2.0-beta",true,true,"Later than explicit beta"],
+ ["2.4.0-beta.2","~2.4",true,true,"Different minor and prerelease"],
+ ["3.0.0-beta.1","~3",true,true,"Open major"],
+ ["4.0.0-rc.2","~4.x",true,true,"Major wildcard"],
+ ["2.3.9","~2.4",true,false,"Below minimum"]
+ ]
+}

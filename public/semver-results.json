@@ -1,0 +1,421 @@
+{
+  "project": "ProofGate ce2b0dc external replay",
+  "node": "v24.24.0",
+  "note": "Custom replay adapter. No native CLI approval or blind evaluation. Comparisons are repeated twice.",
+  "sha256": {
+    "contract": "c09f57420702d3640e49cb9bb3600a9924389ecdff93aabd2fdb202635113f96",
+    "adapter": "8531522701aaecdac202777f898ec16cfecede91beffdb3a9ae24f42bb52ef90",
+    "lock": "1918fa42777745d9c90091a74038dd6743dde15407a817b3bad9fdc4da1171e5",
+    "replay": "3ad28a442c91fca80906e5c161c42867798dba140bbac562d7560e1ccb58d67b",
+    "instrument": "b74c2987142b40ab0d9a89dfa7d01062e11d2e10b55a646517d545ac37f56b15"
+  },
+  "runs": [
+    {
+      "version": "6.3.2",
+      "dir": "node_modules/semver",
+      "failedExampleNumbers": [
+        1,
+        9,
+        10,
+        11
+      ],
+      "passedPerRound": 8,
+      "rounds": 2,
+      "observations": [
+        {
+          "round": 1,
+          "index": 0,
+          "check": "matches",
+          "expected": true,
+          "actual": false,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "matches",
+          "expected": true,
+          "actual": false,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "matches",
+          "expected": true,
+          "actual": false,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "matches",
+          "expected": true,
+          "actual": false,
+          "status": "fail"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "matches",
+          "expected": true,
+          "actual": false,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "matches",
+          "expected": true,
+          "actual": false,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "matches",
+          "expected": true,
+          "actual": false,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "matches",
+          "expected": true,
+          "actual": false,
+          "status": "fail"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "version": "7.8.6",
+      "dir": "node_modules/jest-snapshot/node_modules/semver",
+      "failedExampleNumbers": [],
+      "passedPerRound": 12,
+      "rounds": 2,
+      "observations": [
+        {
+          "round": 1,
+          "index": 0,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 6,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 7,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 8,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 9,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 10,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 1,
+          "index": 11,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 6,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 7,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 8,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 9,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 10,
+          "check": "matches",
+          "expected": true,
+          "actual": true,
+          "status": "pass"
+        },
+        {
+          "round": 2,
+          "index": 11,
+          "check": "matches",
+          "expected": false,
+          "actual": false,
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}

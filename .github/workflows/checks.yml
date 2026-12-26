@@ -17,6 +17,8 @@ jobs:
       - run: npm ci
       - name: Run tests
         run: npm test -- --json --outputFile=jest-results.json
+      - name: Reproduce external semver case (48 observations)
+        run: npm run check:semver
       - run: npm run showcase
       - name: Evaluate synthetic cases
         if: ${{ !cancelled() }}
