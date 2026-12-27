@@ -6,7 +6,7 @@
 
 **[Try the demo](https://proofgate-yi13.onrender.com/) · [Review the model evidence](evidence/model-selection/session-evidence.json)**
 
-A disabled coupon can pass a retry test because the price never changes. On 25 synthetic defects, ProofGate caught **20 on first evaluation** versus **5** for a repeat-only check. After investigating the misses, it caught all 25 on the same cases.
+A disabled coupon can pass a retry test because the price never changes. On 25 synthetic defects, ProofGate caught **20 on first evaluation** versus **5** for a repeat-only check. After fixes based on the five misses, ProofGate caught all 25 on the **same cases**. This was a regression check, not a new unseen evaluation.
 
 Luna Low checked documentation. Sol Medium reproduced the benchmark and repair. Astra High contributed earlier verifier work. These were different assignments.
 
@@ -38,9 +38,11 @@ ProofGate checks proposed bug fixes against frozen behavioral requirements. The 
 
 ## What the tests caught
 
-In a first evaluation of 30 unseen synthetic coupon implementations, ProofGate caught **20 of 25 defects**. The repeat-only test caught **5 of 25**. Both accepted all five intended controls. After we investigated the misses and changed the verifier, it caught all 25 on the same set. This last result measures regression coverage.
+In a first evaluation of 30 unseen synthetic coupon implementations, ProofGate caught **20 of 25 defects**. The repeat-only test caught **5 of 25**. Both accepted all five intended controls. We used the five misses to improve the verifier. It caught all 25 defects when we reran the **same cases**.
 
 [Read the evidence guide](evidence/START-HERE.md) · [Compare all 30 verdicts](public/study.json)
+
+For a separate example using two npm releases, see the [semver replay](examples/semver/README.md). Run `npm run check:semver` after installing dependencies.
 
 ##  Overview
 

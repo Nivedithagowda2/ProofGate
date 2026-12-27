@@ -10,7 +10,7 @@ Try the [dashboard](https://proofgate-yi13.onrender.com/). Select the reviewed f
 | Same candidates after corrections | 25/25 defects detected, 5/5 controls accepted | We had seen the missed cases. This is a regression result. |
 | Public catalog | 64/64 verdicts and reason codes, 15/15 diagnostics | Includes 5 intentional runtime errors classified as inconclusive. |
 
-The five initial misses involved mutation of an input, reuse of the same object, a zero balance and two unsupported operations. The generator assumed input immutability and unsupported-operation preservation. We made those requirements explicit in the revised contract. All results describe synthetic cases.
+The five initial misses involved mutation of an input, reuse of the same object, a zero balance and two unsupported operations. The generator assumed input immutability and unsupported-operation preservation. We made those requirements explicit in the revised contract. The three measurements above cover synthetic cases.
 
 [Per-candidate comparison with hashes](../public/study.json) · [Approved regression summary](reliability/regression/summary-e640013a-9bff-4512-91e9-49fca6037e5b.json) · [Approval files](reliability/approved/)
 
@@ -23,11 +23,11 @@ The comparison extracts the original predictions and dataset labels from the sep
 | Understand | [Problem and acceptance goals](PLAN.md) |
 | Plan | [Implementation plan](../docs/implementation-plan.md) |
 | Build | [Behavioral contract](../fixtures/coupon-generalization.json) and [replay](../src/replay.js) |
-| Test | [Automated suite](../tests/) and [validation summary](reliability/validation-summary.json) |
-| Review | [Verdict policy](../docs/verdict-reliability.md) and [merged PR 1](https://github.com/Nivedithagowda2/ProofGate/pull/1) |
+| Test | [Automated suite](../tests/), [validation summary](reliability/validation-summary.json) and [semver replay](../examples/semver/README.md). The separate replay matched [48 archived observations](../public/semver-results.json) across two versions and two rounds. |
+| Review | [Verdict policy](../docs/verdict-reliability.md) · [PR #1 — verifier](https://github.com/Nivedithagowda2/ProofGate/pull/1) · [PR #2 — dashboard](https://github.com/Nivedithagowda2/ProofGate/pull/2) · [PR #3 — independent repair](https://github.com/Nivedithagowda2/ProofGate/pull/3) · [PR #4 — reproducibility](https://github.com/Nivedithagowda2/ProofGate/pull/4) · [PR #5 — session evidence](https://github.com/Nivedithagowda2/ProofGate/pull/5) · [PR #6 — semver](https://github.com/Nivedithagowda2/ProofGate/pull/6) |
 | Document | [Reliability report](reliability/engineering-report.md) and [task records](tasks.jsonl) |
-| Ship | [Merge b412367](https://github.com/Nivedithagowda2/ProofGate/commit/b41236763133bd58f88f976a13840c35f2fbbdca) was reported deployed on Render. Later presentation changes require their own deployment. |
-| Automate | [Workflow](../.github/workflows/checks.yml) and [prior PR run](https://github.com/Nivedithagowda2/ProofGate/actions/runs/51636644572) |
+| Ship | After merging [abffd22](https://github.com/Nivedithagowda2/ProofGate/commit/abffd22106890075ebada4ccd2814b3a25bf11a5), we checked the [live dashboard](https://proofgate-yi13.onrender.com/) and confirmed that the [live semver results](https://proofgate-yi13.onrender.com/semver-results.json) matched the local runs for both versions. |
+| Automate | [Workflow](../.github/workflows/checks.yml) · [Run 51978204923](https://github.com/Nivedithagowda2/ProofGate/actions/runs/51978204923) passed on `main` for `abffd22`. |
 
 [Codex session measurements](codex/actual-session-usage.json) and [effort experiment](reasoning-study/REASONING-STUDY.md) cover different sessions. One run per setting gives exploratory observations. Cached input counts are included in aggregate usage. Per-task settings and usage were sometimes unavailable. [Earlier index](INDEX.md) describes a development snapshot.
 
