@@ -19,7 +19,7 @@ ProofGate checks proposed bug fixes against frozen behavioral requirements. The 
 [![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Built with Codex](https://img.shields.io/badge/Built_with-OpenAI_Codex-412991?style=for-the-badge)](https://openai.com/codex/)
 
-[![Recorded tests](https://img.shields.io/badge/Tests_at_0d3cc9d-125%2F125-success)](evidence/START-HERE.md#reproduce-the-independent-repair)
+[![166 tests passed at PR 8](https://img.shields.io/badge/Tests_at_4cc7540-166%2F166-success)](https://github.com/Nivedithagowda2/ProofGate/actions/runs/52649178711)
 [Current CI](https://github.com/Nivedithagowda2/ProofGate/actions/workflows/checks.yml)
 ![Benchmark](https://img.shields.io/badge/Benchmark-64%2F64-success)
 ![Diagnostics](https://img.shields.io/badge/Diagnostics-15%2F15-success)
@@ -269,7 +269,7 @@ ProofGate avoids making an unsupported correctness decision.
 
 ##  Benchmark Results
 
-The [current verifier](docs/verdict-reliability.md) matched all 64 expected public verdicts and reason codes, with 15/15 separate diagnostics. This public benchmark is separate from the 30-candidate study. The suite retains the original 125 tests and adds 35 [dashboard regression tests](evidence/performance/after/VALIDATION.md).
+The [current verifier](docs/verdict-reliability.md) matched all 64 expected public verdicts and reason codes, with 15/15 separate diagnostics. This public benchmark is separate from the 30-candidate study. PR #8 passed **166 tests across 10 suites**, up from 125. The [41 additional dashboard tests](evidence/performance/after/VALIDATION.md) include six for conflict and download recovery.
 
 ### Historical V3 benchmark
 

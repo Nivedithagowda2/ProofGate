@@ -2,6 +2,12 @@
 
 Try the [dashboard](https://proofgate-yi13.onrender.com/). Select the reviewed five-patch run beginning e16b67d1 for the historical demonstration. On a ₹1,000 cart, disabled.js never gives the discount. The repeat check passes because both totals are ₹1,000. With late.js, the first two totals are ₹900 and the third is ₹810.
 
+## Dashboard update · PR #8
+
+[Validation](performance/after/VALIDATION.md) records 166 passing tests across 10 suites, up from 125. In **Search runs**, enter `7b25e532` to find the reviewed coupon example. Choose **Download selected evidence** to export its report. Render may show a wake-up screen first.
+
+The [recovery session record](performance/after/codex-usage.json) documents **GPT-6.2 Sol, medium effort** for conflict recovery and link corrections. It covers the work described in [task log](tasks.jsonl) rows 57–64 at `4cc7540`. The 27 tool calls and 49,809 tokens excluding cache apply to the whole session. The [earlier implementation log](performance/after/evidence/tasks.jsonl) has no verified model or effort attribution.
+
 ## Three different measurements
 
 | Evaluation | Result | Interpretation |
@@ -26,10 +32,10 @@ For the local dashboard changes, see the [selection and API guide](../docs/dashb
 | Plan | [Implementation plan](../docs/implementation-plan.md) |
 | Build | [Behavioral contract](../fixtures/coupon-generalization.json) and [replay](../src/replay.js) |
 | Test | [Automated suite](../tests/), [validation summary](reliability/validation-summary.json) and [semver replay](../examples/semver/README.md). The separate replay matched [48 archived observations](../public/semver-results.json) across two versions and two rounds. |
-| Review | [Verdict policy](../docs/verdict-reliability.md) · [PR #1 — verifier](https://github.com/Nivedithagowda2/ProofGate/pull/1) · [PR #2 — dashboard](https://github.com/Nivedithagowda2/ProofGate/pull/2) · [PR #3 — independent repair](https://github.com/Nivedithagowda2/ProofGate/pull/3) · [PR #4 — reproducibility](https://github.com/Nivedithagowda2/ProofGate/pull/4) · [PR #5 — session evidence](https://github.com/Nivedithagowda2/ProofGate/pull/5) · [PR #6 — semver](https://github.com/Nivedithagowda2/ProofGate/pull/6) |
+| Review | [Verdict policy](../docs/verdict-reliability.md) · [PR #1 — verifier](https://github.com/Nivedithagowda2/ProofGate/pull/1) · [PR #2 — dashboard](https://github.com/Nivedithagowda2/ProofGate/pull/2) · [PR #3 — independent repair](https://github.com/Nivedithagowda2/ProofGate/pull/3) · [PR #4 — reproducibility](https://github.com/Nivedithagowda2/ProofGate/pull/4) · [PR #5 — session evidence](https://github.com/Nivedithagowda2/ProofGate/pull/5) · [PR #6 — semver](https://github.com/Nivedithagowda2/ProofGate/pull/6) · [PR #7 — evidence guide](https://github.com/Nivedithagowda2/ProofGate/pull/7) · [PR #8 — dashboard](https://github.com/Nivedithagowda2/ProofGate/pull/8) |
 | Document | [Reliability report](reliability/engineering-report.md) and [task records](tasks.jsonl) |
-| Ship | After merging [abffd22](https://github.com/Nivedithagowda2/ProofGate/commit/abffd22106890075ebada4ccd2814b3a25bf11a5), we checked the [live dashboard](https://proofgate-yi13.onrender.com/) and confirmed that the [live semver results](https://proofgate-yi13.onrender.com/semver-results.json) matched the local runs for both versions. |
-| Automate | [Workflow](../.github/workflows/checks.yml) · [Run 51978204923](https://github.com/Nivedithagowda2/ProofGate/actions/runs/51978204923) passed on `main` for `abffd22`. |
+| Ship | [PR #8 merge](https://github.com/Nivedithagowda2/ProofGate/commit/4cc75402b37f2632b7800eef3c289da283cb6fbe) · [Live dashboard](https://proofgate-yi13.onrender.com/). Searching for `7b25e532` returned one reviewed run and the browser started its download. |
+| Automate | [Workflow](../.github/workflows/checks.yml) · [Run 52649178711](https://github.com/Nivedithagowda2/ProofGate/actions/runs/52649178711) passed on `main` at `4cc7540`. |
 
 [Codex session measurements](codex/actual-session-usage.json) and [effort experiment](reasoning-study/REASONING-STUDY.md) cover different sessions. One run per setting gives exploratory observations. Cached input counts are included in aggregate usage. Per-task settings and usage were sometimes unavailable. [Earlier index](INDEX.md) describes a development snapshot.
 

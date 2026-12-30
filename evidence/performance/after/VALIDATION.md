@@ -11,7 +11,13 @@ Source revision:
 - Node.js v24.16.0
 - Existing locked project dependencies
 
-## Full local validation
+## PR #8 result
+
+At `4cc7540`, all **166 tests across 10 suites** passed locally. The increase from 125 comprises 35 initial dashboard tests and six recovery tests. [GitHub Actions run 52649178711](https://github.com/Nivedithagowda2/ProofGate/actions/runs/52649178711) passed on `main`.
+
+The [public dashboard](https://proofgate-yi13.onrender.com/) loaded after Render woke up. Filtering nine runs by `7b25e532` left one reviewed coupon run. Clicking **Download selected evidence** triggered a browser download. The page showed a missing-observations warning for the archived `broken` candidate. This check confirms visible behavior. The host did not expose a deploy SHA in the page.
+
+## Earlier local validation before the six recovery tests
 
 The following results were recorded from the subsequent
 full PowerShell validation of the modified working tree.
@@ -43,7 +49,9 @@ full PowerShell validation of the modified working tree.
 | Initial combined JSON bytes | 5032621 | 3959051 |
 | Warm median HTTP duration | 94.92 ms | 11.41 ms |
 | Warm p95 HTTP duration | 114.29 ms | 31.77 ms |
-| Cold median HTTP duration | 94.92 ms | 84.20 ms |
+| Cold median HTTP duration | Not measured | 84.20 ms |
+
+The baseline median of 94.92 ms came from 15 requests after three warm-ups. Only the updated server was measured with its application cache reset. No cold-start improvement can be inferred.
 
 The listing payload decreased by 99.93 percent.
 The combined initial JSON transfer decreased by 21.33 percent.
@@ -91,7 +99,7 @@ Subsequent task records are in the [project task log](../../tasks.jsonl).
 - CPU, concurrent load and long-term memory were not established.
 - Browser mobile checks used emulated viewport dimensions.
 - These results do not establish production performance.
-- Hosted CI and deployment for this change remain pending.
+- The live check verified the download event only. It did not compare the downloaded bytes.
 
 ## Supporting evidence
 
