@@ -3,10 +3,25 @@
 <link rel="stylesheet" href="style.css"></head>
 <body><header><nav><strong><i>✓</i> ProofGate</strong><span>Independent patch verification</span><a href="#shop">Replay bug ↓</a></nav></header>
 <main>
-<section class="row"><div><small>VERIFICATION WORKSPACE</small><h1>Patch review</h1></div>
-<div><label for="pick">Saved runs </label><select id="pick"></select> <button id="export">Download JSON ↓</button></div></section>
+<section class="row"><div><small>VERIFICATION WORKSPACE</small><h1>Patch review</h1>
+<p>Replay the original and each patch against the same frozen checks. Review the recorded differences before deciding.</p></div></section>
+<section class="picker" aria-labelledby="saved">
+  <div class="row"><h2 id="saved">Saved runs</h2><button id="refresh">Refresh list</button></div>
+  <div class="filters">
+    <label>Search runs<input id="search" type="search" placeholder="Contract, reviewer, date or ID" disabled></label>
+    <label>Selected run<select id="pick" disabled></select></label>
+  </div>
+  <p id="collection" role="status"></p>
+  <div class="row actions"><code id="identity"></code><button id="copy" disabled>Copy run ID</button>
+    <button id="export" disabled>Download selected evidence ↓</button></div>
+  <p id="feedback" role="status"></p>
+  <p id="status" role="status">Loading saved runs…</p><button id="retry" hidden>Retry</button>
+</section>
+<div id="view"></div>
+<h2 class="reference">Separate experiments</h2>
+<p class="hint">These fixed results are independent of the selected run.</p>
 <section class="study" aria-labelledby="studyTitle">
-  <div><small>COUPON STUDY · 30 SYNTHETIC PATCHES</small>
+  <div><small>SYNTHETIC COUPON BENCHMARK · 30 PATCHES</small>
     <h2 id="studyTitle">Which defects did the tests catch?</h2>
     <p>On first evaluation, ProofGate caught 15 more defects than the repeat-only check. Both accepted all 5 controls.</p>
     <a href="study.json" download>Download all 30 verdicts ↓</a>
@@ -29,131 +44,291 @@
   <a href="semver-results.json" download>Download 48 observations</a> ·
   <a href="https://github.com/npm/node-semver/pull/878">Upstream change</a>
 </details>
-<p class="hint">The study above is fixed. The saved run below has its own date, inputs and verdicts.</p>
-<div id="view" aria-live="polite">Loading saved runs…</div>
 <section id="shop"><small>REPLAYGUARD / ORIGINAL SHOP</small><h2>Try the duplicate coupon</h2>
 <p>Apply a 10% coupon twice. Compare the second total with the price you should pay.</p>
 <form id="form"><label>Cart ₹ <input id="amount" value="1000" type="number" min="0" max="1000000" required></label> <button>Replay bug</button></form>
 <p id="live" role="status"></p></section>
 <footer>ProofGate V3 · Local records · A passing verdict covers only the examples tested.</footer>
 </main>
+<script src="report.js"></script>
+<script src="dashboard.js"></script>
 <script>
-(async()=>{
-const $=id=>document.getElementById(id);
-function add(p,tag,text,cls=''){
- const e=document.createElement(tag);e.textContent=text;e.className=cls;p.append(e);return e;
+const $ = id => document.getElementById(id);
+function add(p, tag, text, cls = '') {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  e.className = cls;
+  p.append(e);
+  return e;
 }
-const show=x=>x===true?'Pass':x===false?'Fail':'Unknown';
-function draw(r){
- const view=$('view');view.replaceChildren();
- const spec=r.bundle.spec, extended=r.bundle.checks?.includes('retries') ?? r.bundle.harness.includes(' retries');
- const banner=add(view,'section','','banner');
- add(banner,'small',(extended?'V3':'V2 / ARCHIVE')+'   ·   '+(r.example?'SAMPLE / NO APPROVAL':'Reviewed by '+r.reviewer));
- add(banner,'h2',r.bundle.kind==='coupon'?'Does the discount apply exactly once?':spec.report);
- add(banner,'p',spec.rule+'  ·  '+spec.amounts.length+' inputs  ·  '+r.bundle.repeats+' rounds');
- const stats=add(banner,'div','','stats');
- for(const [label,count] of [['Checks passed',r.results.filter(t=>t.verdict==='Checks passed').length],['Blocked',r.results.filter(t=>t.verdict==='Blocked').length],['Inconclusive',r.results.filter(t=>t.verdict==='Inconclusive').length],['Blocked despite weak pass',r.results.filter(t=>t.verdict==='Blocked'&&t.weak===true).length]]){
- const box=add(stats,'div','');add(box,'b',count);add(box,'span',label);
- }
- const grid=add(view,'div','','grid'),side=add(grid,'section','');
- add(side,'small','CANDIDATES');const tabs=add(side,'div','');tabs.id='tabs';
- const panel=add(grid,'section','');
- function choose(t){
- for(const [i,b] of Array.from(tabs.children).entries())b.setAttribute('aria-pressed',String(r.results[i]===t));
- panel.replaceChildren();
- const verdict=add(panel,'div','','row');add(verdict,'b',t.verdict,t.verdict==='Blocked'?'red':t.verdict==='Checks passed'?'green':'amber');
- add(verdict,'span','Weak repeat check · '+show(t.weak));
- add(panel,'h2',t.filename||t.name);
- if(t.verdict==='Blocked'&&t.weak===true)add(panel,'p','The total stayed the same on retry, but another requirement failed.','note');
- add(panel,'p',t.reason,'reason').id='reason';
- if(t.diagnostics){
- add(panel,'p','Original · '+t.diagnostics.baseline.reason);
- add(panel,'p','Candidate · '+t.diagnostics.candidate.reason);
- const category=t.diagnostics.candidate.category;
- if(category==='execution')add(panel,'p','Execution or evidence failure. The candidate comparison is unreliable.','note');
- if(category==='behavior')add(panel,'p','Behavioral contract failure observed in both rounds.','note');
- }
- const checks=r.bundle.checks||['control','weak','first','repeat',...(extended?['retries']:[]),'independent'];
- const labels={
-   control:'Invalid request',weak:'Repeat only',first:'First use',repeat:'Second use',
-   retries:'Uses 1–'+(r.bundle.applications||10),independent:'New cart',reconstructed:'JSON retry',
-   invalidAfter:'Invalid after use',interleaved:'Interleaved carts',immutable:'Input mutation',
-   replayValid:'Replay valid coupon',replayInvalid:'Replay invalid coupon',
-   unsupported_unlisted:'Unsupported · unlisted',unsupported_unknown_action:'Unsupported · unknown_action',
-   retained:'Preserve earlier carts'
- };
- const examples=add(panel,'select','');examples.setAttribute('aria-label','Select input');
- spec.amounts.forEach((x,i)=>add(examples,'option','Input '+x+'  →  Expected '+spec.expected[i]).value=i);
- const rounds=add(panel,'select','');rounds.setAttribute('aria-label','Select round');
- for(const n of [1,2])add(rounds,'option','Round '+n).value=n;
- const firstFail=r.run.rows[t.name]?.find(x=>x.status==='fail');
- examples.value=String(firstFail?.index||0);rounds.value='1';
- const wrap=add(panel,'div','','scroll');
- function table(){
- wrap.replaceChildren();const table=add(wrap,'table','');
- const tr=add(table,'tr','');for(const col of ['Check','Original','Candidate'])add(tr,'th',col);
- for(const key of checks){
- const row=add(table,'tr','');add(row,'td',labels[key]||key);
- for(const name of ['original',t.name]){
- const entry=r.run.rows[name]?.find(x=>x.check===key&&x.index===Number(examples.value)&&x.round===Number(rounds.value));
- const ok=entry?.status==='pass',fail=entry?.status==='fail';
- const cell=add(row,'td',ok?'Pass':fail?'Fail':'Unavailable',ok?'good':fail?'bad':'');
- if(entry&&'actual' in entry){
- if(entry.termination){
- const stop=entry.termination;
- const note=r.run.differences?.[name]?.[[entry.round,entry.index,key].join('/')];
- add(cell,'small',note||('Invalid return at application '+stop.application+' ('+stop.op+')'));
- const details=add(cell,'details','');
- add(details,'summary','Stopped after '+stop.application+' of '+(r.bundle.scenarios?.[key]||r.bundle.classic?.[key])?.length+' calls');
- add(details,'pre',JSON.stringify({termination:stop,observed:entry.actual},null,2));
- continue;
- }
- const calls=r.bundle.scenarios?.[key];
- if(calls){
- const note=r.run.differences?.[name]?.[[entry.round,entry.index,key].join('/')];
- if(note)add(cell,'small',note);
- const details=add(cell,'details','');
- add(details,'summary',calls.length+' calls');
- details.ontoggle=()=>{
-   if(details.open&&details.children.length===1)
-     add(details,'pre',JSON.stringify(calls.map((call,i)=>({call,actual:entry.actual?.[i],expected:entry.expected?.[i]})),null,2));
- };
- continue;
- }
- const actual=entry.actual;
- const scalar=x=>x?.$undefined?'undefined':x;
- const state=x=>typeof x?.applied==='boolean'?scalar(x.value)+(x.applied?' (applied)':' (unused)'):scalar(x?.value??x);
- const value=Array.isArray(actual)?actual.map(state).join(' → '):state(actual);
- if(key!=='retries'||fail)add(cell,'small',String(value));
- }
- }
- }
- }
- examples.onchange=rounds.onchange=table;table();
- add(panel,'p','The weak check compares totals only. Full checks also verify the applied flag.','hint');
- if(r.bundle.scenarios)add(panel,'p','A call must leave its input and earlier results unchanged. Replays of the same cart or an equivalent copy must agree. Unsupported operations preserve both fields. Open a history to compare each call with its expected state.','hint');
- }
- for(const t of r.results){const b=add(tabs,'button',t.filename||t.name);b.onclick=()=>choose(t);b.setAttribute('data-verdict',t.verdict)}
- choose(r.results.find(t=>t.name==='late')||r.results[0]);
- const detail=add(view,'details','');add(detail,'summary','Frozen tests and run details');
- add(detail,'pre',JSON.stringify({run:r.runId,time:r.run.time,frozen:r.id,draft:r.draftId,reviewer:r.reviewer,contract:spec,classic:r.bundle.classic,scenarios:r.bundle.scenarios},null,2)+'\n'+r.bundle.harness);
- if($('export'))$('export').onclick=()=>{
- const link=document.createElement('a');link.download='proofgate-'+(r.runId||r.id)+'.json';
- link.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
- };
+const show = x => x === true ? 'Pass' : x === false ? 'Fail' : 'Unknown';
+// Map recorded snapshot positions to calls, including repeated snapshots of prior carts.
+function failure(row) {
+  const {
+    check,
+    actual,
+    expected,
+    termination
+  } = row;
+  if (termination) return {
+    application: termination.application,
+    expected: 'valid state',
+    observed: actual?.at(-1)?.result
+  };
+  if (Array.isArray(actual) && Array.isArray(expected)) {
+    const i = expected.findIndex((value, j) => !same(value, actual[j]));
+    if (i >= 0) {
+      const calls = {
+        invalidAfter: [1, 2, 2, 3],
+        interleaved: [1, 2, 2, 3, 3, 4, 4]
+      }[check];
+      return {
+        application: calls ? calls[i] : i + 1,
+        expected: expected[i],
+        observed: actual[i]
+      };
+    }
+  }
+  return {
+    application: {
+      control: 1,
+      first: 1,
+      weak: 2,
+      repeat: 2,
+      independent: 2,
+      reconstructed: 2
+    }[check],
+    expected,
+    observed: actual
+  };
 }
-$('form').onsubmit=async e=>{
- e.preventDefault();
- try{const res=await fetch('/api/cart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:Number($('amount').value)})});
- if(!res.ok)throw Error();const v=await res.json();
- $('live').textContent='First ₹'+v.first+(v.applied?' (applied)':'')+' → Repeat ₹'+v.second+' · Expected ₹'+v.expected;
- }catch{$('live').textContent='Check your amount and connection.'}
+function same(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  return Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => Object.hasOwn(b, k) && same(a[k], b[k]));
+}
+function describe(value) {
+  if (typeof value?.applied === 'boolean' && Number.isSafeInteger(value.value) && Object.keys(value).length === 2) return value.value + (value.applied ? ' (applied)' : ' (unused)');
+  return JSON.stringify(value);
+}
+function comparison(cell, entry) {
+  const {
+    application,
+    expected,
+    observed
+  } = failure(entry);
+  if (application) add(cell, 'strong', 'First failing application ' + application);
+  if (expected !== undefined) add(cell, 'small', 'Expected · ' + describe(expected));
+  if (observed !== undefined) add(cell, 'small', 'Observed · ' + describe(observed));
+}
+function draw(r, {
+  summary,
+  checks,
+  sides
+}) {
+  const view = $('view');
+  view.replaceChildren();
+  const spec = r.bundle.spec;
+  const banner = add(view, 'section', '', 'banner');
+  const review = summary.review === 'Reviewed' ? 'Reviewed by ' + summary.reviewer : summary.review === 'Sample' ? 'SAMPLE / NO APPROVAL' : 'Review unknown';
+  add(banner, 'small', 'SELECTED EVIDENCE · ' + (r.runId ? '' : 'LEGACY · ') + review + ' · ' + (summary.timestamp || 'Invalid timestamp'));
+  if (summary.warnings.length) add(banner, 'div', summary.warnings.join(' · '), 'note');
+  if (summary.evidence === 'partial') {
+    const gaps = [...sides].filter(([, side]) => side.missing).map(([name]) => name);
+    const detail = gaps.length ? 'Missing observations for ' + gaps.join(', ') + '.' :
+      'Some comparisons lack structured values or recorded an execution error.';
+    add(banner, 'div', 'Incomplete archived evidence. ' + detail + ' Verdicts below are recorded outcomes only.', 'note');
+  }
+  add(banner, 'h2', r.bundle.kind === 'coupon' ? 'Does the discount apply exactly once?' : spec.report);
+  add(banner, 'p', (spec.rule || r.bundle.kind) + '  ·  ' + spec.amounts.length + ' inputs  ·  ' + r.bundle.repeats + ' rounds');
+  const stats = add(banner, 'div', '', 'stats');
+  for (const [label, count] of [...Object.entries(summary.verdicts), ['Blocked despite weak pass', r.results.filter(t => t.verdict === 'Blocked' && t.weak === true).length]]) {
+    const box = add(stats, 'div', '');
+    add(box, 'b', count);
+    add(box, 'span', label);
+  }
+  const definitions = add(banner, 'div', '', 'definitions');
+  for (const [key, text] of [['Checks passed', 'The original defect reproduced and the patch passed the tested examples.'], ['Blocked', 'A completed comparison found a behavior mismatch.'], ['Inconclusive', 'Reproduction or comparison evidence was insufficient or unreliable.']]) {
+    const item = add(definitions, 'p', '');
+    add(item, 'strong', key + ' · ');
+    add(item, 'span', text);
+  }
+  const grid = add(view, 'div', '', 'grid'),
+    side = add(grid, 'section', '');
+  add(side, 'small', 'CANDIDATES · ' + r.results.length);
+  const tabs = add(side, 'div', '');
+  tabs.id = 'tabs';
+  tabs.setAttribute('role', 'group');
+  tabs.setAttribute('aria-label', 'Candidates');
+  const panel = add(grid, 'section', '');
+  panel.id = 'candidate';
+  panel.setAttribute('aria-live', 'polite');
+  function choose(t) {
+    for (const [i, b] of Array.from(tabs.children).entries()) b.setAttribute('aria-pressed', String(r.results[i] === t));
+    panel.replaceChildren();
+    const verdict = add(panel, 'div', '', 'row');
+    add(verdict, 'b', t.verdict, t.verdict === 'Blocked' ? 'red' : t.verdict === 'Checks passed' ? 'green' : 'amber');
+    add(verdict, 'span', 'Weak repeat check · ' + show(t.weak));
+    add(panel, 'h2', t.filename || t.name);
+    const side = sides.get(t.name);
+    if (side.missing || sides.get('original').missing) add(panel, 'p', 'Missing observations for this comparison. Unavailable cells give no evidence of success.', 'note');
+    if (t.weak === true) add(panel, 'p', 'The weak check passed because the first and second totals matched. It cannot detect a skipped first use, a wrong flag or a later regression.', 'hint');
+    add(panel, 'p', t.reason, 'reason').id = 'reason';
+    if (t.diagnostics?.baseline && t.diagnostics?.candidate) {
+      add(panel, 'p', 'Original · ' + t.diagnostics.baseline.reason);
+      add(panel, 'p', 'Candidate · ' + t.diagnostics.candidate.reason);
+      const category = t.diagnostics.candidate.category;
+      if (category === 'execution') add(panel, 'p', 'Execution or evidence failure. The candidate comparison is unreliable.', 'note');
+      if (category === 'behavior') add(panel, 'p', 'The archived candidate diagnostic records a behavioral mismatch.', 'note');
+    }
+    const labels = {
+      control: 'Invalid request',
+      weak: 'Repeat only',
+      first: 'First use',
+      repeat: 'Second use',
+      retries: 'Uses 1–' + (r.bundle.applications || 10),
+      independent: 'New cart',
+      reconstructed: 'JSON retry',
+      invalidAfter: 'Invalid after use',
+      interleaved: 'Interleaved carts',
+      immutable: 'Input mutation',
+      replayValid: 'Replay valid coupon',
+      replayInvalid: 'Replay invalid coupon',
+      unsupported_unlisted: 'Unsupported · unlisted',
+      unsupported_unknown_action: 'Unsupported · unknown_action',
+      retained: 'Preserve earlier carts'
+    };
+    const examples = add(panel, 'select', '');
+    examples.id = 'input';
+    examples.setAttribute('aria-label', 'Select input');
+    spec.amounts.forEach((x, i) => add(examples, 'option', 'Input ' + x + '  →  Expected ' + spec.expected[i]).value = i);
+    const rounds = add(panel, 'select', '');
+    rounds.id = 'round';
+    rounds.setAttribute('aria-label', 'Select round');
+    for (const n of [1, 2]) add(rounds, 'option', 'Round ' + n).value = n;
+    const {
+      firstFail
+    } = side;
+    const jump = firstFail && add(panel, 'button', 'First failure · input ' + spec.amounts[firstFail.index] + ' · round ' + firstFail.round);
+    const wrap = add(panel, 'div', '', 'scroll');
+    function openFailure() {
+      examples.value = String(firstFail?.index ?? 0);
+      rounds.value = String(firstFail?.round ?? 1);
+      table();
+    }
+    if (jump) jump.onclick = () => {
+      openFailure();
+      $('failure')?.focus();
+    };
+    function table() {
+      wrap.replaceChildren();
+      const table = add(wrap, 'table', '');
+      const tr = add(table, 'tr', '');
+      for (const col of ['Check', 'Original', 'Candidate']) add(tr, 'th', col);
+      for (const key of checks) {
+        const row = add(table, 'tr', '');
+        add(row, 'th', labels[key] || key).setAttribute('scope', 'row');
+        for (const name of ['original', t.name]) {
+          const entry = sides.get(name).entries.get(ReportView.coordinate(rounds.value, examples.value, key));
+          const ok = entry?.status === 'pass',
+            fail = entry?.status === 'fail';
+          const cell = add(row, 'td', ok ? 'Pass' : fail ? 'Fail' : entry?.status === 'error' ? 'Execution error' : 'Unavailable', ok ? 'good' : fail ? 'bad' : '');
+          if (entry && entry === firstFail) {
+            cell.id = 'failure';
+            cell.tabIndex = -1;
+          }
+          if (fail) comparison(cell, entry);
+          if (entry && 'actual' in entry) {
+            if (entry.termination) {
+              const stop = entry.termination;
+              const note = r.run.differences?.[name]?.[[entry.round, entry.index, key].join('/')];
+              add(cell, 'small', note || 'Invalid return at application ' + stop.application + ' (' + stop.op + ')');
+              const details = add(cell, 'details', '');
+              add(details, 'summary', 'Stopped after ' + stop.application + ' of ' + (r.bundle.scenarios?.[key] || r.bundle.classic?.[key])?.length + ' calls');
+              add(details, 'pre', JSON.stringify({
+                termination: stop,
+                observed: entry.actual
+              }, null, 2));
+              continue;
+            }
+            const calls = r.bundle.scenarios?.[key];
+            if (calls) {
+              const note = r.run.differences?.[name]?.[[entry.round, entry.index, key].join('/')];
+              if (note) add(cell, 'small', note);
+              const details = add(cell, 'details', '');
+              add(details, 'summary', calls.length + ' calls');
+              details.ontoggle = () => {
+                if (details.open && details.children.length === 1) add(details, 'pre', JSON.stringify(calls.map((call, i) => ({
+                  call,
+                  actual: entry.actual?.[i],
+                  expected: entry.expected?.[i]
+                })), null, 2));
+              };
+              continue;
+            }
+            const actual = entry.actual;
+            if (key !== 'retries' && !fail) {
+              const value = Array.isArray(actual) ? actual.map(describe).join(' → ') : describe(actual);
+              add(cell, 'small', 'Observed · ' + value);
+            }
+            if (fail && Array.isArray(actual)) {
+              const history = add(cell, 'details', '');
+              add(history, 'summary', 'Full comparison');
+              history.ontoggle = () => {
+                if (history.open && history.children.length === 1) add(history, 'pre', JSON.stringify({
+                  expected: entry.expected,
+                  observed: actual
+                }, null, 2));
+              };
+            }
+          }
+        }
+      }
+    }
+    examples.onchange = rounds.onchange = table;
+    openFailure();
+    add(panel, 'p', 'The weak check compares totals only. Full checks also verify the applied flag.', 'hint');
+    if (r.bundle.scenarios) add(panel, 'p', 'A call must leave its input and earlier results unchanged. Replays of the same cart or an equivalent copy must agree. Unsupported operations preserve both fields. Open a history to compare each call with its expected state.', 'hint');
+  }
+  for (const t of r.results) {
+    const b = add(tabs, 'button', t.filename || t.name);
+    b.onclick = () => choose(t);
+    b.setAttribute('aria-controls', 'candidate');
+    b.setAttribute('aria-label', (t.filename || t.name) + ' · ' + t.verdict);
+    b.setAttribute('data-verdict', t.verdict);
+  }
+  choose(r.results.find(t => t.name === 'late') || r.results[0]);
+  const detail = add(view, 'details', '');
+  add(detail, 'summary', 'Frozen tests and run details');
+  add(detail, 'pre', JSON.stringify({
+    run: r.runId,
+    time: r.run.time,
+    frozen: r.id,
+    draft: r.draftId,
+    reviewer: r.reviewer,
+    contract: spec,
+    classic: r.bundle.classic,
+    scenarios: r.bundle.scenarios
+  }, null, 2) + '\n' + (r.bundle.harness || 'Harness unavailable'));
+}
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const res = await fetch('/api/cart', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        amount: Number($('amount').value)
+      })
+    });
+    if (!res.ok) throw Error();
+    const v = await res.json();
+    $('live').textContent = 'First ₹' + v.first + (v.applied ? ' (applied)' : '') + ' → Repeat ₹' + v.second + ' · Expected ₹' + v.expected;
+  } catch {
+    $('live').textContent = 'Check your amount and connection.';
+  }
 };
-try{
- const runs=await (await fetch('/api/runs')).json();
- if(!runs.length){$('view').textContent='Run npm run showcase and refresh.';return}
- runs.forEach((r,i)=>add($('pick'),'option',r.bundle.kind+' · '+(r.example?'Sample':r.reviewer)+' · '+r.results.length+' patches · '+(r.runId||r.id).slice(0,8)).value=i);
- $('pick').onchange=()=>draw(runs[$('pick').value]);draw(runs[0]);
-}catch(e){$('view').textContent='Could not load verification records.';throw e}
-})();
+startDashboard(draw);
 </script></body></html>

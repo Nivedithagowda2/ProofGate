@@ -18,6 +18,8 @@ The comparison extracts the original predictions and dataset labels from the sep
 
 ## Engineering trail
 
+For the local dashboard changes, see the [selection and API guide](../docs/dashboard-reliability.md), [nine-report transfer comparison](performance/after/COMPARISON.md) and [validation scope](performance/after/VALIDATION.md). These checks cover the development workspace. The public deployment has its own history.
+
 | Stage | Evidence |
 |---|---|
 | Understand | [Problem and acceptance goals](PLAN.md) |

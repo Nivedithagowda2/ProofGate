@@ -1,0 +1,1236 @@
+{
+  "revision": "46d4610b6e67af1ed5367e7b9b234d5d3a3078f5",
+  "capturedAt": "2026-12-29T16:34:20.601Z",
+  "environment": {
+    "os": "Windows 11 Home Single Language",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "availableParallelism": 12,
+    "totalMemoryBytes": 16852557824,
+    "npmCi": {
+      "exitCode": 0,
+      "packagesAdded": 346,
+      "elapsedSecondsPrintedByNpm": 17
+    },
+    "initialGitStatus": [],
+    "dependencies": {
+      "ajv": "8.20.0",
+      "express": "5.3.0",
+      "jest": "30.5.2"
+    },
+    "requiredNode": ">=22"
+  },
+  "method": {
+    "transport": "HTTP/1.1 IPv4 loopback, fresh socket per request, Accept-Encoding identity",
+    "elapsed": "Separate Node client performance.now() immediately before http.get through end of response body, excluding client JSON parsing",
+    "server": "Unmodified Express app required into a dedicated Node process, default discovery directories, ephemeral loopback port",
+    "warmupCount": 3,
+    "measuredCount": 15,
+    "percentile": "Nearest rank, ceil(0.95 * 15) = 15",
+    "memory": "Server process.memoryUsage sampled on parent processing client completion notices, before request series and after series. Samples may overlap following request. Measurement-process overhead is included. Peak and GC behavior unmeasured."
+  },
+  "availableRuns": 9,
+  "uncompressedResponseBytes": 5032621,
+  "requests": [
+    {
+      "ordinal": 1,
+      "phase": "warmup",
+      "bytes": 5032621,
+      "ms": 126.8075,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 76484608,
+        "heapTotal": 29040640,
+        "heapUsed": 9701616,
+        "external": 7471313,
+        "arrayBuffers": 5063920
+      }
+    },
+    {
+      "ordinal": 2,
+      "phase": "warmup",
+      "bytes": 5032621,
+      "ms": 100.25070000000005,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 96305152,
+        "heapTotal": 56684544,
+        "heapUsed": 29032824,
+        "external": 12503944,
+        "arrayBuffers": 10096551
+      }
+    },
+    {
+      "ordinal": 3,
+      "phase": "warmup",
+      "bytes": 5032621,
+      "ms": 101.40879999999999,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 86339584,
+        "heapTotal": 80683008,
+        "heapUsed": 9754248,
+        "external": 2438702,
+        "arrayBuffers": 31309
+      }
+    },
+    {
+      "ordinal": 4,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 96.99060000000009,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 115011584,
+        "heapTotal": 104468480,
+        "heapUsed": 42032656,
+        "external": 7471431,
+        "arrayBuffers": 5064038
+      }
+    },
+    {
+      "ordinal": 5,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 102.83420000000001,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 113958912,
+        "heapTotal": 103247872,
+        "heapUsed": 40769312,
+        "external": 7471325,
+        "arrayBuffers": 5063932
+      }
+    },
+    {
+      "ordinal": 6,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 99.64670000000001,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114352128,
+        "heapTotal": 103247872,
+        "heapUsed": 40843224,
+        "external": 7471324,
+        "arrayBuffers": 5063931
+      }
+    },
+    {
+      "ordinal": 7,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 98.55599999999993,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114384896,
+        "heapTotal": 103510016,
+        "heapUsed": 40902512,
+        "external": 7471324,
+        "arrayBuffers": 5063931
+      }
+    },
+    {
+      "ordinal": 8,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 98.15070000000003,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114487296,
+        "heapTotal": 103510016,
+        "heapUsed": 40908184,
+        "external": 7471324,
+        "arrayBuffers": 5063931
+      }
+    },
+    {
+      "ordinal": 9,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 94.88709999999992,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 119648256,
+        "heapTotal": 103510016,
+        "heapUsed": 41074744,
+        "external": 12503945,
+        "arrayBuffers": 10096552
+      }
+    },
+    {
+      "ordinal": 10,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 95.72079999999983,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114561024,
+        "heapTotal": 103510016,
+        "heapUsed": 41124592,
+        "external": 7471325,
+        "arrayBuffers": 5063932
+      }
+    },
+    {
+      "ordinal": 11,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 93.44089999999983,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114556928,
+        "heapTotal": 103510016,
+        "heapUsed": 41112600,
+        "external": 7471325,
+        "arrayBuffers": 5063932
+      }
+    },
+    {
+      "ordinal": 12,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 93.22170000000006,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114589696,
+        "heapTotal": 103510016,
+        "heapUsed": 41130552,
+        "external": 7471325,
+        "arrayBuffers": 5063932
+      }
+    },
+    {
+      "ordinal": 13,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 93.77260000000001,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114606080,
+        "heapTotal": 103510016,
+        "heapUsed": 41109856,
+        "external": 7471325,
+        "arrayBuffers": 5063932
+      }
+    },
+    {
+      "ordinal": 14,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 94.91769999999997,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114606080,
+        "heapTotal": 103510016,
+        "heapUsed": 41149536,
+        "external": 7471325,
+        "arrayBuffers": 5063932
+      }
+    },
+    {
+      "ordinal": 15,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 114.29449999999997,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114597888,
+        "heapTotal": 103510016,
+        "heapUsed": 41156648,
+        "external": 7471326,
+        "arrayBuffers": 5063933
+      }
+    },
+    {
+      "ordinal": 16,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 93.98360000000002,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114597888,
+        "heapTotal": 103510016,
+        "heapUsed": 41163088,
+        "external": 7471325,
+        "arrayBuffers": 5063932
+      }
+    },
+    {
+      "ordinal": 17,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 93.36599999999999,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114597888,
+        "heapTotal": 103510016,
+        "heapUsed": 41203576,
+        "external": 7471325,
+        "arrayBuffers": 5063932
+      }
+    },
+    {
+      "ordinal": 18,
+      "phase": "measured",
+      "bytes": 5032621,
+      "ms": 94.35259999999971,
+      "status": 200,
+      "contentEncoding": null,
+      "serverMemoryBytes": {
+        "rss": 114597888,
+        "heapTotal": 103510016,
+        "heapUsed": 41147784,
+        "external": 7471325,
+        "arrayBuffers": 5063932
+      }
+    }
+  ],
+  "durationMs": {
+    "min": 93.22170000000006,
+    "median": 94.91769999999997,
+    "p95": 114.29449999999997,
+    "max": 114.29449999999997
+  },
+  "serverMemoryBytes": {
+    "before": {
+      "rss": 61321216,
+      "heapTotal": 20389888,
+      "heapUsed": 11611928,
+      "external": 2338812,
+      "arrayBuffers": 31231
+    },
+    "after": {
+      "rss": 111992832,
+      "heapTotal": 94371840,
+      "heapUsed": 23722840,
+      "external": 7496720,
+      "arrayBuffers": 5089327
+    }
+  },
+  "perReport": [
+    {
+      "file": "evidence/v3/run-d6ac7c45a9e3d8908ed0e68f32abf78e1a2b76ed2c6bc3cb6535a40b4c82c442.json",
+      "fileBytes": 11696425,
+      "compactBytes": 3955489,
+      "runId": "7b25e532-51bd-48e4-aad5-80c01f5c498e",
+      "kind": "coupon",
+      "timestamp": "2026-12-24T18:19:09.285Z",
+      "reviewer": "Niveditha",
+      "approvalStatus": "reviewed",
+      "candidateCount": 5,
+      "verdictSummary": {
+        "Blocked": 3,
+        "Checks passed": 1,
+        "Inconclusive": 1
+      },
+      "checks": 15,
+      "firstCandidate": {
+        "name": "late",
+        "filename": "late.js",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "category": "behavior",
+        "reason": "Application 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}",
+        "diagnostics": {
+          "baseline": {
+            "code": "reproduced",
+            "reason": "Repeat defect reproduced on original."
+          },
+          "candidate": {
+            "code": "assertion_failure",
+            "category": "behavior",
+            "reason": "Application 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}"
+          }
+        },
+        "weak": true
+      }
+    },
+    {
+      "file": "evidence/v3/run-9b74bef1f3af839355765737bb0e100e340afaa1ff8d785e228e984e93ae5e8b.json",
+      "fileBytes": 402707,
+      "compactBytes": 157408,
+      "runId": "e16b67d1-3fcd-465b-854e-96ec33f91b96",
+      "kind": "coupon",
+      "timestamp": "2026-12-23T15:11:54.403Z",
+      "reviewer": "Niveditha",
+      "approvalStatus": "reviewed",
+      "candidateCount": 5,
+      "verdictSummary": {
+        "Blocked": 3,
+        "Checks passed": 1,
+        "Inconclusive": 1
+      },
+      "checks": null,
+      "firstCandidate": {
+        "name": "late",
+        "filename": "late.js",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Application 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}",
+        "weak": true
+      }
+    },
+    {
+      "file": "evidence/v3/run-1395c2c616da8bcb94d413c3cd43732383204f546ccbef977f98c0a90a8999ab.json",
+      "fileBytes": 402708,
+      "compactBytes": 157409,
+      "runId": "72d06c23-8f6a-408c-842d-b2d6a6134ee2",
+      "kind": "coupon",
+      "timestamp": "2026-12-23T14:48:00.548Z",
+      "reviewer": null,
+      "approvalStatus": "sample",
+      "candidateCount": 5,
+      "verdictSummary": {
+        "Blocked": 3,
+        "Checks passed": 1,
+        "Inconclusive": 1
+      },
+      "checks": null,
+      "firstCandidate": {
+        "name": "late",
+        "filename": "late.js",
+        "verdict": "Blocked",
+        "code": "assertion_failure",
+        "reason": "Application 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}",
+        "weak": true
+      }
+    },
+    {
+      "file": "evidence/approved/run-04ef7e7ff3db279dc3c662fa065d14062170c41228ec3881fecc872458f3a13e.json",
+      "fileBytes": 407445,
+      "compactBytes": 185762,
+      "runId": "efde6ad0-055f-484e-8fb5-866f168ae810",
+      "kind": "coupon",
+      "timestamp": "2026-12-23T14:39:45.345Z",
+      "reviewer": "Niveditha",
+      "approvalStatus": "reviewed",
+      "candidateCount": 12,
+      "verdictSummary": {
+        "Checks passed": 2,
+        "Blocked": 9,
+        "Inconclusive": 1
+      },
+      "checks": null,
+      "firstCandidate": {
+        "name": "correct",
+        "filename": "correct.js",
+        "verdict": "Checks passed",
+        "code": "passed",
+        "reason": "Repeat defect reproduced on original. All required candidate checks passed twice.",
+        "weak": true
+      }
+    },
+    {
+      "file": "evidence/sample/run-072af505884c12b8fbb02d4989a355143b701240fed53425e63fb8007fbbb7ee.json",
+      "fileBytes": 131193,
+      "compactBytes": 115959,
+      "runId": "00bdbc736b95f81ea7e7b9a543f132ff992172f78217d6f992af6a245c56ea8b",
+      "kind": "stock",
+      "timestamp": "2026-12-21T17:36:10.823Z",
+      "reviewer": null,
+      "approvalStatus": "sample",
+      "candidateCount": 4,
+      "verdictSummary": {
+        "Blocked": 2,
+        "Checks passed": 1,
+        "Inconclusive": 1
+      },
+      "checks": null,
+      "firstCandidate": {
+        "name": "disabled",
+        "verdict": "Blocked",
+        "reason": "Failed first check on example 1",
+        "weak": true
+      }
+    },
+    {
+      "file": "evidence/sample/run-fc75dec92e66471ef244dcdcc94e60d5fd535965bba48502dc3f00ce4adb245e.json",
+      "fileBytes": 131306,
+      "compactBytes": 116072,
+      "runId": "9730d4d773ebc7e08b3148903abc8f90a274cbaa3a5871a66077fd888faf85d6",
+      "kind": "points",
+      "timestamp": "2026-12-21T17:36:08.220Z",
+      "reviewer": null,
+      "approvalStatus": "sample",
+      "candidateCount": 4,
+      "verdictSummary": {
+        "Blocked": 2,
+        "Checks passed": 1,
+        "Inconclusive": 1
+      },
+      "checks": null,
+      "firstCandidate": {
+        "name": "disabled",
+        "verdict": "Blocked",
+        "reason": "Failed first check on example 1",
+        "weak": true
+      }
+    },
+    {
+      "file": "evidence/sample/run-d3dda94c0bcf5553b758291b30023684e961a8d0a06732bc782bfe7fd8139121.json",
+      "fileBytes": 131356,
+      "compactBytes": 116122,
+      "runId": "960af40c1a8aeca70f8d7b5871540f507e2fc408065bf899dccce0f559d0b6bb",
+      "kind": "shipping",
+      "timestamp": "2026-12-21T17:36:05.628Z",
+      "reviewer": null,
+      "approvalStatus": "sample",
+      "candidateCount": 4,
+      "verdictSummary": {
+        "Blocked": 2,
+        "Checks passed": 1,
+        "Inconclusive": 1
+      },
+      "checks": null,
+      "firstCandidate": {
+        "name": "disabled",
+        "verdict": "Blocked",
+        "reason": "Failed first check on example 1",
+        "weak": true
+      }
+    },
+    {
+      "file": "evidence/sample/run-924f3ba58014e8a054e9b932869b2d8fdfdfd6f3e80dfdc21d228531734566aa.json",
+      "fileBytes": 127389,
+      "compactBytes": 112203,
+      "runId": "46029c85966a4605a148c1b6ce53618668ea218383560f5891f2d4997e2f5bfa",
+      "kind": "voucher",
+      "timestamp": "2026-12-21T17:36:02.897Z",
+      "reviewer": null,
+      "approvalStatus": "sample",
+      "candidateCount": 4,
+      "verdictSummary": {
+        "Blocked": 2,
+        "Checks passed": 1,
+        "Inconclusive": 1
+      },
+      "checks": null,
+      "firstCandidate": {
+        "name": "disabled",
+        "verdict": "Blocked",
+        "reason": "Failed first check on example 1",
+        "weak": true
+      }
+    },
+    {
+      "file": "evidence/sample/run-20ca7a666ca557536f1a9f180fbb8e56e57c3ca589762e525bb8e89b0687d1c6.json",
+      "fileBytes": 131421,
+      "compactBytes": 116187,
+      "runId": "972a61a983d2221d2265cca186000352399003ca2398023621eed4ef6d7b041c",
+      "kind": "coupon",
+      "timestamp": "2026-12-21T17:36:00.147Z",
+      "reviewer": null,
+      "approvalStatus": "sample",
+      "candidateCount": 4,
+      "verdictSummary": {
+        "Blocked": 2,
+        "Checks passed": 1,
+        "Inconclusive": 1
+      },
+      "checks": null,
+      "firstCandidate": {
+        "name": "disabled",
+        "verdict": "Blocked",
+        "reason": "Failed first check on example 1",
+        "weak": true
+      }
+    }
+  ],
+  "largestCompactReportBytes": 3955489,
+  "repeatedWorkProbe": {
+    "requests": 2,
+    "directoryScans": 8,
+    "reads": [
+      "evidence/approved/run-04ef7e7ff3db279dc3c662fa065d14062170c41228ec3881fecc872458f3a13e.json",
+      "evidence/v3/run-1395c2c616da8bcb94d413c3cd43732383204f546ccbef977f98c0a90a8999ab.json",
+      "evidence/v3/run-9b74bef1f3af839355765737bb0e100e340afaa1ff8d785e228e984e93ae5e8b.json",
+      "evidence/v3/run-d6ac7c45a9e3d8908ed0e68f32abf78e1a2b76ed2c6bc3cb6535a40b4c82c442.json",
+      "evidence/sample/run-072af505884c12b8fbb02d4989a355143b701240fed53425e63fb8007fbbb7ee.json",
+      "evidence/sample/run-20ca7a666ca557536f1a9f180fbb8e56e57c3ca589762e525bb8e89b0687d1c6.json",
+      "evidence/sample/run-924f3ba58014e8a054e9b932869b2d8fdfdfd6f3e80dfdc21d228531734566aa.json",
+      "evidence/sample/run-d3dda94c0bcf5553b758291b30023684e961a8d0a06732bc782bfe7fd8139121.json",
+      "evidence/sample/run-fc75dec92e66471ef244dcdcc94e60d5fd535965bba48502dc3f00ce4adb245e.json",
+      "evidence/approved/run-04ef7e7ff3db279dc3c662fa065d14062170c41228ec3881fecc872458f3a13e.json",
+      "evidence/v3/run-1395c2c616da8bcb94d413c3cd43732383204f546ccbef977f98c0a90a8999ab.json",
+      "evidence/v3/run-9b74bef1f3af839355765737bb0e100e340afaa1ff8d785e228e984e93ae5e8b.json",
+      "evidence/v3/run-d6ac7c45a9e3d8908ed0e68f32abf78e1a2b76ed2c6bc3cb6535a40b4c82c442.json",
+      "evidence/sample/run-072af505884c12b8fbb02d4989a355143b701240fed53425e63fb8007fbbb7ee.json",
+      "evidence/sample/run-20ca7a666ca557536f1a9f180fbb8e56e57c3ca589762e525bb8e89b0687d1c6.json",
+      "evidence/sample/run-924f3ba58014e8a054e9b932869b2d8fdfdfd6f3e80dfdc21d228531734566aa.json",
+      "evidence/sample/run-d3dda94c0bcf5553b758291b30023684e961a8d0a06732bc782bfe7fd8139121.json",
+      "evidence/sample/run-fc75dec92e66471ef244dcdcc94e60d5fd535965bba48502dc3f00ce4adb245e.json"
+    ],
+    "parseCalls": 18
+  },
+  "projection": {
+    "projectedBytes": 2250,
+    "reductionPercent": 99.95529168598232,
+    "defaultDetailBytes": 3955489,
+    "listingPlusDefaultDetailBytes": 3957739,
+    "listingPlusDetailMinBytes": 114453,
+    "listingPlusDetailMaxBytes": 3957739,
+    "listingPlusAllDetailsBytes": 5034861,
+    "records": [
+      {
+        "runId": "7b25e532-51bd-48e4-aad5-80c01f5c498e",
+        "kind": "coupon",
+        "timestamp": "2026-12-24T18:19:09.285Z",
+        "reviewer": "Niveditha",
+        "approvalStatus": "reviewed",
+        "candidateCount": 5,
+        "verdictSummary": {
+          "Blocked": 3,
+          "Checks passed": 1,
+          "Inconclusive": 1
+        }
+      },
+      {
+        "runId": "e16b67d1-3fcd-465b-854e-96ec33f91b96",
+        "kind": "coupon",
+        "timestamp": "2026-12-23T15:11:54.403Z",
+        "reviewer": "Niveditha",
+        "approvalStatus": "reviewed",
+        "candidateCount": 5,
+        "verdictSummary": {
+          "Blocked": 3,
+          "Checks passed": 1,
+          "Inconclusive": 1
+        }
+      },
+      {
+        "runId": "72d06c23-8f6a-408c-842d-b2d6a6134ee2",
+        "kind": "coupon",
+        "timestamp": "2026-12-23T14:48:00.548Z",
+        "reviewer": null,
+        "approvalStatus": "sample",
+        "candidateCount": 5,
+        "verdictSummary": {
+          "Blocked": 3,
+          "Checks passed": 1,
+          "Inconclusive": 1
+        }
+      },
+      {
+        "runId": "efde6ad0-055f-484e-8fb5-866f168ae810",
+        "kind": "coupon",
+        "timestamp": "2026-12-23T14:39:45.345Z",
+        "reviewer": "Niveditha",
+        "approvalStatus": "reviewed",
+        "candidateCount": 12,
+        "verdictSummary": {
+          "Checks passed": 2,
+          "Blocked": 9,
+          "Inconclusive": 1
+        }
+      },
+      {
+        "runId": "00bdbc736b95f81ea7e7b9a543f132ff992172f78217d6f992af6a245c56ea8b",
+        "kind": "stock",
+        "timestamp": "2026-12-21T17:36:10.823Z",
+        "reviewer": null,
+        "approvalStatus": "sample",
+        "candidateCount": 4,
+        "verdictSummary": {
+          "Blocked": 2,
+          "Checks passed": 1,
+          "Inconclusive": 1
+        }
+      },
+      {
+        "runId": "9730d4d773ebc7e08b3148903abc8f90a274cbaa3a5871a66077fd888faf85d6",
+        "kind": "points",
+        "timestamp": "2026-12-21T17:36:08.220Z",
+        "reviewer": null,
+        "approvalStatus": "sample",
+        "candidateCount": 4,
+        "verdictSummary": {
+          "Blocked": 2,
+          "Checks passed": 1,
+          "Inconclusive": 1
+        }
+      },
+      {
+        "runId": "960af40c1a8aeca70f8d7b5871540f507e2fc408065bf899dccce0f559d0b6bb",
+        "kind": "shipping",
+        "timestamp": "2026-12-21T17:36:05.628Z",
+        "reviewer": null,
+        "approvalStatus": "sample",
+        "candidateCount": 4,
+        "verdictSummary": {
+          "Blocked": 2,
+          "Checks passed": 1,
+          "Inconclusive": 1
+        }
+      },
+      {
+        "runId": "46029c85966a4605a148c1b6ce53618668ea218383560f5891f2d4997e2f5bfa",
+        "kind": "voucher",
+        "timestamp": "2026-12-21T17:36:02.897Z",
+        "reviewer": null,
+        "approvalStatus": "sample",
+        "candidateCount": 4,
+        "verdictSummary": {
+          "Blocked": 2,
+          "Checks passed": 1,
+          "Inconclusive": 1
+        }
+      },
+      {
+        "runId": "972a61a983d2221d2265cca186000352399003ca2398023621eed4ef6d7b041c",
+        "kind": "coupon",
+        "timestamp": "2026-12-21T17:36:00.147Z",
+        "reviewer": null,
+        "approvalStatus": "sample",
+        "candidateCount": 4,
+        "verdictSummary": {
+          "Blocked": 2,
+          "Checks passed": 1,
+          "Inconclusive": 1
+        }
+      }
+    ],
+    "listingPlusDefaultDetailReductionPercent": 21.3582942168703,
+    "interpretation": "In-memory UTF-8 JSON body sizes only. No alternative endpoint or speed estimate. Legacy records use frozen ID as the display fallback."
+  },
+  "browser": {
+    "version": "Edg/159.0.4402.78",
+    "method": "Installed headless Microsoft Edge via CDP, local default UI and temporary synthetic discovery directories, DOM observations and JSON download",
+    "layout": [
+      {
+        "requestedWidth": 1440,
+        "mobile": false,
+        "viewport": [
+          1440,
+          900
+        ],
+        "documentWidth": 1425,
+        "options": [
+          "coupon · Niveditha · 5 patches · 7b25e532",
+          "coupon · Niveditha · 5 patches · e16b67d1",
+          "coupon · Sample · 5 patches · 72d06c23",
+          "coupon · Niveditha · 12 patches · efde6ad0",
+          "stock · Sample · 4 patches · 00bdbc73",
+          "points · Sample · 4 patches · 9730d4d7",
+          "shipping · Sample · 4 patches · 960af40c",
+          "voucher · Sample · 4 patches · 46029c85",
+          "coupon · Sample · 4 patches · 972a61a9"
+        ],
+        "title": "Patch review",
+        "banner": "V3 · Reviewed by Niveditha\nDoes the discount apply exactly once?\n\nRound the final total to whole rupees, half up. Apply once per cart, including zero (return value 0 and applied true). Preserve value and applied on invalid coupon requests and all coupon retries, including after JSON reconstruction. Other carts must remain unchanged. Exercise 20 consecutive valid applications including use 11. Never mutate supplied states or earlier results. Replaying the unchanged original coupon request by reference or equivalent copy must yield equivalent results. Operations outside coupon, voucher, shipping, points and stock preserve state for either validity flag before and after redemption. · 20 inputs · 2 rounds\n\n1\nChecks passed\n3\nBlocked\n1\nInconclusive\n3\nBlocked despite weak pass",
+        "selectedCandidate": "late.js",
+        "reason": "Application 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}",
+        "tableWidth": [
+          769,
+          769
+        ],
+        "candidateWidth": [
+          205,
+          205
+        ],
+        "tableText": "Check\tOriginal\tCandidate\nInvalid request\tPass\n1000 (unused)\n\tPass\n1000 (unused)\n\nRepeat only\tFail\n810\n\tPass\n900\n\nFirst use\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nSecond use\tFail\n810 (applied)\n\tPass\n900 (applied)\n\nUses 1–20\tFail\n900 (applied) → 810 (applied) → 729 (applied) → 656 (applied) → 590 (applied) → 531 (applied) → 478 (applied) → 430 (applied) → 387 (applied) → 348 (applied) → 313 (applied) → 282 (applied) → 254 (applied) → 229 (applied) → 206 (applied) → 185 (applied) → 167 (applied) → 150 (applied) → 135 (applied) → 122 (applied)\n\tFail\n900 (applied) → 900 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied)\n\nNew cart\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nJSON retry\tFail\n810 (applied)\n\tPass\n900 (applied)\n\nInvalid after use\tFail\n900 (applied) → 900 (applied) → 900 (applied) → 810 (applied)\n\tPass\n900 (applied) → 900 (applied) → 900 (applied) → 900 (applied)\n\nInterleaved carts\tFail\n900 (applied) → 900 (applied) → 1800 (applied) → 810 (applied) → 1800 (applied) → 810 (applied) → 1620 (applied)\n\tPass\n900 (applied) → 900 (applied) → 1800 (applied) → 900 (applied) → 1800 (applied) → 900 (applied) → 1800 (applied)\n\nInput mutation\tFail\nWrong coupon total at call 4 (coupon, valid=true, usedA), result expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n4 calls\n\tPass\n4 calls\n\nReplay valid coupon\tPass\n4 calls\n\tPass\n4 calls\n\nReplay invalid coupon\tPass\n4 calls\n\tPass\n4 calls\n\nUnsupported · unlisted\tFail\nWrong coupon total at call 6 (coupon, valid=true, usedA), result expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n6 calls\n\tFail\nUnsupported operation changed state at call 1 (unlisted, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}\n6 calls\n\nUnsupported · unknown_action\tFail\nWrong coupon total at call 6 (coupon, valid=true, usedA), result expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n6 calls\n\tFail\nUnsupported operation changed state at call 1 (unknown_action, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}\n6 calls\n\nPreserve earlier carts\tFail\nWrong coupon total at call 6 (coupon, valid=true, usedB), result expected {\"value\":1800,\"applied\":true}, received {\"value\":1620,\"applied\":true}\n7 calls\n\tFail\nUnsupported operation changed state at call 2 (unlisted, valid=true, b), result expected {\"value\":2000,\"applied\":false}, received {\"value\":1800,\"applied\":true}\n7 calls",
+        "study": "COUPON STUDY · 30 SYNTHETIC PATCHES\nWhich defects did the tests catch?\n\nOn first evaluation, ProofGate caught 15 more defects than the repeat-only check. Both accepted all 5 controls.\n\nDownload all 30 verdicts ↓\nRepeat only\n5 / 25\nProofGate · first evaluation\n20 / 25\nAfter fixes · same cases\n25 / 25\n\nRegression run · 20 amounts × 15 checks × 2 rounds. The five missed cases informed the fixes.",
+        "externalSummary": "External case · npm semver · 8/12 → 12/12 examples passed per round",
+        "runDetailsSummary": "Frozen tests and run details",
+        "exportDisabled": false
+      },
+      {
+        "requestedWidth": 390,
+        "mobile": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "documentWidth": 390,
+        "options": [
+          "coupon · Niveditha · 5 patches · 7b25e532",
+          "coupon · Niveditha · 5 patches · e16b67d1",
+          "coupon · Sample · 5 patches · 72d06c23",
+          "coupon · Niveditha · 12 patches · efde6ad0",
+          "stock · Sample · 4 patches · 00bdbc73",
+          "points · Sample · 4 patches · 9730d4d7",
+          "shipping · Sample · 4 patches · 960af40c",
+          "voucher · Sample · 4 patches · 46029c85",
+          "coupon · Sample · 4 patches · 972a61a9"
+        ],
+        "title": "Patch review",
+        "banner": "V3 · Reviewed by Niveditha\nDoes the discount apply exactly once?\n\nRound the final total to whole rupees, half up. Apply once per cart, including zero (return value 0 and applied true). Preserve value and applied on invalid coupon requests and all coupon retries, including after JSON reconstruction. Other carts must remain unchanged. Exercise 20 consecutive valid applications including use 11. Never mutate supplied states or earlier results. Replaying the unchanged original coupon request by reference or equivalent copy must yield equivalent results. Operations outside coupon, voucher, shipping, points and stock preserve state for either validity flag before and after redemption. · 20 inputs · 2 rounds\n\n1\nChecks passed\n3\nBlocked\n1\nInconclusive\n3\nBlocked despite weak pass",
+        "selectedCandidate": "late.js",
+        "reason": "Application 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}",
+        "tableWidth": [
+          332,
+          332
+        ],
+        "candidateWidth": [
+          332,
+          553
+        ],
+        "tableText": "Check\tOriginal\tCandidate\nInvalid request\tPass\n1000 (unused)\n\tPass\n1000 (unused)\n\nRepeat only\tFail\n810\n\tPass\n900\n\nFirst use\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nSecond use\tFail\n810 (applied)\n\tPass\n900 (applied)\n\nUses 1–20\tFail\n900 (applied) → 810 (applied) → 729 (applied) → 656 (applied) → 590 (applied) → 531 (applied) → 478 (applied) → 430 (applied) → 387 (applied) → 348 (applied) → 313 (applied) → 282 (applied) → 254 (applied) → 229 (applied) → 206 (applied) → 185 (applied) → 167 (applied) → 150 (applied) → 135 (applied) → 122 (applied)\n\tFail\n900 (applied) → 900 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied)\n\nNew cart\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nJSON retry\tFail\n810 (applied)\n\tPass\n900 (applied)\n\nInvalid after use\tFail\n900 (applied) → 900 (applied) → 900 (applied) → 810 (applied)\n\tPass\n900 (applied) → 900 (applied) → 900 (applied) → 900 (applied)\n\nInterleaved carts\tFail\n900 (applied) → 900 (applied) → 1800 (applied) → 810 (applied) → 1800 (applied) → 810 (applied) → 1620 (applied)\n\tPass\n900 (applied) → 900 (applied) → 1800 (applied) → 900 (applied) → 1800 (applied) → 900 (applied) → 1800 (applied)\n\nInput mutation\tFail\nWrong coupon total at call 4 (coupon, valid=true, usedA), result expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n4 calls\n\tPass\n4 calls\n\nReplay valid coupon\tPass\n4 calls\n\tPass\n4 calls\n\nReplay invalid coupon\tPass\n4 calls\n\tPass\n4 calls\n\nUnsupported · unlisted\tFail\nWrong coupon total at call 6 (coupon, valid=true, usedA), result expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n6 calls\n\tFail\nUnsupported operation changed state at call 1 (unlisted, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}\n6 calls\n\nUnsupported · unknown_action\tFail\nWrong coupon total at call 6 (coupon, valid=true, usedA), result expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n6 calls\n\tFail\nUnsupported operation changed state at call 1 (unknown_action, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}\n6 calls\n\nPreserve earlier carts\tFail\nWrong coupon total at call 6 (coupon, valid=true, usedB), result expected {\"value\":1800,\"applied\":true}, received {\"value\":1620,\"applied\":true}\n7 calls\n\tFail\nUnsupported operation changed state at call 2 (unlisted, valid=true, b), result expected {\"value\":2000,\"applied\":false}, received {\"value\":1800,\"applied\":true}\n7 calls",
+        "study": "COUPON STUDY · 30 SYNTHETIC PATCHES\nWhich defects did the tests catch?\n\nOn first evaluation, ProofGate caught 15 more defects than the repeat-only check. Both accepted all 5 controls.\n\nDownload all 30 verdicts ↓\nRepeat only\n5 / 25\nProofGate · first evaluation\n20 / 25\nAfter fixes · same cases\n25 / 25\n\nRegression run · 20 amounts × 15 checks × 2 rounds. The five missed cases informed the fixes.",
+        "externalSummary": "External case · npm semver · 8/12 → 12/12 examples passed per round",
+        "runDetailsSummary": "Frozen tests and run details",
+        "exportDisabled": false
+      },
+      {
+        "requestedWidth": 320,
+        "mobile": true,
+        "viewport": [
+          320,
+          800
+        ],
+        "documentWidth": 320,
+        "options": [
+          "coupon · Niveditha · 5 patches · 7b25e532",
+          "coupon · Niveditha · 5 patches · e16b67d1",
+          "coupon · Sample · 5 patches · 72d06c23",
+          "coupon · Niveditha · 12 patches · efde6ad0",
+          "stock · Sample · 4 patches · 00bdbc73",
+          "points · Sample · 4 patches · 9730d4d7",
+          "shipping · Sample · 4 patches · 960af40c",
+          "voucher · Sample · 4 patches · 46029c85",
+          "coupon · Sample · 4 patches · 972a61a9"
+        ],
+        "title": "Patch review",
+        "banner": "V3 · Reviewed by Niveditha\nDoes the discount apply exactly once?\n\nRound the final total to whole rupees, half up. Apply once per cart, including zero (return value 0 and applied true). Preserve value and applied on invalid coupon requests and all coupon retries, including after JSON reconstruction. Other carts must remain unchanged. Exercise 20 consecutive valid applications including use 11. Never mutate supplied states or earlier results. Replaying the unchanged original coupon request by reference or equivalent copy must yield equivalent results. Operations outside coupon, voucher, shipping, points and stock preserve state for either validity flag before and after redemption. · 20 inputs · 2 rounds\n\n1\nChecks passed\n3\nBlocked\n1\nInconclusive\n3\nBlocked despite weak pass",
+        "selectedCandidate": "late.js",
+        "reason": "Application 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}",
+        "tableWidth": [
+          262,
+          262
+        ],
+        "candidateWidth": [
+          262,
+          553
+        ],
+        "tableText": "Check\tOriginal\tCandidate\nInvalid request\tPass\n1000 (unused)\n\tPass\n1000 (unused)\n\nRepeat only\tFail\n810\n\tPass\n900\n\nFirst use\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nSecond use\tFail\n810 (applied)\n\tPass\n900 (applied)\n\nUses 1–20\tFail\n900 (applied) → 810 (applied) → 729 (applied) → 656 (applied) → 590 (applied) → 531 (applied) → 478 (applied) → 430 (applied) → 387 (applied) → 348 (applied) → 313 (applied) → 282 (applied) → 254 (applied) → 229 (applied) → 206 (applied) → 185 (applied) → 167 (applied) → 150 (applied) → 135 (applied) → 122 (applied)\n\tFail\n900 (applied) → 900 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied)\n\nNew cart\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nJSON retry\tFail\n810 (applied)\n\tPass\n900 (applied)\n\nInvalid after use\tFail\n900 (applied) → 900 (applied) → 900 (applied) → 810 (applied)\n\tPass\n900 (applied) → 900 (applied) → 900 (applied) → 900 (applied)\n\nInterleaved carts\tFail\n900 (applied) → 900 (applied) → 1800 (applied) → 810 (applied) → 1800 (applied) → 810 (applied) → 1620 (applied)\n\tPass\n900 (applied) → 900 (applied) → 1800 (applied) → 900 (applied) → 1800 (applied) → 900 (applied) → 1800 (applied)\n\nInput mutation\tFail\nWrong coupon total at call 4 (coupon, valid=true, usedA), result expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n4 calls\n\tPass\n4 calls\n\nReplay valid coupon\tPass\n4 calls\n\tPass\n4 calls\n\nReplay invalid coupon\tPass\n4 calls\n\tPass\n4 calls\n\nUnsupported · unlisted\tFail\nWrong coupon total at call 6 (coupon, valid=true, usedA), result expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n6 calls\n\tFail\nUnsupported operation changed state at call 1 (unlisted, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}\n6 calls\n\nUnsupported · unknown_action\tFail\nWrong coupon total at call 6 (coupon, valid=true, usedA), result expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n6 calls\n\tFail\nUnsupported operation changed state at call 1 (unknown_action, valid=true, a), result expected {\"value\":1000,\"applied\":false}, received {\"value\":900,\"applied\":true}\n6 calls\n\nPreserve earlier carts\tFail\nWrong coupon total at call 6 (coupon, valid=true, usedB), result expected {\"value\":1800,\"applied\":true}, received {\"value\":1620,\"applied\":true}\n7 calls\n\tFail\nUnsupported operation changed state at call 2 (unlisted, valid=true, b), result expected {\"value\":2000,\"applied\":false}, received {\"value\":1800,\"applied\":true}\n7 calls",
+        "study": "COUPON STUDY · 30 SYNTHETIC PATCHES\nWhich defects did the tests catch?\n\nOn first evaluation, ProofGate caught 15 more defects than the repeat-only check. Both accepted all 5 controls.\n\nDownload all 30 verdicts ↓\nRepeat only\n5 / 25\nProofGate · first evaluation\n20 / 25\nAfter fixes · same cases\n25 / 25\n\nRegression run · 20 amounts × 15 checks × 2 rounds. The five missed cases informed the fixes.",
+        "externalSummary": "External case · npm semver · 8/12 → 12/12 examples passed per round",
+        "runDetailsSummary": "Frozen tests and run details",
+        "exportDisabled": false
+      }
+    ],
+    "flow": {
+      "original": 0,
+      "disabled": {
+        "verdict": "Blocked",
+        "reason": "Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}",
+        "panel": "Blocked\nWeak repeat check · Pass\ndisabled.js\n\nThe total stayed the same on retry, but another requirement failed.\n\nFailed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}\n\nOriginal · Repeat defect reproduced on original.\n\nCandidate · Failed first on example 1. Expected {\"value\":900,\"applied\":true}, received {\"value\":1000,\"applied\":false}\n\nBehavioral contract failure observed in both rounds.\n\nInput 1000 → Expected 900\nInput 2000 → Expected 1800\nInput 750 → Expected 675\nInput 125 → Expected 113\nInput 1 → Expected 1\nInput 5 → Expected 5\nInput 14 → Expected 13\nInput 16 → Expected 14\nInput 99 → Expected 89\nInput 101 → Expected 91\nInput 555 → Expected 500\nInput 999 → Expected 899\nInput 6 → Expected 5\nInput 15 → Expected 14\nInput 9007199254740985 → Expected 8106479329266887\nInput 9007199254740986 → Expected 8106479329266887\nInput 9007199254740991 → Expected 8106479329266892\nInput 0 → Expected 0\nInput 4 → Expected 4\nInput 9007199254740984 → Expected 8106479329266886\nRound 1\nRound 2\nCheck\tOriginal\tCandidate\nInvalid request\tPass\n1000 (unused)\n\tPass\n1000 (unused)\n\nRepeat only\tFail\n810\n\tPass\n1000\n\nFirst use\tPass\n900 (applied)\n\tFail\n1000 (unused)\n\nSecond use\tFail\n810 (applied)\n\tFail\n1000 (unused)\n\nUses 1–20\tFail\n900 (applied) → 810 (applied) → 729 (applied) → 656 (applied) → 590 (applied) → 531 (applied) → 478 (applied) → 430 (applied) → 387 (applied) → 348 (applied) → 313 (applied) → 282 (applied) → 254 (applied) → 229 (applied) → 206 (applied) → 185 (applied) → 167 (applied) → 150 (applied) → 135 (applied) → 122 (applied)\n\tFail\n1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused) → 1000 (unused)\n\nNew cart\tPass\n900 (applied)\n\tFail\n1000 (unused)\n\nJSON retry\tFail\n810 (applied)\n\tFail\n1000 (unused)\n\nInvalid after use\tFail\n900 (applied) → 900 (applied) → 900 (applied) → 810 (applied)\n\tFa"
+      },
+      "idLine": "  \"run\": \"7b25e532-51bd-48e4-aad5-80c01f5c498e\",",
+      "selectedOption": "coupon · Niveditha · 5 patches · e16b67d1",
+      "external": "External case · npm semver · 8/12 → 12/12 examples passed per round\n\nShould ~1.2.* accept 1.2.0-rc when prereleases are enabled? Both versions accept stable 1.2.0. Only 7.8.6 accepts the prerelease in this comparison.\n\nVersion 6.3.2 missed four examples. Version 7.8.6 passed all twelve. Two rounds produced 48 observations of one issue across two major versions.\n\nThis archived replay is separate from the coupon benchmark and approval process. It does not isolate a single upstream commit.\n\nDownload 48 observations · Upstream change",
+      "download": {
+        "name": "proofgate-e16b67d1-3fcd-465b-854e-96ec33f91b96.json",
+        "runId": "e16b67d1-3fcd-465b-854e-96ec33f91b96",
+        "exactParsedReportMatch": true
+      }
+    },
+    "reliability": {
+      "empty": {
+        "status": 200,
+        "ids": [],
+        "reviewers": [],
+        "ui": {
+          "view": "Run npm run showcase and refresh.",
+          "optionCount": 0,
+          "downloadEnabled": true,
+          "downloadHandler": false
+        },
+        "jsErrors": []
+      },
+      "corruptOnly": {
+        "status": 200,
+        "ids": [],
+        "reviewers": [],
+        "ui": {
+          "view": "Run npm run showcase and refresh.",
+          "optionCount": 0,
+          "downloadEnabled": true,
+          "downloadHandler": false
+        },
+        "jsErrors": []
+      },
+      "corruptWithValid": {
+        "status": 200,
+        "ids": [
+          "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+        ],
+        "reviewers": [
+          "Niveditha"
+        ],
+        "ui": {
+          "view": "V3 · Reviewed by Niveditha\nDoes the discount apply exactly once?\n\nMath.round(amount * 0.9) · 12 inputs · 2 rounds\n\n1\nChecks passed\n3\nBlocked\n1\nInconclusive\n3\nBlocked despite weak pass\nCANDIDATES\ndisabled.js\nlate.js\ncorrect.js\nconstant.js\nbroken.js\nBlocked\nWeak repeat check · Pass\nlate.js\n\nThe total stayed the same on retry, but another requirement failed.\n\nApplication 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n\nInput 1000 → Expected 900\nInput 2000 → Expected 1800\nInput 750 → Expected 675\nInput 125 → Expected 113\nInput 1 → Expected 1\nInput 5 → Expected 5\nInput 14 → Expected 13\nInput 16 → Expected 14\nInput 99 → Expected 89\nInput 101 → Expected 91\nInput 555 → Expected 500\nInput 999 → Expected 899\nRound 1\nRound 2\nCheck\tOriginal\tCandidate\nInvalid request\tPass\n1000 (unused)\n\tPass\n1000 (unused)\n\nRepeat only\tFail\n810\n\tPass\n900\n\nFirst use\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nSecond use\tFail\n810 (applied)\n\tPass\n900 (applied)\n\nUses 1–10\tFail\n900 (applied) → 810 (applied) → 729 (applied) → 656 (applied) → 590 (applied) → 531 (applied) → 478 (applied) → 430 (applied) → 387 (applied) → 348 (applied)\n\tFail\n900 (applied) → 900 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied)\n\nNew cart\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nThe weak check compares totals only. Full checks also verify the applied flag.\n\nFrozen tests and run details",
+          "optionCount": 1,
+          "downloadEnabled": true,
+          "downloadHandler": true
+        },
+        "jsErrors": []
+      },
+      "missingRows": {
+        "status": 200,
+        "ids": [
+          "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+        ],
+        "reviewers": [
+          "Niveditha"
+        ],
+        "ui": {
+          "view": "V3 · Reviewed by Niveditha\nDoes the discount apply exactly once?\n\nMath.round(amount * 0.9) · 12 inputs · 2 rounds\n\n1\nChecks passed\n3\nBlocked\n1\nInconclusive\n3\nBlocked despite weak pass\nCANDIDATES\ndisabled.js\nlate.js\ncorrect.js\nconstant.js\nbroken.js\nBlocked\nWeak repeat check · Pass\nlate.js\n\nThe total stayed the same on retry, but another requirement failed.\n\nApplication 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n\nInput 1000 → Expected 900\nInput 2000 → Expected 1800\nInput 750 → Expected 675\nInput 125 → Expected 113\nInput 1 → Expected 1\nInput 5 → Expected 5\nInput 14 → Expected 13\nInput 16 → Expected 14\nInput 99 → Expected 89\nInput 101 → Expected 91\nInput 555 → Expected 500\nInput 999 → Expected 899\nRound 1\nRound 2\nCheck\tOriginal\tCandidate\nInvalid request\tUnavailable\tUnavailable\nRepeat only\tUnavailable\tUnavailable\nFirst use\tUnavailable\tUnavailable\nSecond use\tUnavailable\tUnavailable\nUses 1–10\tUnavailable\tUnavailable\nNew cart\tUnavailable\tUnavailable\n\nThe weak check compares totals only. Full checks also verify the applied flag.\n\nFrozen tests and run details",
+          "optionCount": 1,
+          "downloadEnabled": true,
+          "downloadHandler": true
+        },
+        "jsErrors": []
+      },
+      "invalidMetadata": {
+        "status": 200,
+        "ids": [
+          "synthetic-invalid",
+          "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+        ],
+        "reviewers": [
+          null,
+          "Niveditha"
+        ],
+        "ui": {
+          "view": "V3 · Reviewed by undefined\nDoes the discount apply exactly once?\n\nMath.round(amount * 0.9) · 12 inputs · 2 rounds\n\n1\nChecks passed\n3\nBlocked\n1\nInconclusive\n3\nBlocked despite weak pass\nCANDIDATES\ndisabled.js\nlate.js\ncorrect.js\nconstant.js\nbroken.js\nBlocked\nWeak repeat check · Pass\nlate.js\n\nThe total stayed the same on retry, but another requirement failed.\n\nApplication 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n\nInput 1000 → Expected 900\nInput 2000 → Expected 1800\nInput 750 → Expected 675\nInput 125 → Expected 113\nInput 1 → Expected 1\nInput 5 → Expected 5\nInput 14 → Expected 13\nInput 16 → Expected 14\nInput 99 → Expected 89\nInput 101 → Expected 91\nInput 555 → Expected 500\nInput 999 → Expected 899\nRound 1\nRound 2\nCheck\tOriginal\tCandidate\nInvalid request\tPass\n1000 (unused)\n\tPass\n1000 (unused)\n\nRepeat only\tFail\n810\n\tPass\n900\n\nFirst use\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nSecond use\tFail\n810 (applied)\n\tPass\n900 (applied)\n\nUses 1–10\tFail\n900 (applied) → 810 (applied) → 729 (applied) → 656 (applied) → 590 (applied) → 531 (applied) → 478 (applied) → 430 (applied) → 387 (applied) → 348 (applied)\n\tFail\n900 (applied) → 900 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied)\n\nNew cart\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nThe weak check compares totals only. Full checks also verify the applied flag.\n\nFrozen tests and run details",
+          "optionCount": 2,
+          "downloadEnabled": true,
+          "downloadHandler": true
+        },
+        "jsErrors": []
+      },
+      "duplicate": {
+        "status": 200,
+        "ids": [
+          "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+        ],
+        "reviewers": [
+          "Niveditha"
+        ],
+        "ui": {
+          "view": "V3 · Reviewed by Niveditha\nDoes the discount apply exactly once?\n\nMath.round(amount * 0.9) · 12 inputs · 2 rounds\n\n1\nChecks passed\n3\nBlocked\n1\nInconclusive\n3\nBlocked despite weak pass\nCANDIDATES\ndisabled.js\nlate.js\ncorrect.js\nconstant.js\nbroken.js\nBlocked\nWeak repeat check · Pass\nlate.js\n\nThe total stayed the same on retry, but another requirement failed.\n\nApplication 3 on example 1 expected {\"value\":900,\"applied\":true}, received {\"value\":810,\"applied\":true}\n\nInput 1000 → Expected 900\nInput 2000 → Expected 1800\nInput 750 → Expected 675\nInput 125 → Expected 113\nInput 1 → Expected 1\nInput 5 → Expected 5\nInput 14 → Expected 13\nInput 16 → Expected 14\nInput 99 → Expected 89\nInput 101 → Expected 91\nInput 555 → Expected 500\nInput 999 → Expected 899\nRound 1\nRound 2\nCheck\tOriginal\tCandidate\nInvalid request\tPass\n1000 (unused)\n\tPass\n1000 (unused)\n\nRepeat only\tFail\n810\n\tPass\n900\n\nFirst use\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nSecond use\tFail\n810 (applied)\n\tPass\n900 (applied)\n\nUses 1–10\tFail\n900 (applied) → 810 (applied) → 729 (applied) → 656 (applied) → 590 (applied) → 531 (applied) → 478 (applied) → 430 (applied) → 387 (applied) → 348 (applied)\n\tFail\n900 (applied) → 900 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied) → 810 (applied)\n\nNew cart\tPass\n900 (applied)\n\tPass\n900 (applied)\n\nThe weak check compares totals only. Full checks also verify the applied flag.\n\nFrozen tests and run details",
+          "optionCount": 1,
+          "downloadEnabled": true,
+          "downloadHandler": true
+        },
+        "jsErrors": []
+      },
+      "missingHarness": {
+        "status": 200,
+        "ids": [
+          "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+        ],
+        "reviewers": [
+          "Niveditha"
+        ],
+        "ui": {
+          "view": "Could not load verification records.",
+          "optionCount": 1,
+          "downloadEnabled": true,
+          "downloadHandler": false
+        },
+        "jsErrors": [
+          "TypeError: Cannot read properties of undefined (reading 'includes')\n    at draw (http://127.0.0.1:49891/?audit=11:49:94)\n    at http://127.0.0.1:49891/?audit=11:156:53"
+        ]
+      },
+      "staleDownload": {
+        "selected": "coupon · Niveditha · 5 patches · syntheti",
+        "view": "",
+        "downloadEnabled": true,
+        "downloadedRunId": "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+      }
+    },
+    "legacy": {
+      "option": "coupon · Sample · 4 patches · 972a61a9",
+      "banner": "V2 / ARCHIVE · SAMPLE / NO APPROVAL\nDoes the discount apply exactly once?\n\nTake 10% off once, rounding to nearest rupee · 4 inputs · 2 rounds\n\n1\nChecks passed\n2\nBlocked\n1\nInconclusive\n2\nBlocked despite weak pass",
+      "detailsPreview": [
+        "{",
+        "  \"time\": \"2026-12-21T17:36:00.147Z\",",
+        "  \"frozen\": \"972a61a983d2221d2265cca186000352399003ca2398023621eed4ef6d7b041c\",",
+        "  \"draft\": \"fadc2aa2a8365f53b32f5880506b675e0d94888d0125ba178223e32749c707ab\",",
+        "  \"reviewer\": \"Unapproved example\","
+      ],
+      "filenameFallback": "disabled"
+    },
+    "launchNotes": "Existing headless Edge, isolated profile under ignored audit directory, loopback-only proxy and host resolution configuration, process sandbox disabled for this local probe because the default launch was blocked by Windows process restrictions."
+  },
+  "reliabilityProbes": {
+    "method": "Loopback API with app.locals.runDirectories pointed to isolated temporary fixtures; shipped inline script executed separately in node:vm with minimal DOM. Browser observations are separate.",
+    "empty": {
+      "status": 200,
+      "ids": [],
+      "reviewers": [],
+      "times": [],
+      "view": "Run npm run showcase and refresh.",
+      "options": 0,
+      "unavailableCells": 0,
+      "exportDisabled": false,
+      "exportHandler": "undefined",
+      "initialError": null
+    },
+    "corruptOnly": {
+      "status": 200,
+      "ids": [],
+      "reviewers": [],
+      "times": [],
+      "view": "Run npm run showcase and refresh.",
+      "options": 0,
+      "unavailableCells": 0,
+      "exportDisabled": false,
+      "exportHandler": "undefined",
+      "initialError": null
+    },
+    "corruptWithValid": {
+      "status": 200,
+      "ids": [
+        "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+      ],
+      "reviewers": [
+        "Niveditha"
+      ],
+      "times": [
+        "2026-12-23T15:11:54.403Z"
+      ],
+      "view": "",
+      "options": 1,
+      "unavailableCells": 0,
+      "banner": [
+        "V3   ·   Reviewed by Niveditha",
+        "Does the discount apply exactly once?",
+        "Math.round(amount * 0.9)  ·  12 inputs  ·  2 rounds"
+      ],
+      "label": "coupon · Niveditha · 5 patches · e16b67d1",
+      "exportDisabled": false,
+      "exportHandler": "function",
+      "initialError": null
+    },
+    "missingObservations": {
+      "status": 200,
+      "ids": [
+        "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+      ],
+      "reviewers": [
+        "Niveditha"
+      ],
+      "times": [
+        "2026-12-23T15:11:54.403Z"
+      ],
+      "view": "",
+      "options": 1,
+      "unavailableCells": 12,
+      "banner": [
+        "V3   ·   Reviewed by Niveditha",
+        "Does the discount apply exactly once?",
+        "Math.round(amount * 0.9)  ·  12 inputs  ·  2 rounds"
+      ],
+      "label": "coupon · Niveditha · 5 patches · e16b67d1",
+      "exportDisabled": false,
+      "exportHandler": "function",
+      "initialError": null
+    },
+    "invalidMetadata": {
+      "status": 200,
+      "ids": [
+        "synthetic-invalid",
+        "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+      ],
+      "reviewers": [
+        null,
+        "Niveditha"
+      ],
+      "times": [
+        "zz-invalid",
+        "2026-12-23T15:11:54.403Z"
+      ],
+      "view": "",
+      "options": 2,
+      "unavailableCells": 0,
+      "banner": [
+        "V3   ·   Reviewed by undefined",
+        "Does the discount apply exactly once?",
+        "Math.round(amount * 0.9)  ·  12 inputs  ·  2 rounds"
+      ],
+      "label": "coupon · undefined · 5 patches · syntheti",
+      "exportDisabled": false,
+      "exportHandler": "function",
+      "initialError": null
+    },
+    "duplicateId": {
+      "status": 200,
+      "ids": [
+        "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+      ],
+      "reviewers": [
+        "Niveditha"
+      ],
+      "times": [
+        "2026-12-23T15:11:54.403Z"
+      ],
+      "view": "",
+      "options": 1,
+      "unavailableCells": 0,
+      "banner": [
+        "V3   ·   Reviewed by Niveditha",
+        "Does the discount apply exactly once?",
+        "Math.round(amount * 0.9)  ·  12 inputs  ·  2 rounds"
+      ],
+      "label": "coupon · Niveditha · 5 patches · e16b67d1",
+      "exportDisabled": false,
+      "exportHandler": "function",
+      "initialError": null
+    },
+    "missingHarness": {
+      "status": 200,
+      "ids": [
+        "synthetic-malformed"
+      ],
+      "reviewers": [
+        "Niveditha"
+      ],
+      "times": [
+        "2026-12-23T15:11:54.403Z"
+      ],
+      "view": "Could not load verification records.",
+      "options": 1,
+      "unavailableCells": 0,
+      "label": "coupon · Niveditha · 5 patches · syntheti",
+      "exportDisabled": false,
+      "exportHandler": "undefined",
+      "initialError": "Cannot read properties of undefined (reading 'includes')"
+    },
+    "http500JsonObject": {
+      "view": "Run npm run showcase and refresh.",
+      "options": 0,
+      "unavailableCells": 0,
+      "exportDisabled": false,
+      "exportHandler": "undefined",
+      "initialError": null
+    },
+    "brokenSelection": {
+      "selectedValue": "1",
+      "exception": "Cannot read properties of undefined (reading 'includes')",
+      "download": {
+        "name": "proofgate-e16b67d1-3fcd-465b-854e-96ec33f91b96.json",
+        "runId": "e16b67d1-3fcd-465b-854e-96ec33f91b96"
+      },
+      "view": "",
+      "options": 2,
+      "unavailableCells": 0,
+      "label": "coupon · Niveditha · 5 patches · e16b67d1",
+      "exportDisabled": false,
+      "exportHandler": "function",
+      "initialError": null
+    },
+    "secondRoundFailure": {
+      "firstFailedRowRound": 2,
+      "selectedExample": "1",
+      "selectedRound": "1"
+    },
+    "historical": {
+      "view": "",
+      "options": 9,
+      "unavailableCells": 0,
+      "banner": [
+        "V2 / ARCHIVE   ·   SAMPLE / NO APPROVAL",
+        "Does the discount apply exactly once?",
+        "Take 10% off once, rounding to nearest rupee  ·  4 inputs  ·  2 rounds"
+      ],
+      "label": "coupon · Niveditha · 5 patches · 7b25e532",
+      "exportDisabled": false,
+      "exportHandler": "function",
+      "initialError": null,
+      "selectedLabel": "coupon · Sample · 4 patches · 972a61a9",
+      "detailsHasRunField": false,
+      "download": {
+        "name": "proofgate-972a61a983d2221d2265cca186000352399003ca2398023621eed4ef6d7b041c.json"
+      }
+    },
+    "largeCollection": {
+      "options": 200,
+      "uniqueLabels": 1,
+      "exampleLabel": "coupon · Niveditha · 5 patches · 01234567"
+    }
+  },
+  "validation": {
+    "test": {
+      "command": "npm.cmd test",
+      "exitCode": 0,
+      "suitesPassed": 8,
+      "suitesTotal": 8,
+      "testsPassed": 125,
+      "testsTotal": 125,
+      "snapshots": 0,
+      "jestReportedSeconds": 29.64
+    },
+    "semver": {
+      "command": "npm.cmd run check:semver",
+      "exitCode": 0,
+      "archivedObservationsMatched": 48,
+      "versions": [
+        {
+          "version": "6.3.2",
+          "passedPerRound": 8,
+          "examplesPerRound": 12,
+          "failedExamples": [
+            1,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "version": "7.8.6",
+          "passedPerRound": 12,
+          "examplesPerRound": 12,
+          "failedExamples": []
+        }
+      ]
+    }
+  },
+  "diskFixtureBytes": 13561950,
+  "scopeLimitations": [
+    "Single host and sequential warm-cache series",
+    "No WAN, renderer timing, cold-cache, throughput or concurrency benchmark",
+    "No human usability cohort or real-device mobile trial"
+  ],
+  "finalGitStatus": [
+    "?? PERFORMANCE-AUDIT.md",
+    "?? PERFORMANCE-BASELINE.json",
+    "?? USABILITY-FINDINGS.md"
+  ],
+  "auditTaskLog": {
+    "path": ".proofgate/audit/evidence/tasks.jsonl",
+    "stages": [
+      "Understand",
+      "Plan",
+      "Build",
+      "Test",
+      "Review",
+      "Document",
+      "Ship",
+      "Automate"
+    ],
+    "metadata": "Model and effort fields left blank. Token counts, stage durations and new review or approval were not recorded."
+  }
+}
