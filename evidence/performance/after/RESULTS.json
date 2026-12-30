@@ -1,0 +1,1051 @@
+{
+  "capturedAt": "2026-12-29T17:02:43.280Z",
+  "node": "v24.16.0",
+  "platform": "win32",
+  "arch": "x64",
+  "warmups": 3,
+  "samples": 15,
+  "roots": [
+    "evidence/approved",
+    "evidence/v3",
+    "evidence/sample"
+  ],
+  "prefixes": [
+    "d6ac7c45",
+    "9b74bef1",
+    "1395c2c6",
+    "04ef7e7f",
+    "072af505",
+    "fc75dec9",
+    "d3dda94c",
+    "924f3ba5",
+    "20ca7a66"
+  ],
+  "method": "Dedicated server, fresh identity-encoded IPv4 loopback sockets. HTTP GET to body end. Combined sums two sequential transfers, excluding client parsing and IPC. Nearest rank p95. Cold resets application caches only.",
+  "cold": {
+    "metadata": {
+      "bytes": 3562,
+      "medianMs": 74.99320000000012,
+      "p95Ms": 83.07819999999992
+    },
+    "detail": {
+      "bytes": 3955489,
+      "medianMs": 9.221299999999928,
+      "p95Ms": 28.508399999999938
+    },
+    "combined": {
+      "bytes": 3959051,
+      "medianMs": 84.20039999999995,
+      "p95Ms": 109.56200000000013
+    },
+    "serverMemoryBefore": {
+      "rss": 61628416,
+      "heapTotal": 20389888,
+      "heapUsed": 13189424,
+      "external": 2531861,
+      "arrayBuffers": 31422
+    },
+    "rows": [
+      {
+        "phase": "warmup",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 101.17250000000001
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 11.839800000000025
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 113.01230000000004
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 78086144,
+          "heapTotal": 30588928,
+          "heapUsed": 13006792,
+          "external": 7724465,
+          "arrayBuffers": 5223986
+        }
+      },
+      {
+        "phase": "warmup",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 74.22890000000001
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.533600000000035
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 83.76250000000005
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 83181568,
+          "heapTotal": 46579712,
+          "heapUsed": 12938048,
+          "external": 7724465,
+          "arrayBuffers": 5223986
+        }
+      },
+      {
+        "phase": "warmup",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 80.26379999999995
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.66599999999994
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 89.92979999999989
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 93790208,
+          "heapTotal": 53657600,
+          "heapUsed": 20149536,
+          "external": 7890273,
+          "arrayBuffers": 5389794
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 74.65389999999991
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.546500000000037
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 84.20039999999995
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 91774976,
+          "heapTotal": 47104000,
+          "heapUsed": 13140792,
+          "external": 7732657,
+          "arrayBuffers": 5232178
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 76.3479000000001
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.631399999999985
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 85.97930000000008
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 103538688,
+          "heapTotal": 46309376,
+          "heapUsed": 11140648,
+          "external": 7359988,
+          "arrayBuffers": 4859509
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 74.37670000000003
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.489500000000021
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 82.86620000000005
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 98238464,
+          "heapTotal": 47104000,
+          "heapUsed": 12021664,
+          "external": 7729850,
+          "arrayBuffers": 5232178
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 74.99320000000012
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.942700000000059
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 83.93590000000017
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 98869248,
+          "heapTotal": 54968320,
+          "heapUsed": 19900720,
+          "external": 7895658,
+          "arrayBuffers": 5397986
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 73.29160000000002
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.902399999999943
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 82.19399999999996
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 98189312,
+          "heapTotal": 47095808,
+          "heapUsed": 11222792,
+          "external": 7349197,
+          "arrayBuffers": 4851525
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 75.33200000000011
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.407399999999825
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 84.73939999999993
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 102105088,
+          "heapTotal": 46579712,
+          "heapUsed": 12154672,
+          "external": 7738042,
+          "arrayBuffers": 5240370
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 81.05360000000019
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 28.508399999999938
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 109.56200000000013
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 102121472,
+          "heapTotal": 46579712,
+          "heapUsed": 12156904,
+          "external": 7729850,
+          "arrayBuffers": 5232178
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 71.56569999999988
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.69029999999998
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 80.25599999999986
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 100835328,
+          "heapTotal": 45826048,
+          "heapUsed": 10578296,
+          "external": 7228960,
+          "arrayBuffers": 4731288
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 76.41390000000001
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.517200000000003
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 85.93110000000001
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 103522304,
+          "heapTotal": 87998464,
+          "heapUsed": 19801888,
+          "external": 7887466,
+          "arrayBuffers": 5389794
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 67.03980000000001
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.6875
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 75.72730000000001
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 141500416,
+          "heapTotal": 94707712,
+          "heapUsed": 38863568,
+          "external": 38203715,
+          "arrayBuffers": 24009618
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 78.35100000000011
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.401000000000067
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 86.75200000000018
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 105349120,
+          "heapTotal": 79872000,
+          "heapUsed": 12163568,
+          "external": 7729850,
+          "arrayBuffers": 5232178
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 71.71349999999984
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.221299999999928
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 80.93479999999977
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 105762816,
+          "heapTotal": 79872000,
+          "heapUsed": 12131000,
+          "external": 7738042,
+          "arrayBuffers": 5240370
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 74.29029999999989
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.491500000000087
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 82.78179999999998
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 106033152,
+          "heapTotal": 79872000,
+          "heapUsed": 12176528,
+          "external": 7729850,
+          "arrayBuffers": 5232178
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 83.07819999999992
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 11.010499999999865
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 94.08869999999979
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 106008576,
+          "heapTotal": 79872000,
+          "heapUsed": 12173568,
+          "external": 7738042,
+          "arrayBuffers": 5240370
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 75.22440000000006
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.717000000000098
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 84.94140000000016
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 105668608,
+          "heapTotal": 79872000,
+          "heapUsed": 12212672,
+          "external": 7729850,
+          "arrayBuffers": 5232178
+        }
+      }
+    ]
+  },
+  "warm": {
+    "metadata": {
+      "bytes": 3562,
+      "medianMs": 2.2366000000001804,
+      "p95Ms": 3.44419999999991
+    },
+    "detail": {
+      "bytes": 3955489,
+      "medianMs": 9.115600000000086,
+      "p95Ms": 29.80939999999964
+    },
+    "combined": {
+      "bytes": 3959051,
+      "medianMs": 11.408100000000559,
+      "p95Ms": 31.768999999999778
+    },
+    "serverMemoryBefore": {
+      "rss": 105668608,
+      "heapTotal": 79872000,
+      "heapUsed": 12215920,
+      "external": 7729858,
+      "arrayBuffers": 5232186
+    },
+    "rows": [
+      {
+        "phase": "warmup",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 76.95640000000003
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.308799999999792
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 85.26519999999982
+        },
+        "work": {
+          "reads": 9,
+          "parses": 9,
+          "bytesRead": 13561950
+        },
+        "serverMemoryBytes": {
+          "rss": 105787392,
+          "heapTotal": 80134144,
+          "heapUsed": 12271224,
+          "external": 7738042,
+          "arrayBuffers": 5240370
+        }
+      },
+      {
+        "phase": "warmup",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.0235999999999876
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.287900000000263
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 10.311500000000251
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106115072,
+          "heapTotal": 80134144,
+          "heapUsed": 12483960,
+          "external": 7743048,
+          "arrayBuffers": 5245376
+        }
+      },
+      {
+        "phase": "warmup",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.3810999999996056
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.689699999999903
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 11.070799999999508
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106119168,
+          "heapTotal": 80134144,
+          "heapUsed": 12672848,
+          "external": 7756246,
+          "arrayBuffers": 5258574
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.2702000000003864
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 7.795599999999922
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 10.065800000000309
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106131456,
+          "heapTotal": 80134144,
+          "heapUsed": 12864256,
+          "external": 7761252,
+          "arrayBuffers": 5263580
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.1370999999999185
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.660599999999704
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 11.797699999999622
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106135552,
+          "heapTotal": 80134144,
+          "heapUsed": 13050368,
+          "external": 7774450,
+          "arrayBuffers": 5276778
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.6702000000000226
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 17.948899999999867
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 20.61909999999989
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106164224,
+          "heapTotal": 80134144,
+          "heapUsed": 13237336,
+          "external": 7779456,
+          "arrayBuffers": 5281784
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 1.9596000000001368
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 29.80939999999964
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 31.768999999999778
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106172416,
+          "heapTotal": 80134144,
+          "heapUsed": 13422016,
+          "external": 7792654,
+          "arrayBuffers": 5294982
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.2366000000001804
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.171500000000378
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 11.408100000000559
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106176512,
+          "heapTotal": 80134144,
+          "heapUsed": 13608672,
+          "external": 7797660,
+          "arrayBuffers": 5299988
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.130999999999858
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.378300000000309
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 10.509300000000167
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106192896,
+          "heapTotal": 80134144,
+          "heapUsed": 13793896,
+          "external": 7810858,
+          "arrayBuffers": 5313186
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.1669999999999163
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.995600000000195
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 11.162600000000111
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106192896,
+          "heapTotal": 80134144,
+          "heapUsed": 13981760,
+          "external": 7815864,
+          "arrayBuffers": 5318192
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 3.44419999999991
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 16.7166000000002
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 20.16080000000011
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106201088,
+          "heapTotal": 80134144,
+          "heapUsed": 14168056,
+          "external": 7829062,
+          "arrayBuffers": 5331390
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 3.0919999999996435
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 26.46889999999985
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 29.560899999999492
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106201088,
+          "heapTotal": 80134144,
+          "heapUsed": 14354696,
+          "external": 7834068,
+          "arrayBuffers": 5336396
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.444500000000062
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 25.02280000000019
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 27.46730000000025
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106201088,
+          "heapTotal": 80134144,
+          "heapUsed": 14548064,
+          "external": 7847266,
+          "arrayBuffers": 5349594
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.2112999999999374
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.891000000000076
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 11.102300000000014
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106201088,
+          "heapTotal": 80134144,
+          "heapUsed": 14732560,
+          "external": 7852272,
+          "arrayBuffers": 5354600
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.135699999999815
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 7.981799999999566
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 10.117499999999382
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 106323968,
+          "heapTotal": 80134144,
+          "heapUsed": 14929560,
+          "external": 7865470,
+          "arrayBuffers": 5367798
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.612799999999879
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.396099999999933
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 11.008899999999812
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 105713664,
+          "heapTotal": 80134144,
+          "heapUsed": 15116624,
+          "external": 7870476,
+          "arrayBuffers": 5372804
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.3081999999999425
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 9.115600000000086
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 11.423800000000028
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 105803776,
+          "heapTotal": 80134144,
+          "heapUsed": 15305720,
+          "external": 7883674,
+          "arrayBuffers": 5386002
+        }
+      },
+      {
+        "phase": "measured",
+        "metadata": {
+          "bytes": 3562,
+          "ms": 2.181500000000142
+        },
+        "detail": {
+          "bytes": 3955489,
+          "ms": 8.314300000000003
+        },
+        "combined": {
+          "bytes": 3959051,
+          "ms": 10.495800000000145
+        },
+        "work": {
+          "reads": 0,
+          "parses": 0,
+          "bytesRead": 0
+        },
+        "serverMemoryBytes": {
+          "rss": 105824256,
+          "heapTotal": 80134144,
+          "heapUsed": 15495512,
+          "external": 7888680,
+          "arrayBuffers": 5391008
+        }
+      }
+    ]
+  },
+  "compatibilityBytes": 5032621,
+  "allOnceBytes": 5036173
+}

@@ -1,4 +1,4 @@
-const { runInNewContext } = require("node:vm");
+const { dashboard, listing, response } = require("./dashboard-harness");
 const fs = require("node:fs");
 
 // Exercise the shipped inline script with a minimal DOM, without a browser.
@@ -30,30 +30,13 @@ test.each(["legacy", "ten", "hardened", "behavior"])("dashboard navigates %s fil
     }];
     report.run.differences = { [name]: { "1/0/immutable": "Input mutation at call 1" } };
   }
-  const elements = {};
-  function element() {
-    return {
-      children: [],
-      append(child) { this.children.push(child); },
-      replaceChildren() { this.children = []; },
-      setAttribute(key, value) { this[key] = value; },
-      set id(key) { elements[key] = this; },
-    };
-  }
-  for (const id of ["pick", "view", "live", "amount", "form"])
-    elements[id] = element();
-  const document = {
-    getElementById: key => elements[key],
-    querySelector: key => elements[key],
-    createElement: element,
-  };
-  const fetch = async url => ({
-    ok: true,
-    json: async () => url === "/api/runs" ? [report] :
-      { first: 900, second: 810, expected: 900 },
+  const { elements, ready } = dashboard(async url => {
+    if (url === "/api/runs/summaries") return listing([report]);
+    if (url.startsWith("/api/runs/run-synthetic-run?")) return response(report);
+    if (url === "/api/cart") return { ok: true, json: async () => ({ first: 900, second: 810, expected: 900 }) };
+    throw Error("Unexpected request");
   });
-  const script = fs.readFileSync("public/index.html", "utf8").split("<script>")[1].split("</script>")[0];
-  await runInNewContext(script, { document, fetch });
+  await ready;
   expect(elements.pick.children[0].textContent).toContain("syntheti");
   const texts = e => [e.textContent, ...e.children.flatMap(texts)];
   const labels = texts(elements.view);

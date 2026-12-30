@@ -269,7 +269,7 @@ ProofGate avoids making an unsupported correctness decision.
 
 ##  Benchmark Results
 
-The [current verifier](docs/verdict-reliability.md) matched all 64 expected public verdicts and reason codes, with 15/15 separate diagnostics. This public benchmark is separate from the 30-candidate study. The suite includes 123 engineering tests and two study consistency tests.
+The [current verifier](docs/verdict-reliability.md) matched all 64 expected public verdicts and reason codes, with 15/15 separate diagnostics. This public benchmark is separate from the 30-candidate study. The suite retains the original 125 tests and adds 35 [dashboard regression tests](evidence/performance/after/VALIDATION.md).
 
 ### Historical V3 benchmark
 
@@ -575,9 +575,9 @@ npm run gate -- verify FROZEN_ID fixtures/correct.js
 
 ### Step 4 — Review the evidence
 
-Refresh the dashboard and select the latest verification run.
+Use **Refresh list** and search by contract, reviewer, UTC date or ID. Select a run and check its visible identifier. Older records without a run ID have a distinct legacy report ID.
 
-Use **Download JSON** to export the execution evidence.
+Use **Download selected evidence** to export the displayed report. Review any incomplete evidence warning before relying on an archived verdict. See the [dashboard API and troubleshooting guide](docs/dashboard-reliability.md) and [local transfer measurements](evidence/performance/after/COMPARISON.md).
 
 ---
 

@@ -1,0 +1,74 @@
+﻿# ProofGate V3 usability findings
+
+Baseline `46d4610b6e67af1ed5367e7b9b234d5d3a3078f5`. A developer can find a reviewed coupon run, see why a repeat-only check passes a bad patch, and download that run's evidence. The main problems are identifying the right run in a collection, locating the exact failing observation, and knowing whether the displayed evidence is complete and safe to export.
+
+## Method
+
+**Browser observations.** Used the installed Microsoft Edge 159.0.4402.78 in headless mode with DevTools control at 1440 × 900, 390 × 844 and 320 × 800. Loaded the local dashboard, inspected the DOM, switched runs and candidates, expanded details and verified a downloaded file against the matching saved report. The mobile sizes were emulated. The browser used an isolated temporary profile with outbound traffic restricted to loopback. Headless startup under the workspace's Windows restrictions required software/GPU process flags and disabling the Chromium process sandbox for this isolated local probe. No automation dependencies were installed.
+
+**Source and script observations.** Inspected the shipped HTML, CSS and verifier descriptions. Executed the actual dashboard script in a minimal DOM harness with controlled payloads for failure selection, HTTP error handling and a 200-run collision scenario. Exercised the HTTP route separately with temporary synthetic copies. The task judgments come from one engineering walkthrough. Task success rates, native mobile picker behavior, keyboard and assistive technology coverage, and render times were unmeasured. Raw observations are in [PERFORMANCE-BASELINE.json](PERFORMANCE-BASELINE.json).
+
+## First-time developer tasks
+
+| Task | Browser observation | Source or harness observation |
+| --- | --- | --- |
+| 1. Understand ProofGate | Desktop shows “Independent patch verification,” “Patch review” and a concrete coupon comparison. The header tagline disappears at mobile widths. | The dashboard offers no short explanation of frozen tests, replay and independent candidate comparison together. The README gives that context. [public/index.html:4](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L4), [public/style.css:2](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/style.css#L2), [README.md:132](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/README.md#L132) |
+| 2. Find a reviewed coupon demo | Initial run was reviewed coupon `7b25e532-51bd-48e4-aad5-80c01f5c498e`. Three picker entries included coupon and the same reviewer, without a date. One sample coupon was among the V3 runs and another was an archive. | Labels use kind, sample or reviewer, candidate count and eight ID characters. [public/index.html:155](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L155) |
+| 3. Understand why a weak test passes | `disabled.js` had Weak repeat check · Pass and Blocked. For input 1000 the candidate remained 1000 unused and the expected first use was 900 applied. The note explained the unchanged retry total and the hint explained the applied flag. | The note is conditional on a blocked result with a passing weak comparison. [public/index.html:64](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L64), [public/index.html:133](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L133) |
+| 4. Identify the first failed application | The default `late.js` reason explicitly listed application 3 for example 1, with expected 900 and actual 810. The long retry row presented a sequence of values. | Selection seeds the input from the first failing row and always selects Round 1. A synthetic first failure at input index 1, Round 2, opened input index 1, Round 1. [public/index.html:85](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L85) |
+| 5. Compare expected and actual | The late and disabled failure reasons provide both states. The table headers were Check, Original and Candidate. | Classic cells show observed values. Expanded scenarios put call-level expected and actual data in expandable JSON. [public/index.html:92](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L92), [public/index.html:111](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L111) |
+| 6. Understand the three verdicts | The banner listed the three verdict counts and the selected candidate badge gave its verdict. The footer limits a passing verdict to tested examples. | The screen lacks a shared definition of all three verdicts. Inconclusive may arise from failed reproduction or unreliable execution or evidence. The original and candidate diagnostic lines are distinct. [public/index.html:38](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L38), [public/index.html:55](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L55), [src/verify.js:79](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/src/verify.js#L79) |
+| 7. Locate the selected run identifier | The full modern UUID appeared inside “Frozen tests and run details.” The archived coupon showed a frozen ID in details and a short fallback in the picker. | The details object omits the `run` field when the historic report has no run ID. [public/index.html:138](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L138) |
+| 8. Download correct JSON evidence | After switching to `e16b67d1-3fcd-465b-854e-96ec33f91b96`, the browser downloaded the matching filename and parsed content matched the saved report exactly. | A failed synthetic switch retained the previous download handler. See R-01 in the performance audit. [public/index.html:140](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L140), [public/index.html:156](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L156) |
+| 9. Distinguish study and external dependency results | The fixed study says “30 synthetic patches.” The separate collapsed semver section says “External case” and, when opened, explains its 48 observations and separation from coupon approval. The study and external sections each have their own download. | The local saved-run hint specifies separate dates, inputs and verdicts. External links were left unopened. [public/index.html:8](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L8), [public/index.html:21](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L21) |
+| 10. Navigate many saved runs | Nine records appeared in one native select. The desktop view offered no collection search, date display or filters. | A DOM harness populated 200 synthetic entries deliberately sharing the same displayed prefix and metadata. All 200 option labels were identical, although their full run IDs differed. That probe tests label collisions, independent of their frequency in real records. [public/index.html:7](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L7), [public/index.html:155](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L155) |
+
+## Confirmed usability findings
+
+### U-01 · Medium · Run labels omit the date and full identity
+
+**Location and reproduction.** Open Saved runs on the baseline, compare the reviewed coupon entries, and locate the selected UUID. Then select the archived coupon and open its details. [public/index.html:138](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L138), [public/index.html:155](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L155)
+
+**Observation and impact.** Three reviewed coupon labels share kind and reviewer, with only counts and short ID fragments for differentiation. A modern full ID requires opening a disclosure and reading JSON. The archive uses a frozen-ID fallback and has no labeled run ID in its details. With 200 intentionally colliding fixture labels, a user cannot distinguish entries from the displayed text.
+
+**Correction and tests.** Add searchable navigation with date, review status and contract kind, and show a labeled, copyable canonical identifier next to the selected report. Preserve the separately labeled frozen ID for provenance. Test multiple runs for one reviewer and frozen bundle, a legacy sample, prefix collisions and keyboard selection.
+
+**Confidence and uncertainty.** High for visible fields and the collision reproduction. Developer completion time and real collision frequency were unmeasured.
+
+### U-02 · Medium · The table can open the wrong round for a failure
+
+**Location and reproduction.** Load an isolated candidate with its first stored failed observation at input index 1, Round 2. Select it. On the default archived run compare `late.js`'s reason with the Uses 1–20 row. [public/index.html:85](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L85), [public/index.html:92](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L92), [public/index.html:123](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L123)
+
+**Observation and impact.** The synthetic case opened index 1 in Round 1. In the real example the reason named application 3 with expected 900 applied and actual 810 applied. The table showed the observed sequence without highlighting the failed application or displaying a separate expected state. This makes the developer reconstruct the comparison from multiple controls and text blocks.
+
+**Correction and tests.** Select the failed row's round and input, and surface the failing application's expected and actual state directly in the row. Retain the comparison to the original as a separate labeled value. Cover a Round 2 failure, a classic retry mismatch, a stopped trace and expanded call history.
+
+**Confidence and uncertainty.** High for the hard-coded round and the browser output. A report with only a Round 2 failure was a display probe. The verifier independently checks round consistency.
+
+### U-03 · Medium · Verdict labels lack an explanation where decisions are made
+
+**Location and reproduction.** Open the default run, compare the verdict counts, and read a candidate's verdict, weak-check status and diagnostics. [public/index.html:55](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L55), [public/index.html:64](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L64), [README.md:355](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/README.md#L355)
+
+**Observation and impact.** The default UI showed Checks passed, Blocked and Inconclusive with counts and an extra “Blocked despite weak pass” count. The candidate panel supplies context for some results, including a clear weak-pass explanation, but the three meanings are defined together only in the README. A first-time reviewer may confuse a successful replay check, a candidate behavioral failure and insufficient evidence.
+
+**Correction and tests.** Place concise definitions near the verdicts. Describe the limits of Checks passed, the confirmed behavioral failure behind Blocked, and the unreliable or insufficient comparison behind Inconclusive. Keep baseline reproduction and candidate diagnostics individually labeled. Assert the definitions and their association with the three visible outcomes.
+
+**Confidence and uncertainty.** High for the documented copy gap. Actual misunderstanding was not measured with participants.
+
+### U-04 · Low · Mobile candidate navigation conceals trailing options
+
+**Location and reproduction.** Open the default coupon run at 390 and 320 CSS pixels and inspect the candidate strip. [public/style.css:2](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/style.css#L2), [public/index.html:136](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L136)
+
+**Observation and impact.** The candidate strip required 553 px of content width in containers of 332 px and 262 px. The desktop strip fit its 205 px column through a vertical layout. The mobile document and initial table did not overflow horizontally. Trailing candidates require horizontal navigation and the UI contains no explicit cue or count next to the strip.
+
+**Correction and tests.** Make additional candidates discoverable and keep the active candidate in view on small screens. Test visibility, focus and activation of a trailing candidate at 320 and 390 px, while preserving the desktop behavior.
+
+**Confidence and uncertainty.** High for browser geometry. Touch discoverability and platform scrollbar styling were unmeasured.
+
+## Related reliability and optional improvements
+
+Evidence selection and loading problems are documented as R-01 through R-03 in [PERFORMANCE-AUDIT.md](PERFORMANCE-AUDIT.md). Historical V2 samples rendered with candidate-name fallback and report access. An archive without a run ID used the frozen ID in the download filename. The initial loading label is in a polite live region in source. The audit did not time a slow response or test announcement behavior with a screen reader. [public/index.html:33](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L33), [public/index.html:141](https://github.com/Nivedithagowda2/ProofGate/blob/46d4610b6e67af1ed5367e7b9b234d5d3a3078f5/public/index.html#L141)
+
+A short explanation of ProofGate's review workflow near the top could make onboarding easier at widths where the tagline is hidden. Keep the fixed synthetic study, archived semver case and selected saved run visibly distinct. Their current labels already supported that distinction in the walkthrough.
+
+Navigation links were corrected after relocation. Source references now point to the pinned baseline revision.
